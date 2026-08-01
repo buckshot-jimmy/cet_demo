@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\DTO\ConsultatieDTO;
 use App\Entity\Consultatie;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -9,7 +10,52 @@ class ConsultatieService
 {
     public function __construct(private EntityManagerInterface $em, private NomenclatoareService $service) {}
 
-    public function calculeazaConsultatiiPeLuni($user)
+    public function getAllConsultationsByFilter(array $filter = []): array
+    {
+        return $this->em->getRepository(Consultatie::class)->getAllConsultatiiByFilter($filter);
+    }
+
+    public function deleteConsultation(string $id): void
+    {
+        $this->em->getRepository(Consultatie::class)->deleteConsultatie($id);
+    }
+
+    public function getConsultationInvestigationEvaluation(string $id): array
+    {
+        return $this->em->getRepository(Consultatie::class)->getConsultatieInvestigatieEvaluare($id);
+    }
+
+    public function saveConsultation(ConsultatieDTO $dto)
+    {
+        $this->em->getRepository(Consultatie::class)->saveConsultatie($dto);
+    }
+
+    public function saveInvestigation(ConsultatieDTO $dto)
+    {
+        $this->em->getRepository(Consultatie::class)->saveInvestigatie($dto);
+    }
+
+    public function savePsihoEvaluation(ConsultatieDTO $dto)
+    {
+        $this->em->getRepository(Consultatie::class)->saveEvaluarePsihologica($dto);
+    }
+
+    public function getPatientHistory($patientId, $serviceType): array
+    {
+        return $this->em->getRepository(Consultatie::class)->getIstoricPacient($patientId, $serviceType);
+    }
+
+    public function findOneConsultationById(string $id): Consultatie
+    {
+        return $this->em->getRepository(Consultatie::class)->findOneBy(['id' => $id]);
+    }
+
+    public function openCloseConsultation(string $id)
+    {
+        $this->em->getRepository(Consultatie::class)->inchideDeschide($id);
+    }
+
+    public function calculateRevenueByMonth($user)
     {
         $consultatii = ['luni' => [], 'consultatii' => []];
         $consultatiiMedic = ['luni' => [], 'consultatii' => []];
@@ -33,7 +79,7 @@ class ConsultatieService
         return ['consultatii' => $consultatii, 'consultatiiMedic' => $consultatiiMedic];
     }
 
-    public function calculeazaIncasariMedicPeLuni($userId)
+    public function calculateRevenueDoctorByMonth($userId)
     {
         $repo = $this->em->getRepository(Consultatie::class);
         $luni = $this->service->getLunileAnului();
