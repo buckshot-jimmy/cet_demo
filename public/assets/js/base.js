@@ -207,7 +207,8 @@ function initPreventDatatableAlert()
     });
 
     $(document).on('xhr.dt', function (e, settings, id, response) {
-        if (response.responseJSON.message && response.responseJSON.status_code !== 200) {
+        if (response.responseJSON.message && response.responseJSON.status_code
+            && response.responseJSON.status_code !== 200) {
             $(".short-modal").html('<i class="fa fa-exclamation-triangle text-warning"></i>');
             $("#short_modal_text").text(response.responseJSON.message);
             $(".short_modal").modal("show");
