@@ -16,8 +16,7 @@ class PushNotificationService
 
             $published = $this->mercureHub->publish($update);
         } catch (\Exception $exception) {
-            throw new \Exception("Successful operation but failed to publish notification", 2001,
-                $exception);
+            echo $exception->getMessage();
         }
 
         return $published;
