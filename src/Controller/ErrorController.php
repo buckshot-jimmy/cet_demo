@@ -46,6 +46,6 @@ class ErrorController extends AbstractController
             return $this->render('@exception/exception.html.twig', $responseData);
         }
 
-        return new JsonResponse($exception->getMessage(), $exCode);
+        return new JsonResponse($responseData);
     }
 }
