@@ -32,10 +32,11 @@ services:
     volumes:
       - mysql_data:/var/lib/mysql
 
+
   mercure:
-    image: dunglas/mercure
+    image: dunglas/mercure:v0.17
     container_name: mercure
-    restart: unless-stopped
+    restart: always
     environment:
       SERVER_NAME: ':80'
       MERCURE_PUBLISHER_JWT_KEY: '${MERCURE_JWT_SECRET}'
@@ -44,6 +45,7 @@ services:
         anonymous
     ports:
       - "3000:80"
+
 
 volumes:
   mysql_data:
