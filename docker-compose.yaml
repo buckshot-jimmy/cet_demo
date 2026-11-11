@@ -16,7 +16,7 @@ services:
       DATABASE_URL: "mysql://symfony:symfony@cet_mysql:3306/cet_test?serverVersion=8.0"
       MERCURE_URL: "http://mercure/.well-known/mercure"
       MERCURE_PUBLIC_URL: "http://204.216.222.134:3000/.well-known/mercure"
-      MERCURE_JWT_SECRET: '${MERCURE_JWT_SECRET}'
+      MERCURE_JWT_SECRET: "${MERCURE_PUBLISHER_JWT_KEY}"
     working_dir: /var/www/html
 
   db:
@@ -33,21 +33,19 @@ services:
     volumes:
       - mysql_data:/var/lib/mysql
 
-
   mercure:
     image: dunglas/mercure:v0.17
     container_name: mercure
     restart: always
     environment:
       SERVER_NAME: ':80'
-      MERCURE_PUBLISHER_JWT_KEY: '${MERCURE_JWT_SECRET}'
-      MERCURE_SUBSCRIBER_JWT_KEY: '${MERCURE_JWT_SECRET}'
+      MERCURE_PUBLISHER_JWT_KEY: "${MERCURE_PUBLISHER_JWT_KEY}"
+      MERCURE_SUBSCRIBER_JWT_KEY: "${MERCURE_SUBSCRIBER_JWT_KEY}"
       MERCURE_EXTRA_DIRECTIVES: |
         anonymous
         cors_origins http://204.216.222.134:8089
     ports:
       - "3000:80"
-
 
 volumes:
   mysql_data:
