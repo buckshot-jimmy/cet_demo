@@ -43,6 +43,7 @@ services:
       MERCURE_SUBSCRIBER_JWT_KEY: '${MERCURE_JWT_SECRET}'
       MERCURE_EXTRA_DIRECTIVES: |
         anonymous
+        cors_origins http://204.216.222.134:8089
     ports:
       - "3000:80"
 
