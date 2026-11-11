@@ -75,7 +75,7 @@ class PdfServiceTest extends TestCase
         $this->assertEquals('PDF_CONTENT', $result);
     }
 
-    private function typeProvider()
+    private static function typeProvider()
     {
         yield ['orientation' => 'P', 'footer' => 'footer text'];
         yield ['orientation' => null, 'footer' => null];

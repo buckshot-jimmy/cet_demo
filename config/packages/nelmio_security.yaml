@@ -42,6 +42,9 @@ nelmio_security:
             # Block everything unless explicitly allowed
             default-src:
                 - 'self'
+            connect-src:
+                - 'self'
+                - 'http://localhost:3000'
 
             # Strict script policy: only self + nonce
             level1_fallback: false
@@ -87,8 +90,7 @@ nelmio_security:
                 - 'self'
 
             # Prevent external connections unless allowed
-            connect-src:
-                - 'self'
+
 
     cross_origin_isolation:
         enabled: true

@@ -141,12 +141,12 @@ class TarifConstraintsValidatorTest extends ConstraintValidatorTestCase
      * @covers \App\Validator\TarifConstraintsValidator::tarifNegativ
      * @dataProvider validDataProvider
      */
-    public function testValidMedicServiciuOwnerUnicDoesNotAddViolation($pretId, $pret = 10, $procentajMedic = 10)
+    public function testValidMedicServiciuOwnerUnicDoesNotAddViolation($pret_id, $pret = 10, $procentajMedic = 10)
     {
         $constraint = new TarifConstraints();
 
         $this->validator->validate([
-            'pret_id' => $pretId,
+            'pret_id' => $pret_id,
             'pret_pret' => $pret,
             'pret_procentaj_medic' => $procentajMedic
         ], $constraint);
@@ -154,7 +154,7 @@ class TarifConstraintsValidatorTest extends ConstraintValidatorTestCase
         $this->assertNoViolation();
     }
 
-    protected function validDataProvider()
+    public static function validDataProvider()
     {
         yield ['pret_id' => ''];
         yield ['pret_id' => '1'];
