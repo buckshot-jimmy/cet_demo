@@ -16,7 +16,7 @@ class PushNotificationService
 
             $published = $this->mercureHub->publish($update);
         } catch (\Exception $exception) {
-            echo $exception->getMessage();
+            exit($exception->getMessage());
         }
 
         return $published;
