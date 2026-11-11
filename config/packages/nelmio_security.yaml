@@ -45,6 +45,7 @@ nelmio_security:
             connect-src:
                 - 'self'
                 - 'http://localhost:3000'
+                - 'http://204.216.222.134:3000'
 
             # Strict script policy: only self + nonce
             level1_fallback: false
