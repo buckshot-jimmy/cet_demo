@@ -198,10 +198,10 @@ let consultatiiCurenteCabinet = function () {
     }
 
     let initPushNotification = function () {
-        // const eventSource =
-        // new EventSource('http://192.168.10.12:3000/.well-known/mercure?topic=deschide_sterge_consultatii');
         const eventSource =
-            new EventSource('http://localhost:3000/.well-known/mercure?topic=deschide_sterge_consultatii');
+        new EventSource('http://204.216.222.134:3000/.well-known/mercure?topic=deschide_sterge_consultatii');
+        // const eventSource =
+        //     new EventSource('http://localhost:3000/.well-known/mercure?topic=deschide_sterge_consultatii');
 
         eventSource.onmessage = event => {
             tableCabinet.ajax.reload();
