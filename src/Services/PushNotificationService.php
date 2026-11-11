@@ -11,13 +11,11 @@ class PushNotificationService
 
     public function pushNotificationToMercure($event)
     {
-        try {
+
             $update = new Update($event);
 
             $published = $this->mercureHub->publish($update);
-        } catch (\Exception $exception) {
-            exit($exception->getMessage());
-        }
+
 
         return $published;
     }
