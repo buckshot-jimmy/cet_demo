@@ -13,6 +13,7 @@
 /config/secrets/test/test.decrypt.private.php
 /config/secrets/dev/dev.decrypt.private.php
 /config/secrets/local/
+/bin/updates.db
 styles-php-script-css.php
 ###< symfony/framework-bundle ###
 
