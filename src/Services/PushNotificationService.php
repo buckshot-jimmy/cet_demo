@@ -13,7 +13,8 @@ class PushNotificationService
     {
 
             $update = new Update($event);
-        dump($this->mercureHub);
+        dump($_ENV['MERCURE_URL'] ?? null);
+        dump($_SERVER['MERCURE_URL'] ?? null);
             $published = $this->mercureHub->publish($update);
 
 
