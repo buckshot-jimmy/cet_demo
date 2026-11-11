@@ -14,6 +14,9 @@ services:
     environment:
       APP_ENV: prod
       DATABASE_URL: "mysql://symfony:symfony@cet_mysql:3306/cet_test?serverVersion=8.0"
+      MERCURE_URL: "http://mercure/.well-known/mercure"
+      MERCURE_PUBLIC_URL: "http://204.216.222.134:3000/.well-known/mercure"
+      MERCURE_JWT_SECRET: '${MERCURE_JWT_SECRET}'
     working_dir: /var/www/html
 
   db:
