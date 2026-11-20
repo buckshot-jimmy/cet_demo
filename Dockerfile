@@ -22,7 +22,8 @@ RUN apt-get update && apt-get install -y \
           pdo_mysql \
           intl \
           zip \
-          opcache
+          opcache \
+      && && docker-php-ext-enable amqp
 
 RUN a2enmod rewrite
 

@@ -207,9 +207,9 @@ class SecurityController extends AbstractController
                 'token' => $resetToken->getToken()
             ];
 
-            $result = $emailService->sendEmail($emailData);
+            $emailService->sendEmail($emailData);
 
-            $this->addFlash('success', $this->translator->trans($result['message']));
+            $this->addFlash('success', $this->translator->trans('Email sent'));
 
             return $this->redirectToRoute('app_login');
         }

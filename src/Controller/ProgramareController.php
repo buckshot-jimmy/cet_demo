@@ -4,7 +4,9 @@ namespace App\Controller;
 
 use App\Entity\Programare;
 use App\Entity\User;
+use App\Factory\AppointmentEmailFactory;
 use App\Form\PatientCancelAppointmentFormType;
+use App\Message\SendAppointmentEmail;
 use App\Services\AdminService;
 use App\Services\EmailService;
 use App\Validator\ProgramareConstraints;
@@ -12,6 +14,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
@@ -80,7 +83,7 @@ class ProgramareController extends AbstractController
     }
 
     #[Route("/programari/add_edit_programare", name: "add_edit_programare", methods: ["POST"])]
-    public function adaugaProgramare(Request $request): Response
+    public function adaugaProgramare(Request $request, MessageBusInterface $messageBus): Response
     {
         parse_str($request->request->get('form'), $formData);
 
@@ -110,7 +113,11 @@ class ProgramareController extends AbstractController
             );
         }
 
-        $this->em->getRepository(Programare::class)->saveProgramare($formData, $this->getUser());
+        $id = $this->em->getRepository(Programare::class)->saveProgramare($formData, $this->getUser());
+
+        $messageBus->dispatch(
+            new SendAppointmentEmail($id)
+        );
 
         return new JsonResponse([
             "status" => Response::HTTP_OK,
@@ -200,28 +207,14 @@ class ProgramareController extends AbstractController
     }
 
     #[Route("/programari/trimite_email_programare", name: "trimite_email_programare", methods: ["POST"])]
-    public function trimiteEmailProgramare(Request $request, EmailService $emailService): Response
+    public function trimiteEmailProgramare(Request $request, MessageBusInterface $messageBus): Response
     {
         $programareId = $request->request->get('id');
-        $programare = $this->em->getRepository(Programare::class)->findOneBy(['id' => $programareId]);
 
-        $emailData = [
-            'recipient' => $programare->getPacient()->getEmail(),
-            'subject' => $this->translator->trans('Consultation appointment'),
-            'template' => 'emails/email_programare.html.twig',
-            'templateParams' => [
-                'data' => $programare->getData()->format('d-m-Y'),
-                'ora' => $programare->getOra()->format('H:i'),
-                'medic' => $programare->getPret()->getMedic()->getNume() . ' '
-                    . $programare->getPret()->getMedic()->getPrenume(),
-                'serviciu' => $programare->getPret()->getServiciu()->getDenumire(),
-                'pret' => $programare->getPret()->getPret(),
-                'programareId' => $programareId,
-            ]
-        ];
+        $messageBus->dispatch(
+            new SendAppointmentEmail($programareId)
+        );
 
-        $result = $emailService->sendEmail($emailData);
-
-        return new JsonResponse(['message' => $result['message'], 'status' => $result['status']]);
+        return new JsonResponse(['message' => $this->translator->trans('Email sent'), 'status' => Response::HTTP_OK]);
     }
 }

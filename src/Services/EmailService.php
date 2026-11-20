@@ -35,10 +35,8 @@ class EmailService
 
         try {
             $this->mailer->send($emailMessage);
-        } catch (\Exception $e) {
-            return ['message' => $this->translator->trans('Failed sending email'),
-                'status' => Response::HTTP_BAD_REQUEST
-            ];
+        } catch (\Throwable $e) {
+            throw new \RuntimeException('Failed sending email', 4001);
         }
 
         return ['message' => $this->translator->trans('Email sent'), 'status' => Response::HTTP_OK];

@@ -6,6 +6,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Messenger\Exception\HandlerFailedException;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -17,6 +18,14 @@ class ErrorController extends AbstractController
     public function show(Request $request): Response
     {
         $exception = $request->attributes->get('exception');
+
+        if ($exception instanceof HandlerFailedException) {
+            $exceptions = $exception->getWrappedExceptions();
+
+            if (!empty($exceptions)) {
+                $exception = reset($exceptions);
+            }
+        }
 
         $cetCodes = [2001, 4001, 4041, 5001, 4009];
         $exCode = $exception->getCode();
