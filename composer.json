@@ -4,6 +4,7 @@
     "prefer-stable": true,
     "require": {
         "php": "8.2",
+        "ext-amqp": "*",
         "ext-ctype": "*",
         "ext-iconv": "*",
         "ext-pdo": "*",
@@ -36,6 +37,7 @@
         "symfony/mailer": "6.4",
         "symfony/mercure": "*",
         "symfony/mercure-bundle": "*",
+        "symfony/messenger": "6.4",
         "symfony/monolog-bundle": "^3.0",
         "symfony/options-resolver": "6.4.24",
         "symfony/process": "^6.4.3",
@@ -52,8 +54,7 @@
         "symfony/yaml": "^6.4",
         "symfonycasts/reset-password-bundle": "^1.24",
         "twig/extra-bundle": "^2.12|^3.0",
-        "twig/twig": "^2.12|^3.0",
-        "ext-amqp": "*"
+        "twig/twig": "^2.12|^3.0"
     },
     "config": {
         "allow-plugins": {

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "fb2bb29b603ce91a17a11a92751031bb",
+    "content-hash": "9f043019027866531b37bd3a361f4d05",
     "packages": [
         {
             "name": "amphp/amp",
@@ -14004,6 +14004,7 @@
     "prefer-lowest": false,
     "platform": {
         "php": "8.2",
+        "ext-amqp": "*",
         "ext-ctype": "*",
         "ext-iconv": "*",
         "ext-pdo": "*"
