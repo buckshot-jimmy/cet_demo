@@ -49,7 +49,7 @@ RUN sed -i 's/^ServerTokens .*/ServerTokens Prod/' /etc/apache2/conf-available/s
 RUN apt-get update && apt-get install -y \
     unzip \
     && pecl install xdebug \
-    && docker-php-ext-enable xdebug \
+    && docker-php-ext-enable xdebug
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
