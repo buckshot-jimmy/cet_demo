@@ -51,14 +51,22 @@ RUN apt-get update && apt-get install -y \
     && pecl install xdebug \
     && docker-php-ext-enable xdebug
 
-COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+WORKDIR /var/www/html
+
+COPY composer.json composer.lock ./
+
+ENV APP_ENV=prod
+RUN composer install \
+    --no-dev \
+    --prefer-dist \
+    --no-interaction \
+    --no-progress \
+    --optimize-autoloader
 
 COPY . /var/www/html
 
-WORKDIR /var/www/html
-
-RUN mkdir -p var/cache var/log var/sessions
-RUN chown -R www-data:www-data /var/www/html || true
+RUN mkdir -p var/cache var/log var/sessions \
+    && chown -R www-data:www-data /var/www/html
 
 USER www-data
 
