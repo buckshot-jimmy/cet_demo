@@ -69,3 +69,4 @@ services:
 
 volumes:
   mysql_data:
+  rabbitmq_data:
