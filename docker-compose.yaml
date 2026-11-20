@@ -17,6 +17,7 @@ services:
       MERCURE_URL: "http://mercure/.well-known/mercure"
       MERCURE_PUBLIC_URL: "http://204.216.222.134:3000/.well-known/mercure"
       MERCURE_JWT_SECRET: "${MERCURE_PUBLISHER_JWT_KEY}"
+      MESSENGER_TRANSPORT_DSN: "${MESSENGER_TRANSPORT_DSN}"
     working_dir: /var/www/html
 
   db:
@@ -75,6 +76,14 @@ services:
       --time-limit=3600
       --memory-limit=128M
     restart: unless-stopped
+    volumes:
+      - .:/var/www/html
+    environment:
+      APP_ENV: prod
+      MESSENGER_TRANSPORT_DSN: ${MESSENGER_TRANSPORT_DSN}
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
 
 volumes:
   mysql_data:
