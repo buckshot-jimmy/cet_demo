@@ -69,16 +69,13 @@ services:
       start_period: 30s
 
   worker:
-    build: .
+    image: cet_app:latest
     container_name: cet_worker
-    command: >
-      php bin/console messenger:consume async
-      --time-limit=3600
-      --memory-limit=128M
+    command: php bin/console messenger:consume async --time-limit=3600 --memory-limit=128M
     restart: unless-stopped
     environment:
       APP_ENV: prod
-      MESSENGER_TRANSPORT_DSN: ${MESSENGER_TRANSPORT_DSN}
+      MESSENGER_TRANSPORT_DSN: "${MESSENGER_TRANSPORT_DSN}"
     depends_on:
       rabbitmq:
         condition: service_healthy
