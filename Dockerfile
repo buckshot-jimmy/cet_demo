@@ -13,6 +13,7 @@ RUN apt-get update && apt-get install -y \
       libxml2-dev \
       libpq-dev \
       default-mysql-client \
+      librabbitmq-dev \
       && docker-php-ext-configure gd \
           --with-freetype=/usr/include/ \
           --with-jpeg=/usr/include/ \
@@ -23,7 +24,9 @@ RUN apt-get update && apt-get install -y \
           intl \
           zip \
           opcache \
-      && && docker-php-ext-enable amqp
+      && pecl install amqp \
+      && docker-php-ext-enable amqp \
+      && rm -rf /var/lib/apt/lists/*
 
 RUN a2enmod rewrite
 
