@@ -76,8 +76,6 @@ services:
       --time-limit=3600
       --memory-limit=128M
     restart: unless-stopped
-    volumes:
-      - .:/var/www/html
     environment:
       APP_ENV: prod
       MESSENGER_TRANSPORT_DSN: ${MESSENGER_TRANSPORT_DSN}
