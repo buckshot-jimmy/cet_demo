@@ -33,7 +33,7 @@ RUN a2enmod rewrite
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 
 COPY apache-symfony.conf /etc/apache2/sites-available/000-default.conf
-RUn cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
+RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 
 # Do not show PHP version in the response headers for security reasons
 RUN echo "expose_php=Off" > /usr/local/etc/php/conf.d/security.ini
