@@ -8,8 +8,6 @@ services:
     restart: unless-stopped
     ports:
       - "8089:80"
-    volumes:
-      - /home/ubuntu/cet_test:/var/www/html
     depends_on:
       - db
     environment:
