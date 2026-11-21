@@ -35,7 +35,6 @@ ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 COPY apache-symfony.conf /etc/apache2/sites-available/000-default.conf
 RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 
-# Do not show PHP version in the response headers for security reasons
 RUN echo "expose_php=Off" > /usr/local/etc/php/conf.d/security.ini
 
 RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' \
@@ -44,7 +43,7 @@ RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' \
     /etc/apache2/conf-available/*.conf
 
 RUN sed -i 's/^ServerTokens .*/ServerTokens Prod/' /etc/apache2/conf-available/security.conf \
- && sed -i 's/^ServerSignature .*/ServerSignature Off/' /etc/apache2/conf-available/security.conf
+    && sed -i 's/^ServerSignature .*/ServerSignature Off/' /etc/apache2/conf-available/security.conf
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
