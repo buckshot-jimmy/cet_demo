@@ -58,14 +58,13 @@ RUN composer install \
     --prefer-dist \
     --no-interaction \
     --no-progress \
-    --optimize-autoloader
+    --optimize-autoloader \
+    --no-scripts
 
 COPY . /var/www/html
 
 RUN mkdir -p var/cache var/log var/sessions \
     && chown -R www-data:www-data /var/www/html
-
-RUN composer run-script post-install-cmd
 
 RUN php bin/console cache:clear \
     && php bin/console cache:warmup
