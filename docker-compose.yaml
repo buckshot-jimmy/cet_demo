@@ -17,6 +17,7 @@ services:
       MERCURE_PUBLIC_URL: "http://204.216.222.134:3000/.well-known/mercure"
       MERCURE_JWT_SECRET: "${MERCURE_PUBLISHER_JWT_KEY}"
       MESSENGER_TRANSPORT_DSN: "${MESSENGER_TRANSPORT_DSN}"
+      MAILER_DSN: "${MAILER_DSN}"
     working_dir: /var/www/html
 
   db:
@@ -76,6 +77,7 @@ services:
     environment:
       APP_ENV: prod
       MESSENGER_TRANSPORT_DSN: "${MESSENGER_TRANSPORT_DSN}"
+      MAILER_DSN: "${MAILER_DSN}"
     depends_on:
       rabbitmq:
         condition: service_healthy
