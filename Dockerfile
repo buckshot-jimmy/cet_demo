@@ -54,17 +54,21 @@ COPY composer.json composer.lock ./
 
 ENV APP_ENV=prod
 
-RUN composer install --no-dev --no-interaction --no-scripts --prefer-dist
+RUN composer install \
+    --no-dev \
+    --prefer-dist \
+    --no-interaction \
+    --no-progress \
+    --optimize-autoloader
 
 COPY . /var/www/html
 
 RUN mkdir -p var/cache var/log var/sessions \
     && chown -R www-data:www-data /var/www/html
 
-USER www-data
-
-RUN composer dump-autoload --optimize \
-    && php bin/console cache:clear --no-warmup \
+RUN php bin/console cache:clear \
     && php bin/console cache:warmup
+
+USER www-data
 
 EXPOSE 80
