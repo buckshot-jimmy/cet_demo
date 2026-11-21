@@ -53,14 +53,14 @@ ENV APP_ENV=prod
 
 COPY composer.json composer.lock ./
 
-COPY . /var/www/html
-
 RUN composer install \
     --no-dev \
     --prefer-dist \
     --no-interaction \
     --no-progress \
     --optimize-autoloader
+
+COPY . /var/www/html
 
 RUN mkdir -p var/cache var/log var/sessions \
     && chown -R www-data:www-data /var/www/html
