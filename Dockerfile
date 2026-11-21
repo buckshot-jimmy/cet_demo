@@ -64,7 +64,7 @@ RUN composer install \
 COPY . /var/www/html
 
 RUN mkdir -p var/cache var/log var/sessions \
-    && chown -R www-data:www-data /var/www/html
+    && chown -R 1001:1001 /var/www/html
 
 RUN php bin/console cache:clear \
     && php bin/console cache:warmup
