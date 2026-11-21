@@ -46,11 +46,6 @@ RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' \
 RUN sed -i 's/^ServerTokens .*/ServerTokens Prod/' /etc/apache2/conf-available/security.conf \
  && sed -i 's/^ServerSignature .*/ServerSignature Off/' /etc/apache2/conf-available/security.conf
 
-RUN apt-get update && apt-get install -y \
-    unzip \
-    && pecl install xdebug \
-    && docker-php-ext-enable xdebug
-
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 WORKDIR /var/www/html
@@ -58,12 +53,8 @@ WORKDIR /var/www/html
 COPY composer.json composer.lock ./
 
 ENV APP_ENV=prod
-RUN composer install \
-    --no-dev \
-    --prefer-dist \
-    --no-interaction \
-    --no-progress \
-    --optimize-autoloader
+
+RUN composer install --no-dev --no-interaction --no-scripts --prefer-dist
 
 COPY . /var/www/html
 
@@ -72,5 +63,8 @@ RUN mkdir -p var/cache var/log var/sessions \
 
 USER www-data
 
+RUN composer dump-autoload --optimize \
+    && php bin/console cache:clear --no-warmup \
+    && php bin/console cache:warmup
+
 EXPOSE 80
-EXPOSE 9003
