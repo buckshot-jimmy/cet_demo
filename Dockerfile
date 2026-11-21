@@ -49,9 +49,11 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 WORKDIR /var/www/html
 
+ENV APP_ENV=prod
+
 COPY composer.json composer.lock ./
 
-ENV APP_ENV=prod
+COPY . /var/www/html
 
 RUN composer install \
     --no-dev \
@@ -59,8 +61,6 @@ RUN composer install \
     --no-interaction \
     --no-progress \
     --optimize-autoloader
-
-COPY . /var/www/html
 
 RUN mkdir -p var/cache var/log var/sessions \
     && chown -R www-data:www-data /var/www/html
