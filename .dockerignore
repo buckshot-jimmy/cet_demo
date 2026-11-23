@@ -1,10 +1,10 @@
 .git/
 .gitignore
 
-vendor/
+/vendor/
 
-var/cache/
-var/log/
+/var/cache/
+/var/log/
 
 .idea/
 .phpunit.cache
