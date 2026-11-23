@@ -3,14 +3,14 @@
 namespace App\Controller;
 
 use App\Entity\Programare;
-use App\Entity\User;
-use App\Factory\AppointmentEmailFactory;
 use App\Form\PatientCancelAppointmentFormType;
 use App\Message\SendAppointmentEmail;
+use App\Repository\ProgramareRepository;
 use App\Services\AdminService;
-use App\Services\EmailService;
+use App\Services\EntityHelper;
+use App\Services\FilterBuilder;
+use App\Services\ResponseHelper;
 use App\Validator\ProgramareConstraints;
-use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -28,18 +28,21 @@ class ProgramareController extends AbstractController
     const ROL_PSIHOLOG = 'ROLE_Psiholog';
 
     public function __construct(
-        private EntityManagerInterface $em,
+        private EntityHelper $helper,
         private TranslatorInterface $translator,
         private ValidatorInterface $validator,
         private ProgramareConstraints $programareConstraints,
         private AdminService $adminService,
-        private AuthorizationCheckerInterface $authorizationChecker
+        private AuthorizationCheckerInterface $authorizationChecker,
+        private FilterBuilder $filterBuilder,
+        private ResponseHelper $responseHelper,
+        private ProgramareRepository $repo
     ) {}
 
     #[Route("/programari", name: "programari")]
-    public function programari()
+    public function programari(): Response
     {
-        $medici = $this->em->getRepository(User::class)->getAllMedici();
+        $medici = $this->helper->getAllDoctors();
 
         $medicLogat = $this->getUser();
 
@@ -52,30 +55,24 @@ class ProgramareController extends AbstractController
     }
 
     #[Route("/programari/list_programari", name: "list_programari", methods: ["GET"])]
-    public function list(Request $request) : Response
+    public function list(Request $request) : JsonResponse
     {
-        $filter = array_merge(
-            $request->query->all('search'),
-            [
-                'sort' => ($request->query->all('order'))[0] ?? null,
-                'start' => $request->query->get('start'),
-                'length' => $request->query->get('length')
-            ],
-            ['propertyFilters' => [
-                0 => ['preturi' => ['sters' => false]],
-                1 => ['medic' => ['sters' => false]]]
-            ]
-        );
+        $propFilter = [
+            0 => ['preturi' => ['sters' => false]],
+            1 => ['medic' => ['sters' => false]]
+        ];
 
         $loggedUser = $this->getUser();
 
         if (in_array($loggedUser->getRole()->getDenumire(), [self::ROL_MEDIC, self::ROL_PSIHOLOG])) {
-            $filter['propertyFilters'][] = ['preturi' => ['medic' => $loggedUser->getId()]];
+            $propFilter[] = ['preturi' => ['medic' => $loggedUser->getId()]];
         }
 
-        $programari = $this->em->getRepository(Programare::class)->getAllProgramari($filter);
+        $filter = $this->filterBuilder->buildFilter($request, $propFilter);
 
-        return new JsonResponse([
+        $programari = $this->repo->getAllProgramari($filter);
+
+        return $this->responseHelper->success([
             'data' => $programari['programari'],
             'recordsTotal' => intval($programari['total']),
             'recordsFiltered' => intval($programari['total']),
@@ -83,7 +80,7 @@ class ProgramareController extends AbstractController
     }
 
     #[Route("/programari/add_edit_programare", name: "add_edit_programare", methods: ["POST"])]
-    public function adaugaProgramare(Request $request, MessageBusInterface $messageBus): Response
+    public function adaugaProgramare(Request $request, MessageBusInterface $messageBus): JsonResponse
     {
         parse_str($request->request->get('form'), $formData);
 
@@ -92,7 +89,7 @@ class ProgramareController extends AbstractController
 
         if ($formData['programare_id']) {
             $attribute = 'EDIT';
-            $subject = $this->em->getRepository(Programare::class)->findOneBy(['id' => $formData['programare_id']]);
+            $subject = $this->repo->findOneBy(['id' => $formData['programare_id']]);
         }
 
         if (!$this->authorizationChecker->isGranted($attribute, $subject)) {
@@ -104,54 +101,40 @@ class ProgramareController extends AbstractController
         if (count($errors)) {
             $messages = $this->adminService->buildValidationErrors($errors);
 
-            return new JsonResponse(
-                [
-                    'status'  => Response::HTTP_BAD_REQUEST,
-                    'message' => $this->translator->trans("Failed operation") . ' ' . $messages,
-                ],
-                Response::HTTP_BAD_REQUEST
-            );
+            return $this->responseHelper->fail($messages);
         }
 
-        $id = $this->em->getRepository(Programare::class)->saveProgramare($formData, $this->getUser());
+        $id = $this->repo->saveProgramare($formData, $this->getUser());
 
         $messageBus->dispatch(
             new SendAppointmentEmail($id)
         );
 
-        return new JsonResponse([
-            "status" => Response::HTTP_OK,
-            "message" => $this->translator->trans("Successful operation")
-        ]);
+        return $this->responseHelper->success();
     }
 
     #[Route("/programari/get_programare", name: "get_programare", methods: ["GET"])]
-    public function getProgramare(Request $request) : Response
+    public function getProgramare(Request $request) : JsonResponse
     {
-        $data = $this->em->getRepository(Programare::class)->getProgramare($request->query->get('id'));
+        $data = $this->repo->getProgramare($request->query->get('id'));
 
-        return new JsonResponse([
-            'programareData' => $data,
-            'status' => Response::HTTP_OK,
-            'message' => $this->translator->trans("Successful operation")
+        return $this->responseHelper->success([
+            'programareData' => $data
         ]);
     }
 
     #[Route("/programari/anuleaza_programare", name: "anuleaza_programare", methods: ["POST"])]
-    public function anuleazaProgramare(Request $request) : Response
+    public function anuleazaProgramare(Request $request) : JsonResponse
     {
-        $subject = $this->em->getRepository(Programare::class)->findOneBy(['id' => $request->request->get('id')]);
+        $subject = $this->repo->findOneBy(['id' => $request->request->get('id')]);
 
         if (!$this->authorizationChecker->isGranted('CANCEL', $subject)) {
             throw new AccessDeniedException();
         }
 
-        $this->em->getRepository(Programare::class)->cancelProgramare($request->request->get('id'));
+        $this->repo->cancelProgramare($request->request->get('id'));
 
-        return new JsonResponse([
-            "status" => Response::HTTP_OK,
-            "message" => $this->translator->trans("Successful operation")
-        ]);
+        return $this->responseHelper->success();
     }
 
     #[Route("/programari/pacient_anuleaza_programare", name: "pacient_anuleaza_programare", methods: ["GET", "POST"])]
@@ -162,7 +145,7 @@ class ProgramareController extends AbstractController
 
         if (!$form->isSubmitted()) {
             $programareId = $request->query->get('programareId');
-            $programare = $this->em->getRepository(Programare::class)->findOneBy(['id' => $programareId]);
+            $programare = $this->repo->findOneBy(['id' => $programareId]);
         }
         
         if ($form->isSubmitted()) {
@@ -174,7 +157,7 @@ class ProgramareController extends AbstractController
                 return $this->redirect($request->headers->get('referer'));
             }
 
-            $this->em->getRepository(Programare::class)->cancelProgramare($request->request->get('programareId'));
+            $this->repo->cancelProgramare($request->request->get('programareId'));
 
             $this->addFlash('success', $this->translator->trans('Appointment cancelled'));
 
@@ -190,24 +173,21 @@ class ProgramareController extends AbstractController
     }
 
     #[Route("/programari/check_availability", name: "check_availability", methods: ["GET"])]
-    public function verificaDisponibilitate(Request $request) : Response
+    public function verificaDisponibilitate(Request $request) : JsonResponse
     {
         parse_str($request->query->get('form'), $formData);
 
-        $free = $this->em->getRepository(Programare::class)->checkAvailability($formData);
+        $free = $this->repo->checkAvailability($formData);
 
         if (!$free) {
             throw new \Exception($this->translator->trans("Unavailable time for doctor"), 4001);
         }
 
-        return new JsonResponse([
-            "status" => Response::HTTP_OK,
-            "message" => $this->translator->trans("Successful operation")
-        ]);
+        return $this->responseHelper->success();
     }
 
     #[Route("/programari/trimite_email_programare", name: "trimite_email_programare", methods: ["POST"])]
-    public function trimiteEmailProgramare(Request $request, MessageBusInterface $messageBus): Response
+    public function trimiteEmailProgramare(Request $request, MessageBusInterface $messageBus): JsonResponse
     {
         $programareId = $request->request->get('id');
 
@@ -215,6 +195,6 @@ class ProgramareController extends AbstractController
             new SendAppointmentEmail($programareId)
         );
 
-        return new JsonResponse(['message' => $this->translator->trans('Email sent'), 'status' => Response::HTTP_OK]);
+        return $this->responseHelper->success([], 'Email sent');
     }
 }

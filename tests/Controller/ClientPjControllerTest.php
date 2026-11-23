@@ -155,7 +155,7 @@ class ClientPjControllerTest extends WebTestCase
      */
     public function testItCanFetchClientiList()
     {
-        $this->repo->method('getAllClientiPj')->with(['filter'])->willReturn(['clienti']);
+        $this->repo->method('getAllClientiPjByFilter')->with(['filter'])->willReturn(['clienti']);
 
         $this->client->loginUser($this->admin, 'main');
 

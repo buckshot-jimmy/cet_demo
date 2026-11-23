@@ -4,7 +4,7 @@ namespace App\Services;
 
 use App\Entity\Pacient;
 use App\Form\PacientFormType;
-use Doctrine\ORM\EntityManagerInterface;
+use App\Repository\PacientRepository;
 use Symfony\Component\Form\FormErrorIterator;
 use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\HttpFoundation\Request;
@@ -16,7 +16,7 @@ class PacientService
     public function __construct(
         private FormFactoryInterface $formFactory,
         private TranslatorInterface $translator,
-        private EntityManagerInterface $em
+        private PacientRepository $repo
     ) {}
 
     public function getPacientForRequest(Request $request): Pacient
@@ -27,7 +27,7 @@ class PacientService
             return $this->getInitializedPacient();
         }
 
-        $pacient = $this->em->getRepository(Pacient::class)->find($pacientId);
+        $pacient = $this->repo->find($pacientId);
 
         if (!$pacient instanceof Pacient) {
             throw new BadRequestHttpException($this->translator->trans('Missing ID'));
@@ -103,5 +103,10 @@ class PacientService
         $pacient->setStareCivila(0);
 
         return $pacient;
+    }
+
+    public function getPacientiConsultatiiNefacturate($filter): array
+    {
+        return $this->repo->getPacientiConsultatiiNefacturate($filter);
     }
 }

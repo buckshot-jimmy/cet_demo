@@ -1,5 +1,3 @@
-{# TODO move to Symfony form to take advantage of CSRF protection #}
-
 <div class="modal-header">
     <h5 class="modal-title titlu_modal_serviciu_cons" id="titlu_consultatie">Editeaza consultatie - {{ data.denumireServiciu ?? '' }}</h5>
     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
@@ -28,6 +26,11 @@
         </div>
         <div class="col-sm-11">
             <form id="consultatie_form">
+                <input
+                        type="hidden"
+                        name="_token"
+                        value="{{ csrf_token('consultatie_edit') }}"
+                >
                 <div class="form-group row">
                     <div class="col-sm-2 mb-3 mb-sm-0">
                         <label for="consultatie_nrInreg">Numar inregistrare</label>

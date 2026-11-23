@@ -110,7 +110,7 @@ class PersoanaJuridicaRepositoryTest extends KernelTestCase
     }
 
     /**
-     * @covers \App\Repository\PersoanaJuridicaRepository::getAllClientiPj
+     * @covers \App\Repository\PersoanaJuridicaRepository::getAllClientiPjByFilter
      */
     public function testCanGetAllPjWithException()
     {
@@ -140,11 +140,11 @@ class PersoanaJuridicaRepositoryTest extends KernelTestCase
 
         $pjMock->method('createQueryBuilder')->willReturn($qbMock);
 
-        $pjMock->getAllClientiPj();
+        $pjMock->getAllClientiPjByFilter();
     }
 
     /**
-     * @covers \App\Repository\PersoanaJuridicaRepository::getAllClientiPj
+     * @covers \App\Repository\PersoanaJuridicaRepository::getAllClientiPjByFilter
      * @covers \App\Repository\PersoanaJuridicaRepository::getTotalClientiPjByFilter
      * @covers \App\Repository\PersoanaJuridicaRepository::applyFilter
      * @covers \App\Repository\PersoanaJuridicaRepository::buildSort
@@ -159,7 +159,7 @@ class PersoanaJuridicaRepositoryTest extends KernelTestCase
             'value' => $value,
         ];
 
-        $result = $this->repo->getAllClientiPj($filter)['clienti_pj'];
+        $result = $this->repo->getAllClientiPjByFilter($filter)['clienti_pj'];
 
         $this->assertSame('ClientPj', $result[array_key_last($result)]['denumire']);
     }

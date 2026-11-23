@@ -8,13 +8,14 @@ use App\Entity\Factura;
 use App\Entity\Owner;
 use App\Entity\Pacient;
 use App\Entity\PersoanaJuridica;
+use App\Repository\FacturaRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
 class FacturaService
 {
     const FACTURA = 0;
 
-    public function __construct(private EntityManagerInterface $em) {}
+    public function __construct(private EntityManagerInterface $em, private FacturaRepository $repo) {}
 
     public function prepareInvoice($data)
     {
@@ -22,8 +23,7 @@ class FacturaService
         $date = new \DateTime();
 
         $furnizor = $this->em->getRepository(Owner::class)->find($data['owner_factura']);
-        $lastInvoice = $this->em->getRepository(Factura::class)
-            ->findOneBy(['owner' => $furnizor->getId()], ['id' => 'DESC']);
+        $lastInvoice = $this->repo->findOneBy(['owner' => $furnizor->getId()], ['id' => 'DESC']);
 
         $factura->setData(new \DateTime());
         $factura->setOwner($furnizor);
@@ -55,5 +55,25 @@ class FacturaService
         }
 
         return $factura;
+    }
+
+    public function getAllFacturiByFilter(array $filter = []): array
+    {
+        return $this->repo->getAllFacturi($filter);
+    }
+
+    public function saveInvoice(Factura $factura)
+    {
+        $this->repo->saveInvoice($factura);
+    }
+
+    public function getInvoiceById($id)
+    {
+        return $this->repo->find($id);
+    }
+
+    public function reverseInvoice(Factura $factura)
+    {
+        $this->repo->storneaza($factura);
     }
 }

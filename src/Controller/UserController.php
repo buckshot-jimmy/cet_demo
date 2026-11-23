@@ -2,12 +2,12 @@
 
 namespace App\Controller;
 
-use App\Entity\Consultatie;
 use App\Entity\User;
+use App\Repository\UserRepository;
 use App\Security\LoginFormAuthenticator;
 use App\Services\AdminService;
+use App\Services\ResponseHelper;
 use App\Validator\UserConstraints;
-use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -17,21 +17,20 @@ use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 use Symfony\Component\Security\Http\Authentication\UserAuthenticatorInterface;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
-use Symfony\Contracts\Translation\TranslatorInterface;
 
 class UserController extends AbstractController
 {
     public function __construct(
-        private EntityManagerInterface $em,
-        private TranslatorInterface $translator,
+        private UserRepository $repo,
         private AdminService $adminService,
         private ValidatorInterface $validator,
         private UserConstraints $userConstraint,
-        private AuthorizationCheckerInterface $authorizationChecker
+        private AuthorizationCheckerInterface $authorizationChecker,
+        private ResponseHelper $responseHelper,
     ) {}
 
     #[Route("/user", name: "user", methods: ["GET"])]
-    public function utilizatori()
+    public function utilizatori(): Response
     {
         if (!$this->authorizationChecker->isGranted('VIEW', new User())) {
             throw new AccessDeniedException();
@@ -41,7 +40,7 @@ class UserController extends AbstractController
     }
 
     #[Route("/list", name: "list", methods: ["GET"])]
-    public function list(Request $request) : Response
+    public function list(Request $request) : JsonResponse
     {
         if (!$this->authorizationChecker->isGranted('VIEW', new User())) {
             throw new AccessDeniedException();
@@ -55,9 +54,9 @@ class UserController extends AbstractController
             ]
         );
 
-        $utilizatori = $this->em->getRepository(User::class)->getAllUsers($filter);
+        $utilizatori = $this->repo->getAllUsers($filter);
 
-        return new JsonResponse([
+        return $this->responseHelper->success([
             'data' => $utilizatori['utilizatori'],
             'recordsTotal' => intval($utilizatori['total']),
             'recordsFiltered' => intval($utilizatori['total'])
@@ -65,25 +64,22 @@ class UserController extends AbstractController
     }
 
     #[Route("/sterge", name: "sterge", methods: ["POST"])]
-    public function sterge(Request $request) : Response
+    public function sterge(Request $request) : JsonResponse
     {
         if (!$this->authorizationChecker->isGranted('DELETE', new User())) {
             throw new AccessDeniedException();
         }
 
-        $this->em->getRepository(User::class)->deleteUser($request->request->get('id'));
+        $this->repo->deleteUser($request->request->get('id'));
 
-        return new JsonResponse([
-            "status" => Response::HTTP_OK,
-            "message" => $this->translator->trans("Successful operation")]
-        );
+        return $this->responseHelper->success();
     }
 
     #[Route("/add_edit_user", name: "add_edit_user", methods: ["POST"])]
     public function salveazaUtilizator(
         Request $request,
         UserAuthenticatorInterface $uai,
-        LoginFormAuthenticator $lfa) : Response
+        LoginFormAuthenticator $lfa) : JsonResponse
     {
         parse_str($request->request->get('form'), $formData);
 
@@ -92,7 +88,7 @@ class UserController extends AbstractController
 
         if ($formData['editUserId']) {
             $attribute = 'EDIT';
-            $subject = $this->em->getRepository(User::class)->findOneBy(['id' => $formData['editUserId']]);
+            $subject = $this->repo->findOneBy(['id' => $formData['editUserId']]);
             $formData['role_name'] = $subject->getRole()->getDenumire();
         }
 
@@ -105,36 +101,25 @@ class UserController extends AbstractController
         if (count($errors)) {
             $messages = $this->adminService->buildValidationErrors($errors);
 
-            return new JsonResponse(
-                [
-                    'status'  => Response::HTTP_BAD_REQUEST,
-                    'message' => $this->translator->trans("Failed operation") . ' ' . $messages,
-                ],
-                Response::HTTP_BAD_REQUEST
-            );
+            return $this->responseHelper->fail($messages);
         }
 
-        $user = $this->em->getRepository(User::class)->saveUser($formData);
+        $user = $this->repo->saveUser($formData);
 
         if ($formData['editUserId'] === $formData['loggedUserId']) {
             $uai->authenticateUser($user, $lfa, $request);
         }
 
-        return new JsonResponse([
-            "status" => Response::HTTP_OK,
-            "message" => $this->translator->trans('Successful operation')]
-        );
+        return $this->responseHelper->success();
     }
 
     #[Route("/get_user", name: "get_user", methods: ["GET"])]
-    public function getUtilizator(Request $request) : Response
+    public function getUtilizator(Request $request) : JsonResponse
     {
-        $userData = $this->em->getRepository(User::class)->getUser($request->query->get('id'));
+        $userData = $this->repo->getUser($request->query->get('id'));
 
-        return new JsonResponse([
-            'userData' => $userData,
-            'status' => Response::HTTP_OK,
-            'message' => $this->translator->trans('Successful operation')]
-        );
+        return $this->responseHelper->success([
+            'userData' => $userData
+        ]);
     }
 }

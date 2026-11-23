@@ -28,6 +28,11 @@
         </div>
         <div class="col-sm-11">
             <form id="investigatie_form">
+                <input
+                        type="hidden"
+                        name="_token"
+                        value="{{ csrf_token('investigatie_edit') }}"
+                >
                 <div class="form-group row">
                     <div class="col-sm-2 mb-3 mb-sm-0">
                         <label for="investigatie_nrInreg">Numar inregistrare</label>

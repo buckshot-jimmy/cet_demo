@@ -2,30 +2,31 @@
 
 namespace App\Controller;
 
-use App\Entity\Consultatie;
 use App\Entity\Owner;
+use App\Repository\ConsultatieRepository;
+use App\Repository\OwnerRepository;
 use App\Services\AdminService;
+use App\Services\FilterBuilder;
+use App\Services\ResponseHelper;
 use App\Validator\FirmeConstraints;
-use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
-use Symfony\Contracts\Translation\TranslatorInterface;
 
 class OwnerController extends AbstractController
 {
     public function __construct(
-        private EntityManagerInterface $em,
+        private OwnerRepository $repo,
         private ValidatorInterface $validator,
         private FirmeConstraints $constraint,
-        private TranslatorInterface $translator,
         private AdminService $adminService,
         private AuthorizationCheckerInterface $authorizationChecker,
+        private FilterBuilder $filterBuilder,
+        private ResponseHelper $responseHelper,
     ) {}
 
     #[Route('/owners', name: 'owners', methods: ['GET'])]
@@ -41,18 +42,11 @@ class OwnerController extends AbstractController
     #[Route('/list', name: 'list', methods: ['GET'])]
     public function list(Request $request): Response
     {
-        $filter = array_merge(
-            $request->query->all('search'),
-            [
-                'sort' => $request->query->all('order')[0] ?? null,
-                'start' => $request->query->get('start'),
-                'length' => $request->query->get('length'),
-            ]
-        );
+        $filter = $this->filterBuilder->buildFilter($request);
 
-        $owners = $this->em->getRepository(Owner::class)->getAllOwners($filter);
+        $owners = $this->repo->getAllOwners($filter);
 
-        return new JsonResponse([
+        return $this->responseHelper->success([
             'data' => $owners['owners'],
             'recordsTotal' => intval($owners['total']),
             'recordsFiltered' => intval($owners['total']),
@@ -73,23 +67,12 @@ class OwnerController extends AbstractController
         if (count($errors)) {
             $messages = $this->adminService->buildValidationErrors($errors);
 
-            return new JsonResponse(
-                [
-                    'status' => Response::HTTP_BAD_REQUEST,
-                    'message' => $this->translator->trans('Failed operation').' '.$messages,
-                ],
-                Response::HTTP_BAD_REQUEST
-            );
+            return $this->responseHelper->fail($messages);
         }
 
-        $this->em->getRepository(Owner::class)->saveOwner($formData);
+        $this->repo->saveOwner($formData);
 
-        return new JsonResponse(
-            [
-                'status' => Response::HTTP_OK,
-                'message' => $this->translator->trans('Successful operation'),
-            ]
-        );
+        return $this->responseHelper->success();
     }
 
     #[Route('get_owner', name: 'get_owner', methods: ['GET'])]
@@ -99,7 +82,7 @@ class OwnerController extends AbstractController
             throw new AccessDeniedException();
         }
 
-        $data = $this->em->getRepository(Owner::class)->getOwner($request->query->get('id'));
+        $data = $this->repo->getOwner($request->query->get('id'));
 
         return $this->render('@templates/firme/owner_content.html.twig', [
             'data' => $data,
@@ -107,7 +90,7 @@ class OwnerController extends AbstractController
     }
 
     #[Route('/sterge_owner', name: 'sterge_owner', methods: ['POST'])]
-    public function sterge(Request $request): Response
+    public function sterge(Request $request, ConsultatieRepository $repository): Response
     {
         if (!$this->authorizationChecker->isGranted('DELETE', new Owner())) {
             throw new AccessDeniedException();
@@ -115,18 +98,12 @@ class OwnerController extends AbstractController
 
         $id = $request->request->get('id');
 
-        if ($this->em->getRepository(Consultatie::class)->ownerAreConsultatiiDeschise($id)) {
-            return new JsonResponse([
-                'status' => Response::HTTP_BAD_REQUEST,
-                'message' => $this->translator->trans('Owner has open consultations'),
-            ], Response::HTTP_BAD_REQUEST);
+        if ($repository->ownerAreConsultatiiDeschise($id)) {
+            return $this->responseHelper->fail('Owner has open consultations');
         }
 
-        $this->em->getRepository(Owner::class)->deleteOwner($id);
+        $this->repo->deleteOwner($id);
 
-        return new JsonResponse([
-            'status' => Response::HTTP_OK,
-            'message' => $this->translator->trans('Successful operation'),
-        ]);
+        return $this->responseHelper->success();
     }
 }

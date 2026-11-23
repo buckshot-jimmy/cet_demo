@@ -117,7 +117,7 @@ class AdminService
         $messages = '';
 
         foreach ($errors as $error) {
-            $messages .= " " . $this->translator->trans($error->getMessage());
+            $messages .= " / " . $this->translator->trans($error->getMessage());
         }
 
         return $messages;

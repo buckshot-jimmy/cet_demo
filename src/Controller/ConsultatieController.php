@@ -19,6 +19,8 @@ use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
+use Symfony\Component\Security\Csrf\CsrfToken;
+use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 
 class ConsultatieController extends AbstractController
 {
@@ -35,6 +37,7 @@ class ConsultatieController extends AbstractController
         private ResponseHelper                $responseHelper,
         private EntityHelper                  $entityHelper,
         private FilterBuilder                 $filterBuilder,
+        private CsrfTokenManagerInterface     $csrfTokenManager
     ) {}
 
     #[Route("/consultatii", name: "consultatii", methods: ["GET"])]
@@ -139,6 +142,15 @@ class ConsultatieController extends AbstractController
         #[MapRequestPayload(acceptFormat: 'form')] ConsultatieDTO $dto
     ) : JsonResponse
     {
+        $token = new CsrfToken(
+            'consultatie_edit',
+            $request->request->get('_token', '')
+        );
+
+        if (!$this->csrfTokenManager->isTokenValid($token)) {
+            throw new AccessDeniedException();
+        }
+
         if (!$this->authorizationChecker->isGranted(
             self::ADD_EDIT,
             $this->consultationService->findOneConsultationById($request->request->get('id')))) {
@@ -156,6 +168,15 @@ class ConsultatieController extends AbstractController
         #[MapRequestPayload(acceptFormat: 'form')] ConsultatieDTO $dto
     ) : JsonResponse
     {
+        $token = new CsrfToken(
+            'investigatie_edit',
+            $request->request->get('_token', '')
+        );
+
+        if (!$this->csrfTokenManager->isTokenValid($token)) {
+            throw new AccessDeniedException();
+        }
+
         if (!$this->authorizationChecker->isGranted(
             self::ADD_EDIT,
             $this->consultationService->findOneConsultationById($request->request->get('id')))) {
@@ -173,6 +194,15 @@ class ConsultatieController extends AbstractController
         #[MapRequestPayload(acceptFormat: 'form')] ConsultatieDTO $dto
     ) : JsonResponse
     {
+        $token = new CsrfToken(
+            'eval_psiho_edit',
+            $request->request->get('_token', '')
+        );
+
+        if (!$this->csrfTokenManager->isTokenValid($token)) {
+            throw new AccessDeniedException();
+        }
+
         if (!$this->authorizationChecker->isGranted(
             self::ADD_EDIT,
             $this->consultationService->findOneConsultationById($request->request->get('id')))) {

@@ -2,14 +2,15 @@
 
 namespace App\Controller;
 
-use App\Entity\Consultatie;
-use App\Entity\Owner;
-use App\Entity\Pret;
 use App\Entity\RaportColaborator;
-use App\Entity\User;
 use App\PDF\Service\PdfService;
+use App\Repository\ConsultatieRepository;
+use App\Repository\PretRepository;
+use App\Repository\RaportColaboratorRepository;
+use App\Services\EntityHelper;
+use App\Services\FilterBuilder;
 use App\Services\NomenclatoareService;
-use Doctrine\ORM\EntityManagerInterface;
+use App\Services\ResponseHelper;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -17,26 +18,27 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
-use Symfony\Contracts\Translation\TranslatorInterface;
 
 class RaportColaboratorController extends AbstractController
 {
     const NEPLATIT = 'neplatita';
     public function __construct(
-        private EntityManagerInterface $em,
-        private TranslatorInterface $translator,
-        private AuthorizationCheckerInterface $authorizationChecker
+        private AuthorizationCheckerInterface $authorizationChecker,
+        private ResponseHelper $responseHelper,
+        private EntityHelper $helper,
+        private FilterBuilder $filterBuilder,
+        private RaportColaboratorRepository $repo
     ) {}
 
     #[Route("/rapoarte", name: "rapoarte", methods: ["GET"])]
-    public function rapoarte(NomenclatoareService $service)
+    public function rapoarte(NomenclatoareService $service): Response
     {
         if (!$this->authorizationChecker->isGranted('VIEW', new RaportColaborator())) {
             throw new AccessDeniedException();
         }
 
-        $medici = $this->em->getRepository(User::class)->getAllMedici();
-        $owners = $this->em->getRepository(Owner::class)->getAllOwners();
+        $medici = $this->helper->getAllDoctors();
+        $owners = $this->helper->getAllOwners();
         $lunileAnului = $service->getLunileAnului();
 
         return $this->render('rapoarte.html.twig', [
@@ -47,31 +49,23 @@ class RaportColaboratorController extends AbstractController
     }
 
     #[Route("/list_rapoarte_colaboratori", name: "list_rapoarte_colaboratori", methods: ["GET"])]
-    public function listRapoarteColaboratori(Request $request) : Response
+    public function listRapoarteColaboratori(Request $request) : JsonResponse
     {
         if (!$this->authorizationChecker->isGranted('VIEW', new RaportColaborator())) {
             throw new AccessDeniedException();
         }
 
-        $filter['propertyFilters'] = [];
-
-        $filter = array_merge(
-            $request->query->all('search'),
-            [
-                'sort' => ($request->query->all('order'))[0] ?? null,
-                'start' => $request->query->get('start'),
-                'length' => $request->query->get('length')
-            ]
-        );
+        $propFilter = [];
 
         if (in_array($this->getUser()->getRole()->getDenumire(), ['ROLE_Medic', 'ROLE_Psiholog'])) {
-            $filter['propertyFilters'][] = ['rapoarte_colaboratori' => ['medic' => $this->getUser()->getId()]];
+            $propFilter[] = ['rapoarte_colaboratori' => ['medic' => $this->getUser()->getId()]];
         }
+        
+        $filter = $this->filterBuilder->buildFilter($request, property: $propFilter);
 
-        $rapoarteColaboratori = $this->em->getRepository(RaportColaborator::class)
-            ->getAllRapoarteColaboratori($filter);
+        $rapoarteColaboratori = $this->repo->getAllRapoarteColaboratori($filter);
 
-        return new JsonResponse([
+        return $this->responseHelper->success([
             'data' => $rapoarteColaboratori['rapoarteColaboratori'],
             'recordsTotal' => intval($rapoarteColaboratori['total']),
             'recordsFiltered' => intval($rapoarteColaboratori['total'])
@@ -79,7 +73,7 @@ class RaportColaboratorController extends AbstractController
     }
 
     #[Route("/add_raport_colaboratori", name: "add_raport_colaboratori", methods: ["POST"])]
-    public function saveRapoarteColaboratori(Request $request) : Response
+    public function saveRapoarteColaboratori(Request $request) : JsonResponse
     {
         parse_str($request->request->get('formData'), $formData);
 
@@ -87,58 +81,50 @@ class RaportColaboratorController extends AbstractController
             throw new AccessDeniedException();
         }
 
-        $raportId = $this->em->getRepository(RaportColaborator::class)->saveRaportColaboratori($formData);
+        $raportId = $this->repo->saveRaportColaboratori($formData);
 
-        return new JsonResponse([
-            "status" => Response::HTTP_OK,
-            "message" => $this->translator->trans("Successful operation"),
+        return $this->responseHelper->success([
             "id" => $raportId ?? null
         ]);
     }
 
     #[Route("/calculeaza_plata_colaborator", name: "calculeaza_plata_colaborator", methods: ["GET"])]
-    public function calculeazaPlataColaborator(Request $request) : Response
+    public function calculeazaPlataColaborator(Request $request, ConsultatieRepository $repository) : JsonResponse
     {
         parse_str($request->query->get('formData'), $formData);
 
-        $raport = $this->em->getRepository(RaportColaborator::class)->getRaportByFilters($formData);
+        $raport = $this->repo->getRaportByFilters($formData);
 
-        $totalDePlata = $this->em->getRepository(Consultatie::class)->calculeazaPlataColaborator($formData);
+        $totalDePlata = $repository->calculeazaPlataColaborator($formData);
 
         if (!$raport && $totalDePlata) {
-            return new JsonResponse([
+            return $this->responseHelper->success([
                 "stare" => "nou",
                 "totalDePlata" => $totalDePlata,
-                "status" => Response::HTTP_OK,
-                "message" => $this->translator->trans("Successful operation")
             ]);
         }
 
         if (self::NEPLATIT === $raport['stare']) {
-            return new JsonResponse([
+            return $this->responseHelper->success([
                 "id" => $raport['id'],
                 "stare" => "neplatit",
                 "totalDePlata" => $totalDePlata,
-                "status" => Response::HTTP_OK,
-                "message" => $this->translator->trans("It can be paid")
-            ]);
+            ], "It can be paid");
         }
 
         $message = $raport['id']
-            ? $this->translator->trans("There is a report for the selected data")
-            : $this->translator->trans("No amounts to pay");
+            ? "There is a report for the selected data"
+            : "No amounts to pay";
 
-        return new JsonResponse([
+        return $this->responseHelper->success([
             "id" => $raport['id'],
             "stare" => $raport['stare'],
-            "totalDePlata" => $totalDePlata,
-            "status" => Response::HTTP_OK,
-            "message" => $this->translator->trans($message)
-        ]);
+            "totalDePlata" => $totalDePlata
+        ], $message);
     }
 
     #[Route("/plateste_colaborator", name: "plateste_colaborator", methods: ["POST"])]
-    public function platesteColaborator(Request $request) : Response
+    public function platesteColaborator(Request $request) : JsonResponse
     {
         parse_str($request->request->get('formData'), $formData);
 
@@ -146,16 +132,13 @@ class RaportColaboratorController extends AbstractController
             throw new AccessDeniedException();
         }
 
-        $this->em->getRepository(RaportColaborator::class)->platesteColaborator($formData);
+        $this->repo->platesteColaborator($formData);
 
-        return new JsonResponse([
-            "status" => Response::HTTP_OK,
-            "message" => $this->translator->trans("Successful operation")
-        ]);
+        return $this->responseHelper->success();
     }
 
     #[Route("/pdf_plata_colaborator", name: "pdf_plata_colaborator", methods: ["POST"])]
-    public function pdf(Request $request, PdfService $pdfService): Response
+    public function pdf(Request $request, PdfService $pdfService): JsonResponse
     {
         $pdfService->printToPdf(
             $request->request->get('id'),
@@ -166,14 +149,11 @@ class RaportColaboratorController extends AbstractController
             ]
         );
 
-        return new JsonResponse([
-            Response::HTTP_OK,
-            $this->translator->trans("Successful operation")
-        ]);
+        return $this->responseHelper->success();
     }
 
     #[Route("/plata_colaborator", name: "plata_colaborator", methods: ["POST"])]
-    public function plataColaborator(Request $request) : Response
+    public function plataColaborator(Request $request) : JsonResponse
     {
         parse_str($request->request->get('formData'), $formData);
 
@@ -183,25 +163,20 @@ class RaportColaboratorController extends AbstractController
 
         $formData['raport_colaboratori_id'] = $formData['raport_plateste_id'];
 
-        $this->em->getRepository(RaportColaborator::class)->platesteColaborator($formData);
+        $this->repo->platesteColaborator($formData);
 
-        return new JsonResponse([
-            "status" => Response::HTTP_OK,
-            "message" => $this->translator->trans("Successful operation")
-        ]);
+        return $this->responseHelper->success();
     }
 
     #[Route("/get_colaboratori_owner", name: "get_colaboratori_owner", methods: ["GET"])]
-    public function getColaboratoriOwner(Request $request) : Response
+    public function getColaboratoriOwner(Request $request, PretRepository $repository) : JsonResponse
     {
         $ownerId = $request->query->get('ownerId');
 
-        $data = $this->em->getRepository(Pret::class)->getMediciForOwner($ownerId);
+        $data = $repository->getMediciForOwner($ownerId);
 
-        return new JsonResponse([
-            'data' => $data,
-            'status' => Response::HTTP_OK,
-            'message' => $this->translator->trans("Data collection success")
-        ]);
+        return $this->responseHelper->success([
+            "data" => $data
+        ], "Data collection success");
     }
 }

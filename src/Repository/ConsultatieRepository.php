@@ -479,7 +479,7 @@ class ConsultatieRepository extends ServiceEntityRepository
     public function calculeazaPlataColaborator($formData)
     {
         $query = $this->createQueryBuilder('consultatii')
-            ->select('SUM(consultatii.tarif) AS totalPlata')
+            ->select('SUM(consultatii.tarif*pret.procentajMedic/100) AS totalPlata')
             ->leftJoin('consultatii.pret', 'pret')
             ->leftJoin('pret.medic', 'medic')
             ->leftJoin('pret.owner', 'owner')
@@ -503,7 +503,7 @@ class ConsultatieRepository extends ServiceEntityRepository
             ]);
 
         try {
-           $totalDePlata = $query->getQuery()->getSingleScalarResult();
+           $totalDePlata = round($query->getQuery()->getSingleScalarResult(), 2);
         } catch (\Exception $exception) {
             throw new \Exception("Failed operation", 4001, $exception);
         }

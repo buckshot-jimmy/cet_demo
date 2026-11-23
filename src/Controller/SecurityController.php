@@ -2,14 +2,15 @@
 
 namespace App\Controller;
 
-use App\Entity\MesajAdmin;
-use App\Entity\User;
 use App\Form\ChangePasswordFormType;
 use App\Form\ResetPasswordRequestFormType;
+use App\Repository\MesajAdminRepository;
+use App\Repository\UserRepository;
 use App\Services\AdminService;
 use App\Services\EmailService;
 use App\Services\NomenclatoareService;
 use App\Services\AuthService;
+use App\Services\ResponseHelper;
 use App\Validator\UserConstraints;
 use Doctrine\ORM\EntityManagerInterface;
 use Scheb\TwoFactorBundle\Model\Email\TwoFactorInterface;
@@ -35,6 +36,8 @@ class SecurityController extends AbstractController
         private TranslatorInterface $translator,
         private UserConstraints $userConstraint,
         private ValidatorInterface $validator,
+        private MesajAdminRepository $mesajAdminRepo,
+        private ResponseHelper $responseHelper,
     ) {}
 
     #[Route('/', name: 'app_login')]
@@ -56,13 +59,13 @@ class SecurityController extends AbstractController
     }
 
     #[Route('/admin', name: 'admin')]
-    public function dashboard(NomenclatoareService $service)
+    public function dashboard(NomenclatoareService $service): Response
     {
         $nomenclatoareMed = $this->adminService->getNomenclatoareMedicale();
         $userData = $this->adminService->getLoggedUserData($this->getUser());
         $valoriServicii = $this->adminService->getValoriGrafice($userData);
         $totaluriPacienti = $this->adminService->getTotaluriPacienti($userData);
-        $mesaj = $this->em->getRepository(MesajAdmin::class)->getMesajAdmin();
+        $mesaj = $this->mesajAdminRepo->getMesajAdmin();
 
         $this->adminService->setSessionInfo(
             $this->requestStack->getSession(),
@@ -89,7 +92,7 @@ class SecurityController extends AbstractController
         $mesaj = $request->request->get('mesaj');
         $activ = $request->request->get('activ');
 
-        $this->em->getRepository(MesajAdmin::class)->saveMesaj($mesaj, $activ);
+        $this->mesajAdminRepo->saveMesaj($mesaj, $activ);
 
         $this->adminService->setSessionInfo(
             $this->requestStack->getSession(),
@@ -98,27 +101,21 @@ class SecurityController extends AbstractController
             ]
         );
 
-        return new JsonResponse([
-            'status' => Response::HTTP_OK,
-            'message' => $this->translator->trans('Successful operation'),
-        ]);
+        return $this->responseHelper->success();
     }
 
     #[Route('/get_informare', name: 'get_informare', methods: ['GET'])]
-    public function getInformare(): Response
+    public function getInformare(): JsonResponse
     {
-        $mesajInformare = $this->em->getRepository(MesajAdmin::class)->getMesajAdmin();
+        $mesajInformare = $this->mesajAdminRepo->getMesajAdmin();
 
-        return new JsonResponse([
-            'status' => Response::HTTP_OK,
-            'message' => $this->translator->trans('Successful operation'),
-            'activ' => true,
-            'mesaj' => $mesajInformare,
-        ]);
+        return $this->responseHelper->success([
+            'activ' => true
+        ], $mesajInformare);
     }
 
     #[Route('/salveaza_noua_parola', name: 'salveaza_noua_parola', methods: ['POST'])]
-    public function salveazaNouaParola(Request $request): Response
+    public function salveazaNouaParola(Request $request, UserRepository $repo): JsonResponse
     {
         $parola = $request->request->get('parola');
         $parolaConfirmata = $request->request->get('parolaConfirmata');
@@ -140,25 +137,16 @@ class SecurityController extends AbstractController
         if (count($errors)) {
             $messages = $this->adminService->buildValidationErrors($errors);
 
-            return new JsonResponse(
-                [
-                    'status' => Response::HTTP_BAD_REQUEST,
-                    'message' => $this->translator->trans('Failed operation').' '.$messages,
-                ],
-                Response::HTTP_BAD_REQUEST
-            );
+            return $this->responseHelper->fail($messages);
         }
 
-        $this->em->getRepository(User::class)->saveFirstTimeNewPassword([
+        $repo->saveFirstTimeNewPassword([
             'password' => $parola,
             'passConf' => $parolaConfirmata,
             'user_id' => $this->getUser()->getId(),
         ]);
 
-        return new JsonResponse([
-            'status' => Response::HTTP_OK,
-            'message' => $this->translator->trans('Password changed'),
-        ]);
+        return $this->responseHelper->success();
     }
 
     #[Route('/security/forgot_password_email', name: 'forgot_password_email', methods: ['GET', 'POST'])]
@@ -166,6 +154,7 @@ class SecurityController extends AbstractController
         Request $request,
         EmailService $emailService,
         AuthService $authService,
+        UserRepository $repo,
     ): Response
     {
         $form = $this->createForm(ResetPasswordRequestFormType::class);
@@ -178,8 +167,7 @@ class SecurityController extends AbstractController
                 return $this->redirectToRoute('forgot_password_email');
             }
 
-            $user = $this->em->getRepository(User::class)
-                ->findOneBy(['email' => $form->get('email_forgot_password')->getData()]);
+            $user = $repo->findOneBy(['email' => $form->get('email_forgot_password')->getData()]);
 
             if (!$user) {
                 $this->addFlash('danger', $this->translator->trans('User not found'));

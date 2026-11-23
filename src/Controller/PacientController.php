@@ -3,14 +3,15 @@
 namespace App\Controller;
 
 use App\Entity\Consultatie;
-use App\Entity\Owner;
 use App\Entity\Pacient;
 use App\Entity\Pret;
-use App\Entity\Serviciu;
-use App\Entity\User;
+use App\Repository\PacientRepository;
+use App\Services\EntityHelper;
+use App\Services\FilterBuilder;
 use App\Services\NomenclatoareService;
 use App\Services\PacientService;
 use App\Services\PushNotificationService;
+use App\Services\ResponseHelper;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -30,7 +31,10 @@ class PacientController extends AbstractController
         private EntityManagerInterface $em,
         private TranslatorInterface $translator,
         private AuthorizationCheckerInterface $authorizationChecker,
-        private PacientService $pacientService
+        private PacientService $pacientService,
+        private ResponseHelper $responseHelper,
+        private FilterBuilder $filterBuilder,
+        private PacientRepository $repo
     ) {}
 
     #[Route('/pacienti', name: 'pacienti', methods: ['GET'])]
@@ -40,20 +44,13 @@ class PacientController extends AbstractController
     }
 
     #[Route("/list", name: "list", methods: ["GET"])]
-    public function list(Request $request) : Response
+    public function list(Request $request) : JsonResponse
     {
-        $filter = array_merge(
-            $request->query->all('search'),
-            [
-                'sort' => ($request->query->all('order'))[0] ?? null,
-                'start' => $request->query->get('start'),
-                'length' => $request->query->get('length')
-            ]
-        );
+        $filter = $this->filterBuilder->buildFilter($request);
 
-        $pacienti = $this->em->getRepository(Pacient::class)->getAllPacienti($filter);
+        $pacienti = $this->repo->getAllPacienti($filter);
 
-        return new JsonResponse([
+        return $this->responseHelper->success([
             'data' => $pacienti['pacienti'],
             'recordsTotal' => intval($pacienti['total']),
             'recordsFiltered' => intval($pacienti['total'])
@@ -61,40 +58,26 @@ class PacientController extends AbstractController
     }
 
     #[Route("/list_pacienti_cu_consultatii", name: "list_pacienti_cu_consultatii", methods: ["GET"])]
-    public function listPacientiCuConsultatii(Request $request) : Response
+    public function listPacientiCuConsultatii(Request $request) : JsonResponse
     {
-        $filter = array_merge(
-            $request->query->all('search'),
-            [
-                'sort' => ($request->query->all('order'))[0] ?? null,
-                'start' => $request->query->get('start'),
-                'length' => $request->query->get('length')
-            ]
-        );
+        $filter = $this->filterBuilder->buildFilter($request);
 
-        $pacienti = $this->em->getRepository(Pacient::class)->getAllPacientiCuConsultatii($filter);
+        $pacienti = $this->repo->getAllPacientiCuConsultatii($filter);
 
-        return new JsonResponse([
+        return $this->responseHelper->success([
             'data' => $pacienti['pacienti'],
             'recordsTotal' => intval($pacienti['total']),
             'recordsFiltered' => intval($pacienti['total'])
         ]);
     }
     #[Route("/list_pacienti_in_cabinet", name: "list_pacienti_in_cabinet", methods: ["GET"])]
-    public function listPacientiInCabinet(Request $request) : Response
+    public function listPacientiInCabinet(Request $request) : JsonResponse
     {
-        $filter = array_merge(
-            $request->query->all('search'),
-            [
-                'sort' => ($request->query->all('order'))[0] ?? null,
-                'start' => $request->query->get('start'),
-                'length' => $request->query->get('length')
-            ]
-        );
+        $filter = $this->filterBuilder->buildFilter($request);
 
-        $pacienti = $this->em->getRepository(Pacient::class)->getPacientiInCabinet($filter);
+        $pacienti = $this->repo->getPacientiInCabinet($filter);
 
-        return new JsonResponse([
+        return $this->responseHelper->success([
             'data' => $pacienti['pacienti'],
             'recordsTotal' => intval($pacienti['total']),
             'recordsFiltered' => intval($pacienti['total'])
@@ -102,27 +85,21 @@ class PacientController extends AbstractController
     }
 
     #[Route("/sterge_pacient", name: "sterge_pacient", methods: ["POST"])]
-    public function sterge(Request $request) : Response
+    public function sterge(Request $request) : JsonResponse
     {
         if (!$this->authorizationChecker->isGranted('DELETE', new Pacient())) {
             throw new AccessDeniedException();
         }
 
-        $pacient = $this->em->getRepository(Pacient::class)->find($request->request->get('id'));
+        $pacient = $this->repo->find($request->request->get('id'));
 
         if (!$pacient->getConsultatii()->isEmpty() || !$pacient->getProgramari()->isEmpty()) {
-            return new JsonResponse([
-                'status' => Response::HTTP_BAD_REQUEST,
-                'message' => $this->translator->trans('Patient has consultations or appointments.')
-            ], Response::HTTP_BAD_REQUEST);
+            return $this->responseHelper->fail($this->translator->trans('Patient has consultations or appointments.'));
         }
 
-        $this->em->getRepository(Pacient::class)->deletePacient($request->request->get('id'));
+        $this->repo->deletePacient($request->request->get('id'));
 
-        return new JsonResponse([
-            "status" => Response::HTTP_OK,
-            "message" => $this->translator->trans("Successful operation")
-        ]);
+       return $this->responseHelper->success();
     }
 
     #[Route("/add_edit_pacient", name: "add_edit_pacient", methods: ["POST"])]
@@ -137,35 +114,26 @@ class PacientController extends AbstractController
         $form->handleRequest($request);
 
         if (!$form->isSubmitted() || !$form->isValid()) {
-            return new JsonResponse(
-                [
-                    'status'  => Response::HTTP_BAD_REQUEST,
-                    'message' => $this->translator->trans("Failed operation") . ' ' .
-                        $this->pacientService->buildFormValidationErrors($form->getErrors(true)),
-                ],
-                Response::HTTP_BAD_REQUEST
-            );
+            return $this->responseHelper
+                ->fail($this->pacientService->buildFormValidationErrors($form->getErrors(true)));
         }
 
-        $this->em->getRepository(Pacient::class)->savePacient($pacient, $this->getUser());
+        $this->repo->savePacient($pacient, $this->getUser());
 
-        return new JsonResponse([
-            "status" => Response::HTTP_OK,
-            "message" => $this->translator->trans("Successful operation")
-        ]);
+        return $this->responseHelper->success();
     }
 
     #[Route("get_pacient", name: "get_pacient", methods: ["GET"])]
-    public function getPacient(Request $request, NomenclatoareService $service) : Response
+    public function getPacient(Request $request, NomenclatoareService $service, EntityHelper $helper) : Response
     {
-        $data = $this->em->getRepository(Pacient::class)->getPacient($request->query->get('id'));
+        $data = $this->repo->getPacient($request->query->get('id'));
         $pacient = $this->pacientService->getPacientForData($data);
         $form = $this->pacientService
             ->createPacientForm($pacient, $service, $data['varsta'] ?? '', $data['id'] ?? '');
 
-        $servicii = $this->em->getRepository(Serviciu::class)->getAllServicii();
-        $medici = $this->em->getRepository(User::class)->getAllMedici();
-        $owners = $this->em->getRepository(Owner::class)->getAllOwners();
+        $servicii = $helper->getAllServices();
+        $medici = $helper->getAllDoctors();
+        $owners = $helper->getAllOwners();
 
         return $this->render('@templates/modals/add_edit_pacient_content.html.twig', [
             'form' => $form->createView(),
@@ -176,7 +144,7 @@ class PacientController extends AbstractController
     }
 
     #[Route("/get_preturi", name: "get_preturi", methods: ["GET"])]
-    public function getPreturi(Request $request) : Response
+    public function getPreturi(Request $request) : JsonResponse
     {
         $filter = [
             'value' => $request->query->get('filter'),
@@ -192,16 +160,14 @@ class PacientController extends AbstractController
 
         $serviciiIds = array_column($serviciiPacientInCabinet, 'pretId');
 
-        return new JsonResponse([
+        return $this->responseHelper->success([
             'preturi' => $preturi,
             'serviciiPacientInCabinet' => $serviciiIds,
-            'status' => Response::HTTP_OK,
-            'message' => $this->translator->trans("Successful operation")
         ]);
     }
 
     #[Route("/deschide_sterge_consultatii", name: "deschide_sterge_consultatii", methods: ["POST"])]
-    public function deschideStergeConsultatii(Request $request, PushNotificationService $service) : Response
+    public function deschideStergeConsultatii(Request $request, PushNotificationService $service) : JsonResponse
     {
         if (!$this->authorizationChecker->isGranted('ADD_EDIT', new Consultatie())) {
             throw new AccessDeniedException();
@@ -218,15 +184,13 @@ class PacientController extends AbstractController
 
         $service->pushNotificationToMercure('deschide_sterge_consultatii');
 
-        return new JsonResponse([
-            'consultatiiIds' => $ids,
-            'status' => Response::HTTP_OK,
-            'message' => $this->translator->trans("Successful operation")
+        return $this->responseHelper->success([
+            'consultatiiIds' => $ids
         ]);
     }
 
     #[Route("/get_servicii_pacient", name: "get_servicii_pacient", methods: ["GET"])]
-    public function getServiciiPacient(Request $request) : Response
+    public function getServiciiPacient(Request $request) : JsonResponse
     {
         $filter = [
             'pacientId' => $request->query->get('pacient_id'),
@@ -237,28 +201,23 @@ class PacientController extends AbstractController
 
         $serviciiPacient = $this->em->getRepository(Consultatie::class)->getServiciiPacient($filter);
 
-        return new JsonResponse([
-            'serviciiPacient' => $serviciiPacient,
-            'status' => Response::HTTP_OK,
-            'message' => $this->translator->trans("Successful operation")
+        return $this->responseHelper->success([
+            'serviciiPacient' => $serviciiPacient
         ]);
     }
 
     #[Route("/incaseaza_consultatii", name: "incaseaza_consultatii", methods: ["POST"])]
-    public function incaseazaConsultatii(Request $request) : Response
+    public function incaseazaConsultatii(Request $request) : JsonResponse
     {
         $consultatii = $request->request->all('consultatii');
 
         $this->em->getRepository(Consultatie::class)->incaseazaConsultatii($consultatii);
 
-        return new JsonResponse([
-            'status' => Response::HTTP_OK,
-            'message' => $this->translator->trans("Successful operation")
-        ]);
+        return $this->responseHelper->success();
     }
 
     #[Route("/inchide_toate", name: "inchide_toate", methods: ["POST"])]
-    public function inchideToateConsInvPacient(Request $request) : Response
+    public function inchideToateConsInvPacient(Request $request) : JsonResponse
     {
         $pacientId = $request->request->get('id');
 
@@ -268,41 +227,33 @@ class PacientController extends AbstractController
 
         $this->em->getRepository(Consultatie::class)->inchideToateConsInvPacient($pacientId);
 
-        return new JsonResponse([
-            "status" => Response::HTTP_OK,
-            "message" => $this->translator->trans("Successful operation")
-        ]);
+        return $this->responseHelper->success();
     }
 
     #[Route("/verifica_unicitate_cnp", name: "verifica_unicitate_cnp", methods: ["POST"])]
-    public function verificaUnicitateCnp(Request $request) : Response
+    public function verificaUnicitateCnp(Request $request) : JsonResponse
     {
         $cnpRequest = $request->request->get('cnp');
 
-        $cnp = $this->em->getRepository(Pacient::class)->findOneBy(['cnp' => $cnpRequest]);
+        $cnp = $this->repo->findOneBy(['cnp' => $cnpRequest]);
 
         if ($cnp !== null) {
             throw new BadRequestHttpException($this->translator->trans("Exists") . " CNP / ID",
                 null, 4009);
         }
 
-        return new JsonResponse([
-            "status" => Response::HTTP_OK,
-            "message" => $this->translator->trans("Successful operation")
-        ]);
+        return $this->responseHelper->success();
     }
 
     #[Route("/get_pacienti_by_cnp", name: "get_pacienti_by_cnp", methods: ["GET"])]
-    public function getPacientiByCnp(Request $request) : Response
+    public function getPacientiByCnp(Request $request) : JsonResponse
     {
         $cnpRequest = $request->query->get('cnp');
 
-        $pacienti = $this->em->getRepository(Pacient::class)->getPacientiByCnp($cnpRequest);
+        $pacienti = $this->repo->getPacientiByCnp($cnpRequest);
 
-        return new JsonResponse([
-            'pacienti' => $pacienti,
-            'status' => Response::HTTP_OK,
-            'message' => $this->translator->trans("Successful operation")
+        return $this->responseHelper->success([
+            'pacienti' => $pacienti
         ]);
     }
 }

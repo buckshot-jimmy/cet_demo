@@ -2,13 +2,15 @@
 
 namespace App\Controller;
 
-use App\Entity\Owner;
 use App\Entity\Pret;
 use App\Entity\Serviciu;
-use App\Entity\User;
+use App\Repository\PretRepository;
+use App\Repository\ServiciuRepository;
 use App\Services\AdminService;
+use App\Services\EntityHelper;
+use App\Services\FilterBuilder;
+use App\Services\ResponseHelper;
 use App\Validator\TarifConstraints;
-use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -17,25 +19,26 @@ use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
-use Symfony\Contracts\Translation\TranslatorInterface;
 
 class ServiciuPretController extends AbstractController
 {
     public function __construct(
-        private EntityManagerInterface $em,
         private ValidatorInterface $validator,
         private TarifConstraints $tarifConstraint,
-        private TranslatorInterface $translator,
         private AdminService $adminService,
-        private AuthorizationCheckerInterface $authorizationChecker
+        private AuthorizationCheckerInterface $authorizationChecker,
+        private EntityHelper $entityHelper,
+        private FilterBuilder $filterBuilder,
+        private REsponseHelper $responseHelper,
+        private PretRepository $pretRepository,
     ) {}
 
     #[Route("/servicii_preturi", name: "servicii_preturi")]
-    public function preturi()
+    public function preturi(): Response
     {
-        $medici = $this->em->getRepository(User::class)->getAllMedici();
-        $servicii = $this->em->getRepository(Serviciu::class)->getAllServicii();
-        $owners = $this->em->getRepository(Owner::class)->getAllOwners();
+        $medici = $this->entityHelper->getAllDoctors();
+        $servicii = $this->entityHelper->getAllServices();
+        $owners = $this->entityHelper->getAllOwners();
 
         return $this->render('@templates/servicii_preturi.html.twig', [
             'medici' => $medici,
@@ -45,25 +48,19 @@ class ServiciuPretController extends AbstractController
     }
 
     #[Route("/list", name: "list", methods: ["GET"])]
-    public function list(Request $request) : Response
+    public function list(Request $request) : JsonResponse
     {
-        $filter = array_merge(
-            $request->query->all('search'),
-            [
-                'sort' => ($request->query->all('order'))[0] ?? null,
-                'start' => $request->query->get('start'),
-                'length' => $request->query->get('length')
-            ],
-            ['propertyFilters' => [
-                0 => ['preturi' => ['sters' => false]],
-                1 => ['medic' => ['sters' => false]],
-                2 => ['owner' => ['sters' => false]]]
-            ]
-        );
+        $propFilter = [
+            0 => ['preturi' => ['sters' => false]],
+            1 => ['medic' => ['sters' => false]],
+            2 => ['owner' => ['sters' => false]]
+        ];
+        
+        $filter = $this->filterBuilder->buildFilter($request, $propFilter);
 
-        $preturi = $this->em->getRepository(Pret::class)->getAllPreturi($filter);
-
-        return new JsonResponse([
+        $preturi = $this->pretRepository->getAllPreturi($filter);
+        
+        return $this->responseHelper->success([
             'data' => $preturi['servicii_preturi'],
             'recordsTotal' => intval($preturi['total']),
             'recordsFiltered' => intval($preturi['total'])
@@ -71,22 +68,19 @@ class ServiciuPretController extends AbstractController
     }
 
     #[Route("/sterge_pret", name: "sterge_pret", methods: ["POST"])]
-    public function stergePret(Request $request) : Response
+    public function stergePret(Request $request) : JsonResponse
     {
         if (!$this->authorizationChecker->isGranted('DELETE', new Serviciu())) {
             throw new AccessDeniedException();
         }
 
-        $this->em->getRepository(Pret::class)->deletePret($request->request->get('id'));
+        $this->pretRepository->deletePret($request->request->get('id'));
 
-        return new JsonResponse([
-            "status" => Response::HTTP_OK,
-            "message" => $this->translator->trans("Successful operation")
-        ]);
+        return $this->responseHelper->success();
     }
 
     #[Route("/add_serviciu", name: "add_serviciu", methods: ["POST"])]
-    public function salveazaServiciu(Request $request) : Response
+    public function salveazaServiciu(Request $request, ServiciuRepository $repo) : JsonResponse
     {
         parse_str($request->request->get('form'), $formData);
 
@@ -94,16 +88,13 @@ class ServiciuPretController extends AbstractController
             throw new AccessDeniedException();
         }
 
-        $this->em->getRepository(Serviciu::class)->saveServiciu($formData);
+        $repo->saveServiciu($formData);
 
-        return new JsonResponse([
-            "status" => Response::HTTP_OK,
-            "message" => $this->translator->trans("Successful operation")
-        ]);
+        return $this->responseHelper->success();
     }
 
     #[Route("add_edit_pret", name: "add_edit_pret", methods: ["POST"])]
-    public function salveazaPret(Request $request) : Response
+    public function salveazaPret(Request $request) : JsonResponse
     {
         parse_str($request->request->get('form'), $formData);
 
@@ -115,38 +106,23 @@ class ServiciuPretController extends AbstractController
 
         if (count($errors)) {
             $messages = $this->adminService->buildValidationErrors($errors);
-
-            return new JsonResponse(
-                [
-                    'status'  => Response::HTTP_BAD_REQUEST,
-                    'message' => $this->translator->trans("Failed operation") . ' ' . $messages,
-                ],
-                Response::HTTP_BAD_REQUEST
-            );
+            
+            return $this->responseHelper->fail($messages);
         }
 
-        $this->em->getRepository(Pret::class)->savePret($formData);
+        $this->pretRepository->savePret($formData);
 
-        return new JsonResponse(
-            [
-                "status" => Response::HTTP_OK,
-                "message" => $this->translator->trans("Successful operation")
-            ]
-        );
+        return $this->responseHelper->success();
     }
 
     #[Route('/pret', name: 'get_pret', methods: ['GET'])]
     public function getPret(Request $request) : Response
     {
-        $pretData = $this->em->getRepository(Pret::class)->getPret($request->query->get('id'));
+        $pretData = $this->pretRepository->getPret($request->query->get('id'));
 
-        return new JsonResponse(
-            [
-                'pretData' => $pretData,
-                'status' => Response::HTTP_OK,
-                'message' => $this->translator->trans("Successful operation")
-            ]
-        );
+        return $this->responseHelper->success([
+            'pretData' => $pretData
+        ]);
     }
 
     #[Route('/get_preturi_medic', name: 'get_preturi_medic', methods: ['GET'])]
@@ -154,12 +130,10 @@ class ServiciuPretController extends AbstractController
     {
         $medic = $request->query->get('medic');
 
-        $preturi = $this->em->getRepository(Pret::class)->getPreturiMedic($medic);
+        $preturi = $this->pretRepository->getPreturiMedic($medic);
 
-        return new JsonResponse([
-            'preturiMedic' => $preturi,
-            'status' => Response::HTTP_OK,
-            'message' => $this->translator->trans("Successful operation")
+        return $this->responseHelper->success([
+            'preturiMedic' => $preturi
         ]);
     }
 }

@@ -63,7 +63,7 @@ class PersoanaJuridicaRepository extends ServiceEntityRepository
         return $pj[0] ?? [];
     }
 
-    public function getAllClientiPj($filter = null)
+    public function getAllClientiPjByFilter($filter = null)
     {
         $query = $this->createQueryBuilder('persoane_juridice');
 
