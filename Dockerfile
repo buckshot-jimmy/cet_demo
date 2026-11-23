@@ -63,12 +63,12 @@ RUN composer install \
 
 COPY . /var/www/html
 
-RUN mkdir -p var/cache var/log var/sessions \
-    && chown -R www-data:www-data /var/www/html
+RUN mkdir -p /var/www/html/var/cache \
+    /var/www/html/var/log \
+    /var/www/html/var/sessions \
+    && chown -R www-data:www-data /var/www/html/var
 
-RUN php bin/console cache:clear \
-    && php bin/console cache:warmup
-
-USER www-data
+RUN su -s /bin/sh www-data -c \
+    "php bin/console cache:clear --env=prod"
 
 EXPOSE 80
