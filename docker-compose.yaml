@@ -4,7 +4,6 @@ services:
       context: .
     image: cet_test-app:latest
     container_name: cet_app
-    user: "1001:1001"
     restart: unless-stopped
     ports:
       - "8089:80"
@@ -72,6 +71,7 @@ services:
     build: .
     image: cet_test-app:latest
     container_name: cet_worker
+    user: "www-data:www-data"
     command: php bin/console messenger:consume async --time-limit=3600 --memory-limit=128M
     restart: unless-stopped
     environment:
