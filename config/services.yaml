@@ -53,7 +53,7 @@ services:
                 mode: 'utf-8'
                 format: 'A4'
                 orientation: 'P'
-                tempDir: '%kernel.project_dir%/tmp/mpdf'
+                tempDir: '%kernel.project_dir%/var/tmp/mpdf'
 
     App\PDF\Builder\:
         resource: '../src/PDF/Builder/'
