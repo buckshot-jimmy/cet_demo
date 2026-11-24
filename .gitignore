@@ -9,7 +9,6 @@
 /vendor/
 .junie/
 .idea
-/tmp/
 /config/secrets/test/test.decrypt.private.php
 /config/secrets/dev/dev.decrypt.private.php
 /config/secrets/local/
