@@ -63,11 +63,11 @@ RUN composer install \
 
 COPY . /var/www/html
 
-RUN mkdir -p /var/www/html/var/cache/prod \
+RUN mkdir -p /var/www/html/var/cache \
     /var/www/html/var/log \
-    /var/www/html/var/sessions/prod \
-    && chown -R www-data:www-data /var/www/html/var \
-    && chmod -R 775 /var/www/html/var
+    /var/www/html/var/sessions \
+    /var/www/html/tmp/mpdf \
+    && chown -R www-data:www-data /var/www/html/var /var/www/html/tmp
 
 RUN su -s /bin/sh www-data -c \
     "php bin/console cache:clear --env=prod"
