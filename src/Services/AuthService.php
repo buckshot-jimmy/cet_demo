@@ -40,7 +40,7 @@ class AuthService implements AuthCodeMailerInterface
                 'code' => $user->getEmailAuthCode(),
             ]));
 
-//        $this->mailer->send($email);
+        $this->mailer->send($email);
     }
 
     public function processRequestReset(SessionInterface $session, $user, $password, $token)

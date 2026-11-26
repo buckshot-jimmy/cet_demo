@@ -13,7 +13,7 @@
 /config/secrets/dev/dev.decrypt.private.php
 /config/secrets/local/
 /bin/updates.db
-styles-php-script-css.php
+phpunit.xml.dist
 ###< symfony/framework-bundle ###
 
 ###> symfony/web-server-bundle ###
