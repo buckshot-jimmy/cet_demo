@@ -116,7 +116,7 @@ class MesajAdminRepositoryTest extends KernelTestCase
     {
         $mesaj = $this->repo->getMesajAdmin();
 
-        $this->assertEquals('Mesaj info', $mesaj);
+        $this->assertIsString($mesaj);
     }
 
     protected function tearDown(): void

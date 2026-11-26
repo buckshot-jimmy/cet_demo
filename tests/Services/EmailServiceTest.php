@@ -6,7 +6,6 @@ use App\Repository\UserRepository;
 use App\Services\EmailService;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Mailer\MailerInterface;
-use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Environment;
 
 class EmailServiceTest extends KernelTestCase
@@ -15,12 +14,10 @@ class EmailServiceTest extends KernelTestCase
     {
         $this->mailer = $this->createMock(MailerInterface::class);
         $this->twig = $this->createMock(Environment::class);
-        $this->translator = $this->createMock(TranslatorInterface::class);
 
         $this->service = new EmailService(
             $this->mailer,
             $this->twig,
-            $this->translator
         );
 
         $this->testUser = static::getContainer()
@@ -44,16 +41,15 @@ class EmailServiceTest extends KernelTestCase
         $this->twig->method('render')
             ->willReturn('<html lang="en">Email</html>');
 
-        $this->translator->method('trans')->willReturn('Failed sending email');
-
         $this->mailer->expects($this->once())->method('send')
             ->willThrowException(new \Exception('Failed sending email'));
 
-        $response = $this->service->sendEmail([
-            'recipient' => 'test@test.com', 'subject' => 'subject', 'template' => 't', 'templateParams' => ['a' => 'b']
-        ]);
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('Failed sending email');
 
-        $this->assertEquals('Failed sending email', $response['message']);
+        $this->service->sendEmail([
+            'recipient' => 'test@test.com', 'subject' => 'subject', 'template' => 't', 'templateParams' => ['a' => 'b'],
+        ]);
     }
 
     /**
@@ -61,19 +57,17 @@ class EmailServiceTest extends KernelTestCase
      */
     public function testSendEmailSuccess()
     {
-        $this->translator->method('trans')->willReturn('Email sent');
+        $this->mailer->expects($this->once())->method('send');
 
         $att = [
             'doc' => 'doc',
             'name' => 'name',
-            'mime' => 'application/pdf'
+            'mime' => 'application/pdf',
         ];
 
-        $response = $this->service->sendEmail([
-            'recipient' => 'test@test.com', 'subject' => 'subject', 'template' => 't', 'templateParams' => ['a' => 'b'],
-            'att' => $att
+        $this->service->sendEmail([
+            'recipient' => 'test@test.com', 'subject' => 'subject', 'template' => 't',
+            'templateParams' => ['a' => 'b'], 'att' => $att,
         ]);
-
-        $this->assertEquals('Email sent', $response['message']);
     }
 }

@@ -14,3 +14,11 @@ framework:
         routing:
             'App\Message\SendAppointmentEmail': async
             'App\Message\SendInvoiceEmail': async
+
+when@test:
+    framework:
+        messenger:
+            transports:
+                async:
+                    dsn: 'in-memory://'
+                    options: []

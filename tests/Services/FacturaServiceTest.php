@@ -24,8 +24,9 @@ class FacturaServiceTest extends KernelTestCase
         $container = static::getContainer();
         $registry = $container->get(ManagerRegistry::class);
         $this->em = $registry->getManager();
+        $this->repository = $registry->getRepository(Factura::class);
 
-        $this->service = new FacturaService($this->em);
+        $this->service = new FacturaService($this->em, $this->repository);
 
         $this->em->getConnection()->beginTransaction();
 

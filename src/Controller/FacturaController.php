@@ -35,7 +35,8 @@ class FacturaController extends AbstractController
         private FilterBuilder $filterBuilder,
         private ResponseHelper $responseHelper,
         private PacientService $pacientService,
-    ) {}
+    ) {
+    }
 
     #[Route('/facturi', name: 'facturi', methods: ['GET'])]
     public function facturi()
@@ -93,7 +94,7 @@ class FacturaController extends AbstractController
         return $this->responseHelper->success();
     }
 
-    #[Route("/facturi/trimite_email_factura", name: "trimite_email_factura", methods: ["POST"])]
+    #[Route('/facturi/trimite_email_factura', name: 'trimite_email_factura', methods: ['POST'])]
     public function trimiteEmailFactura(Request $request, MessageBusInterface $messageBus): Response
     {
         $invoiceId = $request->request->get('id');
@@ -153,7 +154,7 @@ class FacturaController extends AbstractController
         return $this->responseHelper->success([
             'data' => $data['pacienti'] ?? [],
             'recordsTotal' => intval($data['total']),
-            'recordsFiltered' => intval($data['total'])
+            'recordsFiltered' => intval($data['total']),
         ]);
     }
 
@@ -164,7 +165,7 @@ class FacturaController extends AbstractController
             ->getConsultatiiNefacturatePacient($request->query->get('pacient_id'));
 
         return $this->responseHelper->success([
-            'serviciiPacient' => $serviciiPacient
+            'serviciiPacient' => $serviciiPacient,
         ]);
     }
 }

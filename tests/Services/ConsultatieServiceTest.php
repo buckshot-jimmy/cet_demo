@@ -9,6 +9,7 @@ use App\Entity\Pret;
 use App\Entity\Role;
 use App\Entity\Serviciu;
 use App\Entity\User;
+use App\Repository\ConsultatieRepository;
 use App\Services\ConsultatieService;
 use App\Services\NomenclatoareService;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
@@ -22,8 +23,9 @@ class ConsultatieServiceTest extends KernelTestCase
 
         $this->em = $container->get('doctrine.orm.entity_manager');
         $nomenclatoare = new NomenclatoareService();
+        $repo = $this->createMock(ConsultatieRepository::class);
         
-        $this->service = new ConsultatieService($this->em, $nomenclatoare);
+        $this->service = new ConsultatieService($this->em, $nomenclatoare, $repo);
 
         $this->em->getConnection()->beginTransaction();
 
@@ -62,32 +64,31 @@ class ConsultatieServiceTest extends KernelTestCase
         $this->pret->setCotaTva(0);
         $this->em->persist($this->pret);
 
-        $pacient = new Pacient();
-        $pacient->setNume('Pacient_Test');
-        $pacient->setPrenume('Prenume_Test');
-        $pacient->setCnp('1234567890122');
-        $pacient->setTelefon('0711111111');
-        $pacient->setAdresa('Addr');
-        $pacient->setTara('Romania');
-        $pacient->setSters(false);
-        $pacient->setDataInreg(new \DateTime());
-        $this->em->persist($pacient);
+        $this->pacient = new Pacient();
+        $this->pacient->setNume('Pacient_Test');
+        $this->pacient->setPrenume('Prenume_Test');
+        $this->pacient->setCnp('1234567890122');
+        $this->pacient->setTelefon('0711111111');
+        $this->pacient->setAdresa('Addr');
+        $this->pacient->setTara('Romania');
+        $this->pacient->setSters(false);
+        $this->pacient->setDataInreg(new \DateTime());
+        $this->em->persist($this->pacient);
 
-        $consultatie = new Consultatie();
-        $consultatie->setPret($this->pret);
-        $consultatie->setPacient($pacient);
-        $consultatie->setDiagnostic('diag');
-        $consultatie->setConsultatie('cons');
-        $consultatie->setTratament('trat');
-        $consultatie->setNrInreg('1');
-        $consultatie->setDataConsultatie(new \DateTime());
-        $consultatie->setTarif(100);
-        $consultatie->setLoc('C');
-        $consultatie->setInchisa(true);
-        $consultatie->setStearsa(false);
-        $consultatie->setIncasata(true);
-        $consultatie->setEvalPsiho('eval');
-        $this->em->persist($consultatie);
+        $this->consultatie = new Consultatie();
+        $this->consultatie->setPret($this->pret);
+        $this->consultatie->setPacient($this->pacient);
+        $this->consultatie->setDiagnostic('diag');
+        $this->consultatie->setConsultatie('cons');
+        $this->consultatie->setTratament('trat');
+        $this->consultatie->setNrInreg('1');
+        $this->consultatie->setDataConsultatie(new \DateTime());
+        $this->consultatie->setTarif(100);
+        $this->consultatie->setLoc('C');
+        $this->consultatie->setInchisa(true);
+        $this->consultatie->setIncasata(true);
+        $this->consultatie->setEvalPsiho('eval');
+        $this->em->persist($this->consultatie);
 
         $this->em->flush();
         $this->em->clear();
@@ -124,11 +125,11 @@ class ConsultatieServiceTest extends KernelTestCase
     }
 
     /**
-     * @covers \App\Services\ConsultatieService::calculeazaConsultatiiPeLuni
+     * @covers \App\Services\ConsultatieService::calculateRevenueByMonth
      */
     public function testItCancalculeazaConsultatiiPeLuni()
     {
-        $result = $this->service->calculeazaConsultatiiPeLuni($this->pret->getMedic());
+        $result = $this->service->calculateRevenueByMonth($this->pret->getMedic());
 
         $this->assertIsArray($result);
         $this->assertArrayHasKey('consultatiiMedic', $result);
@@ -137,11 +138,17 @@ class ConsultatieServiceTest extends KernelTestCase
     }
 
     /**
-     * @covers \App\Services\ConsultatieService::calculeazaIncasariMedicPeLuni
+     * @covers \App\Services\ConsultatieService::calculateRevenueDoctorByMonth
      */
     public function testItCalculeazaIncasariMedicPeLuni()
     {
-        $result = $this->service->calculeazaIncasariMedicPeLuni($this->pret->getMedic());
+        $service = new ConsultatieService(
+            $this->em,
+            new NomenclatoareService(),
+            $this->em->getRepository(Consultatie::class)
+        );
+
+        $result = $service->calculateRevenueDoctorByMonth($this->pret->getMedic()->getId());
 
         $this->assertIsArray($result);
         $this->assertArrayHasKey('incasari', $result);

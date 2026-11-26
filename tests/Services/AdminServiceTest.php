@@ -289,6 +289,6 @@ class AdminServiceTest extends KernelTestCase
 
         $result = $this->service->buildValidationErrors($violationsList);
 
-        $this->assertSame(' ' . 'Eroare la preluarea datelor. Operatiune esuata.', $result);
+        $this->assertSame(' / Eroare la preluarea datelor. / Operatiune esuata.', $result);
     }
 }

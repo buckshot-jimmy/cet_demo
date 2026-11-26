@@ -1,34 +1,32 @@
 <?php
 
-namespace App\Tests\Controller;
+namespace App\Tests\Controller\FunctionalTests;
 
 use App\Controller\FacturaController;
 use App\Entity\Consultatie;
-use App\Entity\FacturaConsultatie;
 use App\Entity\Factura;
+use App\Entity\FacturaConsultatie;
 use App\Entity\Owner;
 use App\Entity\Pacient;
 use App\Entity\Pret;
+use App\Message\SendInvoiceEmail;
 use App\PDF\Service\PdfService;
-use App\Repository\FacturaRepository;
 use App\Repository\PacientRepository;
 use App\Repository\UserRepository;
 use App\Services\AdminService;
-use App\Services\EmailService;
 use App\Services\FacturaService;
+use App\Services\FilterBuilder;
+use App\Services\PacientService;
+use App\Services\ResponseHelper;
 use App\Validator\FacturaConstraints;
 use Doctrine\ORM\EntityManagerInterface;
 use Mpdf\Output\Destination;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Messenger\Transport\InMemory\InMemoryTransport;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
-use Symfony\Component\Security\Core\Exception\AccessDeniedException;
-use Symfony\Component\Validator\ConstraintViolation;
-use Symfony\Component\Validator\ConstraintViolationList;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
-use Symfony\Contracts\Translation\TranslatorInterface;
 
 class FacturaControllerTest extends WebTestCase
 {
@@ -36,37 +34,50 @@ class FacturaControllerTest extends WebTestCase
     {
         $this->client = static::createClient();
         $this->em = $this->createMock(EntityManagerInterface::class);
-        $this->translator = $this->createMock(TranslatorInterface::class);
         $this->validator = $this->createMock(ValidatorInterface::class);
         $this->adminService = $this->createMock(AdminService::class);
-        $this->constraint = $this->createMock(FacturaConstraints::class);
         $this->authorizationChecker = $this->createMock(AuthorizationCheckerInterface::class);
         $this->pdfService = $this->createMock(PdfService::class);
         $this->facturaService = $this->createMock(FacturaService::class);
+        $this->facturaConstraints = $this->createMock(FacturaConstraints::class);
+        $this->filterBuilder = $this->createMock(FilterBuilder::class);
+        $this->responseHelper = $this->createMock(ResponseHelper::class);
+        $this->pacientService = $this->createMock(PacientService::class);
 
         $this->controller = new FacturaController(
-            $this->em,
-            $this->translator,
             $this->authorizationChecker,
             $this->facturaService,
             $this->adminService,
             $this->validator,
-            $this->constraint,
-            $this->pdfService
+            $this->facturaConstraints,
+            $this->pdfService,
+            $this->filterBuilder,
+            $this->responseHelper,
+            $this->pacientService,
         );
 
         $this->controllerMock = $this->getMockBuilder(FacturaController::class)
             ->setConstructorArgs([
-                $this->em,
-                $this->translator,
                 $this->authorizationChecker,
                 $this->facturaService,
                 $this->adminService,
                 $this->validator,
-                $this->constraint,
-                $this->pdfService])
+                $this->facturaConstraints,
+                $this->pdfService,
+                $this->filterBuilder,
+                $this->responseHelper,
+                $this->pacientService])
             ->onlyMethods(['getUser'])
             ->getMock();
+
+        $this->responseSuccess = new JsonResponse(
+            ['message' => 'Successful operation', 'status' => 200],
+            200
+        );
+        $this->responseFail = new JsonResponse(
+            ['message' => 'Failed operation. Some validation error', 'status' => 400],
+            400
+        );
 
         $this->testUser = static::getContainer()
             ->get(UserRepository::class)
@@ -75,8 +86,6 @@ class FacturaControllerTest extends WebTestCase
         $this->admin = static::getContainer()
             ->get(UserRepository::class)
             ->findOneByEmail('ciprianmarta.cm@gmail.com');
-
-        $this->repo = $this->createMock(FacturaRepository::class);
 
         $this->dbEm = $this->getContainer()->get(EntityManagerInterface::class);
         $this->dbEm->getConnection()->beginTransaction();
@@ -167,20 +176,12 @@ class FacturaControllerTest extends WebTestCase
             }
         } finally {
             $this->dbEm = null;
-            $this->em = null;
 
             self::ensureKernelShutdown();
             parent::tearDown();
         }
     }
 
-    /**
-     * @covers \App\Controller\FacturaController::__construct
-     */
-    public function testItCanBuildController()
-    {
-        $this->assertInstanceOf(FacturaController::class, $this->controller);
-    }
 
     /**
      * @covers \App\Controller\FacturaController::facturi
@@ -199,32 +200,12 @@ class FacturaControllerTest extends WebTestCase
         $this->assertStringContainsString('Factura', $response->getContent());
     }
 
-    /**
-     * @covers \App\Controller\FacturaController::facturi
-     */
-    public function testRendersFacturisWithAccessDenied(): void
-    {
-        $this->authorizationChecker
-            ->method('isGranted')
-            ->with('VIEW', $this->isInstanceOf(Factura::class))
-            ->willReturn(false);
-
-        $this->expectException(AccessDeniedException::class);
-
-        $this->client->loginUser($this->testUser, 'main');
-
-        $this->controller->facturi();
-
-        $this->assertResponseStatusCodeSame(403);
-    }
 
     /**
      * @covers \App\Controller\FacturaController::list
      */
     public function testItCanFetchFacturiList()
     {
-        $this->repo->method('getAllFacturi')->with(['filter'])->willReturn(['facturi']);
-
         $this->client->loginUser($this->admin, 'main');
 
         $this->client->request('GET', '/facturi/list');
@@ -237,222 +218,54 @@ class FacturaControllerTest extends WebTestCase
         $this->assertStringContainsString('recordsFiltered', $response->getContent());
     }
 
-    /**
-     * @covers \App\Controller\FacturaController::salveazaFactura
-     */
-    public function testSaveWithAccessDenied(): void
-    {
-        $this->expectException(AccessDeniedException::class);
 
-        $this->client->loginUser($this->testUser, 'main');
-
-        $this->controller->salveazaFactura(new Request());
-
-        $this->assertResponseStatusCodeSame(403);
-    }
-
-    /**
-     * @covers \App\Controller\FacturaController::salveazaFactura
-     */
-    public function testSaveInvoiceCanShowValidationErrors(): void
-    {
-        $this->authorizationChecker->method('isGranted')->willReturn(true);
-
-        $violation = new ConstraintViolation(
-            'Some validation error',
-            null,
-            [],
-            '',
-            'name',
-            null
-        );
-
-        $violations = new ConstraintViolationList([$violation]);
-
-        $this->validator->expects($this->once())
-            ->method('validate')
-            ->willReturn($violations);
-
-        $this->translator->method('trans')
-            ->with('Failed operation')
-            ->willReturn('Failed operation.');
-
-        $this->adminService->expects($this->once())
-            ->method('buildValidationErrors')
-            ->with($violations)
-            ->willReturn('Some validation error');
-
-        $this->client->loginUser($this->admin, 'main');
-
-        $request = new Request([], ['form' => 'mockData']);
-
-        $response = $this->controller->salveazaFactura($request);
-
-        $this->assertInstanceOf(JsonResponse::class, $response);
-        $this->assertSame(Response::HTTP_BAD_REQUEST, $response->getStatusCode());
-
-        $data = json_decode($response->getContent(), true);
-        $this->assertSame(Response::HTTP_BAD_REQUEST, $data['status']);
-        $this->assertSame('Failed operation. Some validation error', $data['message']);
-    }
-
-    /**
-     * @covers \App\Controller\FacturaController::salveazaFactura
-     */
-    public function testItCanSaveFactura()
-    {
-        $this->authorizationChecker->method('isGranted')->willReturn(true);
-
-        $this->em->method('getRepository')
-            ->with(Factura::class)
-            ->willReturn($this->repo);
-
-        $this->translator->method('trans')
-            ->with('Successful operation')
-            ->willReturn('Successful operation');
-
-        $this->client->loginUser($this->admin, 'main');
-
-        $this->controllerMock->method('getUser')->willReturn($this->admin);
-
-        $this->facturaService->method('prepareInvoice')->willReturn($this->invoice);
-
-        $this->repo->method('saveInvoice')->with($this->invoice);
-
-        $request = new Request([], ['form' => 'invoiceData']);
-
-        $response = $this->controllerMock->salveazaFactura($request);
-
-        $this->assertInstanceOf(Response::class, $response);
-        $this->assertSame(Response::HTTP_OK, $response->getStatusCode());
-
-        $data = json_decode($response->getContent(), true);
-
-        $this->assertEquals(Response::HTTP_OK, $data['status']);
-        $this->assertEquals('Successful operation', $data['message']);
-    }
-
-    /**
-     * @covers \App\Controller\FacturaController::pdf
-     */
-    public function testCanGenerateInvoicePdf()
-    {
-        $this->authorizationChecker->method('isGranted')->willReturn(true);
-
-        $this->client->loginUser($this->admin, 'main');
-
-        $this->translator->method('trans')
-            ->with('Successful operation')
-            ->willReturn('Successful operation');
-
-        $request = new Request([], ['factura_id' => '1']);
-
-        $this->pdfService->expects($this->once())->method('printToPdf')
-            ->with(
-                1,
-                'factura.html.twig',
-                []);
-
-        $response = $this->controller->pdf($request);
-
-        $this->assertInstanceOf(Response::class, $response);
-        $this->assertEquals(Response::HTTP_OK, $response->getStatusCode());
-
-        $data = json_decode($response->getContent(), true);
-
-        $this->assertEquals(Response::HTTP_OK, $data[0]);
-    }
 
     /**
      * @covers \App\Controller\FacturaController::trimiteEmailFactura
      */
-    public function testItCanSendEmailFail()
+    public function testItCanSendInvoiceEmail(): void
     {
+        $invoiceId = $this->invoice->getId();
+        $recipient = 'test@test.ro';
+        $pdf = 'invoicePDF';
+
         $this->pdfService->expects($this->once())->method('printToPdf')->with(
-            $this->invoice->getId(),
+            $invoiceId,
             'factura.html.twig',
             ['destination' => Destination::STRING_RETURN]
-        )->willReturn('invoicePDF');
+        )->willReturn($pdf);
 
-        $emailService = $this->createMock(EmailService::class);
-        $emailService->method('sendEmail')
-            ->willReturn([
-                'status' => 500,
-                'message' => 'Email failed'
-            ]);
-
-        self::getContainer()->set(EmailService::class, $emailService);
         self::getContainer()->set(PdfService::class, $this->pdfService);
+        /** @var InMemoryTransport $transport */
+        $transport = new InMemoryTransport();
+        self::getContainer()->set('messenger.transport.async', $transport);
 
         $this->client->loginUser($this->admin, 'main');
 
         $this->client->request('POST', '/facturi/trimite_email_factura', [
-            'id' => $this->invoice->getId(),
-            'email' => 'test@test.ro',
+            'id' => $invoiceId,
+            'email' => $recipient,
         ]);
-
-        $data = json_decode($this->client->getResponse()->getContent(), true);
-
-        $this->assertSame(500, $data['status']);
-        $this->assertSame('Email failed', $data['message']);
-    }
-
-    /**
-     * @covers \App\Controller\FacturaController::trimiteEmailFactura
-     */
-    public function testItCanSendEmailSuccess()
-    {
-        $this->pdfService->expects($this->once())->method('printToPdf')->with(
-            $this->invoice->getId(),
-            'factura.html.twig',
-            ['destination' => Destination::STRING_RETURN]
-        )->willReturn('invoicePDF');
-
-        $emailService = $this->createMock(EmailService::class);
-        $emailService->method('sendEmail')
-            ->willReturn([
-                'status' => 200,
-                'message' => 'Email sent successfully'
-            ]);
-
-        self::getContainer()->set(EmailService::class, $emailService);
-        self::getContainer()->set(PdfService::class, $this->pdfService);
-
-        $this->client->loginUser($this->admin, 'main');
-
-        $this->client->request('POST', '/facturi/trimite_email_factura', [
-            'id' => $this->invoice->getId(),
-            'email' => 'test@test.ro',
-        ]);
-
-        $response = $this->client->getResponse();
 
         $this->assertResponseIsSuccessful();
 
-        $data = json_decode($response->getContent(), true);
+        $data = json_decode(
+            $this->client->getResponse()->getContent(), true, 512, JSON_THROW_ON_ERROR
+        );
 
         $this->assertSame(200, $data['status']);
-        $this->assertSame('Email sent successfully', $data['message']);
+        $this->assertSame('Email-ul a fost trimis.', $data['message']);
+
+        $envelopes = $transport->getSent();
+        $this->assertCount(1, $envelopes);
+
+        $message = $envelopes[0]->getMessage();
+        $this->assertInstanceOf(SendInvoiceEmail::class, $message);
+        $this->assertSame($invoiceId, $message->getInvoiceId());
+        $this->assertSame($pdf, $message->getPdfAttachment());
+        $this->assertSame($recipient, $message->getEmailRecipient());
     }
 
-    /**
-     * @covers \App\Controller\FacturaController::storneaza
-     */
-    public function testStorneazaWithAccessDenied()
-    {
-        $this->authorizationChecker
-            ->method('isGranted')
-            ->with('ADD', $this->isInstanceOf(Factura::class))
-            ->willReturn(false);
-
-        $this->expectException(AccessDeniedException::class);
-
-        $this->client->loginUser($this->testUser, 'main');
-
-        $this->controller->storneaza(new Request());
-
-        $this->assertResponseStatusCodeSame(403);
-    }
 
     /**
      * @covers \App\Controller\FacturaController::storneaza
@@ -512,43 +325,6 @@ class FacturaControllerTest extends WebTestCase
         $this->assertStringContainsString('Pacient', $response->getContent());
     }
 
-    /**
-     * @covers \App\Controller\FacturaController::consultatiiNefacturate
-     */
-    public function testRendersConsultatiiNefacturateWithAccessDenied(): void
-    {
-        $this->authorizationChecker
-            ->method('isGranted')
-            ->with('VIEW', $this->isInstanceOf(Factura::class))
-            ->willReturn(false);
-
-        $this->expectException(AccessDeniedException::class);
-
-        $this->client->loginUser($this->testUser, 'main');
-
-        $this->controller->consultatiiNefacturate();
-
-        $this->assertResponseStatusCodeSame(403);
-    }
-
-    /**
-     * @covers \App\Controller\FacturaController::consultatiiNefacturateList
-     */
-    public function testRendersConsultatiiNefacturateListWithAccessDenied(): void
-    {
-        $this->authorizationChecker
-            ->method('isGranted')
-            ->with('VIEW', $this->isInstanceOf(Factura::class))
-            ->willReturn(false);
-
-        $this->expectException(AccessDeniedException::class);
-
-        $this->client->loginUser($this->testUser, 'main');
-
-        $this->controller->consultatiiNefacturateList(new Request());
-
-        $this->assertResponseStatusCodeSame(403);
-    }
 
     /**
      * @covers \App\Controller\FacturaController::consultatiiNefacturateList

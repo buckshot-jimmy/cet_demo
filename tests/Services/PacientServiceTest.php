@@ -2,7 +2,13 @@
 
 namespace App\Tests\Services;
 
+use App\Entity\Consultatie;
+use App\Entity\Owner;
 use App\Entity\Pacient;
+use App\Entity\Pret;
+use App\Entity\Role;
+use App\Entity\Serviciu;
+use App\Entity\User;
 use App\Form\PacientFormType;
 use App\Repository\PacientRepository;
 use App\Services\NomenclatoareService;
@@ -33,7 +39,7 @@ class PacientServiceTest extends KernelTestCase
         $this->emMock = $this->createMock(EntityManagerInterface::class);
         $this->pacientRepo = $this->createMock(PacientRepository::class);
 
-        $this->service = new PacientService($this->factory, $this->translator, $this->emMock);
+        $this->service = new PacientService($this->factory, $this->translator, $this->pacientRepo);
 
         $this->em->getConnection()->beginTransaction();
 
@@ -206,5 +212,96 @@ class PacientServiceTest extends KernelTestCase
         $result = $this->service->buildFormValidationErrors($errors);
 
         $this->assertSame(' ' . 'Eroare la preluarea datelor. Operatiune esuata.', $result);
+    }
+
+    /**
+     * @covers \App\Services\PacientService::getPacientiConsultatiiNefacturate
+     */
+    public function testGetsPatientsWithUninvoicedConsultationsFromDatabase(): void
+    {
+        $role = (new Role())->setDenumire('ROLE_FunctionalTest');
+        $this->em->persist($role);
+
+        $medic = (new User())
+            ->setUsername('functional_test_medic')
+            ->setPassword('test_password_hash')
+            ->setNume('Test')
+            ->setPrenume('Medic')
+            ->setTelefon('0700000000')
+            ->setRole($role);
+        $this->em->persist($medic);
+
+        $owner = (new Owner())->setDenumire('Functional Test Owner')->setCui('12345678');
+        $owner->setSters(false);
+        $owner->setAdresa('Test address');
+        $owner->setSerieFactura('Ftest11');
+        $this->em->persist($owner);
+
+        $serviciu = new Serviciu();
+        $serviciu->setDenumire('Functional Test Service');
+        $serviciu->setTip(0);
+        $this->em->persist($serviciu);
+
+        $pret = new Pret();
+        $pret->setMedic($medic);
+        $pret->setOwner($owner);
+        $pret->setServiciu($serviciu);
+        $pret->setPret(100);
+        $pret->setProcentajMedic(50);
+        $pret->setSters(false);
+        $pret->setCotaTva(0);
+        $this->em->persist($pret);
+
+        $otherPatient = new Pacient();
+        $otherPatient->setNume('Other');
+        $otherPatient->setPrenume('Patient');
+        $otherPatient->setCnp('2891022414122');
+        $otherPatient->setTelefon('0722222222');
+        $otherPatient->setAdresa('Other address');
+        $otherPatient->setTara('Romania');
+        $otherPatient->setSters(false);
+        $otherPatient->setDataInreg(new \DateTime());
+        $this->em->persist($otherPatient);
+
+        $createConsultatie = function (Pacient $pacient, int $tarif, bool $facturata) use ($pret): Consultatie {
+            $consultatie = new Consultatie();
+            $consultatie->setPret($pret);
+            $consultatie->setPacient($pacient);
+            $consultatie->setDiagnostic('diag');
+            $consultatie->setConsultatie('cons');
+            $consultatie->setTratament('trat');
+            $consultatie->setNrInreg('1');
+            $consultatie->setDataConsultatie(new \DateTime());
+            $consultatie->setTarif($tarif);
+            $consultatie->setLoc('C');
+            $consultatie->setInchisa(true);
+            $consultatie->setStearsa(false);
+            $consultatie->setIncasata(true);
+            $consultatie->setFacturata($facturata);
+
+            return $consultatie;
+        };
+
+        $this->em->persist($createConsultatie($this->pacient, 125, false));
+        $this->em->persist($createConsultatie($this->pacient, 500, true));
+        $this->em->persist($createConsultatie($otherPatient, 300, false));
+
+        $patientId = $this->pacient->getId();
+        $this->em->flush();
+        $this->em->clear();
+
+        $service = new PacientService(
+            $this->factory,
+            $this->translator,
+            $this->em->getRepository(Pacient::class)
+        );
+        $result = $service->getPacientiConsultatiiNefacturate(['value' => 'Pacient_Test']);
+
+        $this->assertSame(1, (int) $result['total']);
+        $this->assertCount(1, $result['pacienti']);
+        $this->assertSame($patientId, (int) $result['pacienti'][0]['id']);
+        $this->assertSame('Pacient_Test Prenume_Test', $result['pacienti'][0]['pacient']);
+        $this->assertSame('1891022414121', $result['pacienti'][0]['cnp']);
+        $this->assertSame(125, (int) $result['pacienti'][0]['total']);
     }
 }
