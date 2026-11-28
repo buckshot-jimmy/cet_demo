@@ -35,8 +35,7 @@ class FacturaController extends AbstractController
         private FilterBuilder $filterBuilder,
         private ResponseHelper $responseHelper,
         private PacientService $pacientService,
-    ) {
-    }
+    ) {}
 
     #[Route('/facturi', name: 'facturi', methods: ['GET'])]
     public function facturi()
