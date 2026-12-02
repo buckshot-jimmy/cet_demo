@@ -98,7 +98,7 @@ let programari = function () {
                     name: "denumireServiciu"
                 },
                 {
-                    title: "Pret RON",
+                    title: "Tarif RON",
                     data: "pret",
                     name: "pret"
                 },
@@ -189,7 +189,7 @@ let programari = function () {
     let getPreturiMedic = function (medicId) {
         return new Promise(function(resolve, reject) {
             $.ajax({
-                url: "/servicii_preturi/get_preturi_medic",
+                url: "/servicii/get_preturi_medic",
                 type: "GET",
                 data: { medic: medicId },
                 success: function (response) {
@@ -211,11 +211,8 @@ let programari = function () {
             $("#programare_id").val(id);
 
             $.ajax({
-                url: "programari/get_programare",
+                url: "programari/get_programare/" + id,
                 type: "GET",
-                data: {
-                    id: id
-                },
                 success: function (response) {
                     let programare = response.programareData;
 
@@ -282,9 +279,7 @@ let programari = function () {
             $.ajax({
                 url: "/programari/add_edit_programare",
                 type: "POST",
-                data: {
-                    form: $("#add_edit_programare_form").serialize()
-                },
+                data: $("#add_edit_programare_form").serialize(),
                 success: function (response) {
                     addRezultatOperatiuneSuccess(response, '.add_edit_programare_modal');
 
@@ -407,11 +402,8 @@ let programari = function () {
             resetRezultatOperatiune(true);
 
             $.ajax({
-                url: "/programari/anuleaza_programare",
+                url: "/programari/anuleaza_programare/" + $("#modal_stergere_id").val(),
                 type: "POST",
-                data: {
-                    id: $("#modal_stergere_id").val()
-                },
                 success: function (response) {
                     addRezultatOperatiuneSuccess(response, '.modal_stergere');
 
