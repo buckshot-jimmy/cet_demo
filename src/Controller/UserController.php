@@ -8,6 +8,7 @@ use App\Security\LoginFormAuthenticator;
 use App\Services\AdminService;
 use App\Services\ResponseHelper;
 use App\Validator\UserConstraints;
+use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -18,8 +19,14 @@ use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 use Symfony\Component\Security\Http\Authentication\UserAuthenticatorInterface;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
+#[Route('/user', name: 'users_')]
 class UserController extends AbstractController
 {
+    const VIEW = 'VIEW';
+    const ADD = 'ADD';
+    const EDIT = 'EDIT';
+    const DELETE = 'DELETE';
+
     public function __construct(
         private UserRepository $repo,
         private AdminService $adminService,
@@ -29,10 +36,10 @@ class UserController extends AbstractController
         private ResponseHelper $responseHelper,
     ) {}
 
-    #[Route("/user", name: "user", methods: ["GET"])]
+    #[Route("", name: "user", methods: ["GET"])]
     public function utilizatori(): Response
     {
-        if (!$this->authorizationChecker->isGranted('VIEW', new User())) {
+        if (!$this->authorizationChecker->isGranted(self::VIEW, new User())) {
             throw new AccessDeniedException();
         }
 
@@ -42,7 +49,7 @@ class UserController extends AbstractController
     #[Route("/list", name: "list", methods: ["GET"])]
     public function list(Request $request) : JsonResponse
     {
-        if (!$this->authorizationChecker->isGranted('VIEW', new User())) {
+        if (!$this->authorizationChecker->isGranted(self::VIEW, new User())) {
             throw new AccessDeniedException();
         }
 
@@ -64,13 +71,13 @@ class UserController extends AbstractController
     }
 
     #[Route("/sterge", name: "sterge", methods: ["POST"])]
-    public function sterge(Request $request) : JsonResponse
+    public function sterge(#[MapEntity] User $user) : JsonResponse
     {
-        if (!$this->authorizationChecker->isGranted('DELETE', new User())) {
+        if (!$this->authorizationChecker->isGranted(self::DELETE, new User())) {
             throw new AccessDeniedException();
         }
 
-        $this->repo->deleteUser($request->request->get('id'));
+        $this->repo->deleteUser($user);
 
         return $this->responseHelper->success();
     }
@@ -83,11 +90,11 @@ class UserController extends AbstractController
     {
         parse_str($request->request->get('form'), $formData);
 
-        $attribute = 'ADD';
+        $attribute = self::ADD;
         $subject = new User();
 
         if ($formData['editUserId']) {
-            $attribute = 'EDIT';
+            $attribute = self::EDIT;
             $subject = $this->repo->findOneBy(['id' => $formData['editUserId']]);
             $formData['role_name'] = $subject->getRole()->getDenumire();
         }
