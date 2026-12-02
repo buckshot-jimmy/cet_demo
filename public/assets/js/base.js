@@ -152,7 +152,7 @@ $(document).ready(function () {
             }
 
             $.ajax({
-                url: "security/salveaza_noua_parola",
+                url: "/salveaza_noua_parola",
                 type: "POST",
                 data: {
                     parola: $("#change_password").val(),
@@ -391,7 +391,7 @@ function initSearchClientPj(input) {
             },
         },
         ajax: {
-            url: "/get_clienti_pj_by_cui",
+            url: "/clienti_pj/get_clienti_pj_by_cui",
             dataType: "json",
             delay: 200,
             data: function (params) {
