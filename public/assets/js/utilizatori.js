@@ -223,11 +223,8 @@ let utilizatori = function () {
             resetRezultatOperatiune(true);
 
             $.ajax({
-                url: "user/sterge",
+                url: "user/sterge/" + $("#modal_stergere_id").val(),
                 type: "POST",
-                data: {
-                    id: $("#modal_stergere_id").val()
-                },
                 success: function (response) {
                     addRezultatOperatiuneSuccess(response, '.modal_stergere');
 
