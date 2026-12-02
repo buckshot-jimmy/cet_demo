@@ -120,11 +120,8 @@ let facturi = function() {
             $(".spinner").show();
 
             $.ajax({
-                url: "/facturi/storneaza_factura",
+                url: "/facturi/storneaza_factura/" + $("#factura_stornata_id").val(),
                 type: "POST",
-                data: {
-                    factura_id: $("#factura_stornata_id").val()
-                },
                 success: function (response) {
                     addRezultatOperatiuneSuccess(response, '.storneaza_factura_modal');
                     tableFacturi.ajax.reload();
