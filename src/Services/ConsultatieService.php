@@ -20,9 +20,9 @@ class ConsultatieService
         return $this->repo->getAllConsultatiiByFilter($filter);
     }
 
-    public function deleteConsultation(string $id): void
+    public function deleteConsultation(Consultatie $consultatie): void
     {
-        $this->repo->deleteConsultatie($id);
+        $this->repo->deleteConsultatie($consultatie);
     }
 
     public function getConsultationInvestigationEvaluation(string $id): array
@@ -55,9 +55,9 @@ class ConsultatieService
         return $this->repo->findOneBy(['id' => $id]);
     }
 
-    public function openCloseConsultation(string $id)
+    public function openCloseConsultation(Consultatie $consultatie)
     {
-        $this->repo->inchideDeschide($id);
+        $this->repo->inchideDeschide($consultatie);
     }
 
     public function calculateRevenueByMonth($user)
