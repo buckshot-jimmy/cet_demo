@@ -19,7 +19,7 @@ let consultatiiCurenteCabinet = function () {
             "rowId": "id",
             "ajax": {
                 type: "GET",
-                url: "consultatii/list_consultatii_curente_cabinet",
+                url: "/consultatii/list_consultatii_curente_cabinet",
                 dataSrc: "data"
             },
             "paging": true,
@@ -223,11 +223,8 @@ function inchideDeschide(consInvId, tableToRefresh) {
     resetRezultatOperatiune(true);
 
     $.ajax({
-        url: "consultatii/inchide_deschide",
+        url: "/consultatii/inchide_deschide/" + consInvId,
         type: "POST",
-        data: {
-            id: consInvId
-        },
         success: function (response) {
             addRezultatOperatiuneSuccess(response, '.modal_inchide_deschide');
 
