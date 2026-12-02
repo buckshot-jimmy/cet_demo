@@ -12,7 +12,6 @@ use App\Services\NomenclatoareService;
 use App\Services\AuthService;
 use App\Services\ResponseHelper;
 use App\Validator\UserConstraints;
-use Doctrine\ORM\EntityManagerInterface;
 use Scheb\TwoFactorBundle\Model\Email\TwoFactorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -30,7 +29,6 @@ class SecurityController extends AbstractController
     private const RESET_PASSWORD_TOKEN_SESSION_KEY = 'reset-password-token';
 
     public function __construct(
-        private EntityManagerInterface $em,
         private RequestStack $requestStack,
         private AdminService $adminService,
         private TranslatorInterface $translator,
@@ -149,7 +147,7 @@ class SecurityController extends AbstractController
         return $this->responseHelper->success();
     }
 
-    #[Route('/security/forgot_password_email', name: 'forgot_password_email', methods: ['GET', 'POST'])]
+    #[Route('/forgot_password_email', name: 'forgot_password_email', methods: ['GET', 'POST'])]
     public function forgotPasswordEmail(
         Request $request,
         EmailService $emailService,
@@ -185,7 +183,7 @@ class SecurityController extends AbstractController
             if (!$resetToken) {
                 $this->addFlash('danger', $this->translator->trans('You have already requested a password reset'));
 
-                return $this->redirectToRoute('app_login');
+                return $this->redirectToRoute('login');
             }
 
             $emailData = [
@@ -199,7 +197,7 @@ class SecurityController extends AbstractController
 
             $this->addFlash('success', $this->translator->trans('Email sent'));
 
-            return $this->redirectToRoute('app_login');
+            return $this->redirectToRoute('login');
         }
 
         return $this->render('request/forgot_password_enter_email.html.twig', [
@@ -207,7 +205,7 @@ class SecurityController extends AbstractController
         ]);
     }
 
-    #[Route('/security/forgot_password_reset', name: 'forgot_password_reset')]
+    #[Route('/forgot_password_reset', name: 'forgot_password_reset')]
     public function forgotPasswordReset(
         Request $request,
         AuthService $authService,
@@ -235,7 +233,7 @@ class SecurityController extends AbstractController
             $this->addFlash('danger', $this->translator->trans('Invalid reset link'));
             $session->remove(self::RESET_PASSWORD_TOKEN_SESSION_KEY);
 
-            return $this->redirectToRoute('app_login');
+            return $this->redirectToRoute('login');
         }
 
         $form = $this->createForm(ChangePasswordFormType::class);
@@ -276,7 +274,7 @@ class SecurityController extends AbstractController
             $authService->processRequestReset($session, $user, $password, $token);
 
             $this->addFlash('success', $this->translator->trans('Password changed'));
-            return $this->redirectToRoute('app_login');
+            return $this->redirectToRoute('login');
         }
 
         return $this->render('reset_password/forgot_password_reset.html.twig', [
@@ -298,7 +296,7 @@ class SecurityController extends AbstractController
             $this->addFlash('danger',
                 $this->translator->trans('2FA code is invalid. Please login again or request a new code.'));
 
-            return $this->redirectToRoute('app_login');
+            return $this->redirectToRoute('login');
         }
 
         if (!$authService->resendTwoFactorCode($user)) {
@@ -326,6 +324,6 @@ class SecurityController extends AbstractController
 
         $tokenStorage->setToken(null);
 
-        return $this->redirectToRoute('app_login');
+        return $this->redirectToRoute('login');
     }
 }
