@@ -11,6 +11,7 @@ use App\Services\ConsultatieService;
 use App\Services\FilterBuilder;
 use App\Services\EntityHelper;
 use App\Services\ResponseHelper;
+use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -22,6 +23,7 @@ use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 use Symfony\Component\Security\Csrf\CsrfToken;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 
+#[Route('/consultatii', name: 'consultatii_')]
 class ConsultatieController extends AbstractController
 {
     const ROL_MEDIC = 'ROLE_Medic';
@@ -32,16 +34,16 @@ class ConsultatieController extends AbstractController
     const DELETE = 'DELETE';
 
     public function __construct(
-        private ConsultatieService            $consultationService,
+        private ConsultatieService        $consultationService,
+        private ResponseHelper            $responseHelper,
+        private EntityHelper              $entityHelper,
+        private FilterBuilder             $filterBuilder,
+        private CsrfTokenManagerInterface $csrfTokenManager,
         private AuthorizationCheckerInterface $authorizationChecker,
-        private ResponseHelper                $responseHelper,
-        private EntityHelper                  $entityHelper,
-        private FilterBuilder                 $filterBuilder,
-        private CsrfTokenManagerInterface     $csrfTokenManager
     ) {}
 
-    #[Route("/consultatii", name: "consultatii", methods: ["GET"])]
-    public function consultatii()
+    #[Route("", name: "consultatii", methods: ["GET"])]
+    public function consultatii(): Response
     {
         if (!$this->authorizationChecker->isGranted(self::VIEW, new Consultatie())) {
             throw new AccessDeniedException();
@@ -80,7 +82,7 @@ class ConsultatieController extends AbstractController
     }
 
     #[Route("/consultatii_curente_cabinet", name: "consultatii_curente_cabinet", methods: ["GET"])]
-    public function cabinet()
+    public function cabinet(): Response
     {
         if (!$this->authorizationChecker->isGranted(self::VIEW, new Consultatie())) {
             throw new AccessDeniedException();
@@ -95,14 +97,14 @@ class ConsultatieController extends AbstractController
         ]);
     }
 
-    #[Route("/sterge_consultatie", name: "sterge_consultatie", methods: ["POST"])]
-    public function stergeConsultatie(Request $request) : JsonResponse
+    #[Route("/sterge_consultatie/{id}", name: "sterge_consultatie", methods: ["POST"])]
+    public function stergeConsultatie(#[MapEntity] Consultatie $consultatie) : JsonResponse
     {
         if (!$this->authorizationChecker->isGranted(self::DELETE, new Consultatie())) {
             throw new AccessDeniedException();
         }
 
-        $this->consultationService->deleteConsultation($request->request->get('id'));
+        $this->consultationService->deleteConsultation($consultatie);
 
         return $this->responseHelper->success();
     }
@@ -244,23 +246,19 @@ class ConsultatieController extends AbstractController
         return $this->responseHelper->success();
     }
 
-    #[Route("/inchide_deschide", name: "inchide_deschide", methods: ["POST"])]
-    public function inchideDeschide(Request $request) : JsonResponse
+    #[Route("/inchide_deschide/{id}", name: "inchide_deschide", methods: ["POST"])]
+    public function inchideDeschide(#[MapEntity] Consultatie $consultatie) : JsonResponse
     {
-        $id = $request->request->get('id');
-
-        if (!$this->authorizationChecker->isGranted(
-            self::ADD_EDIT,
-            $this->consultationService->findOneConsultationById($id))) {
+        if (!$this->authorizationChecker->isGranted(self::ADD_EDIT, $consultatie)) {
             throw new AccessDeniedException();
         }
 
-        $this->consultationService->openCloseConsultation($id);
+        $this->consultationService->openCloseConsultation($consultatie);
 
         return $this->responseHelper->success();
     }
 
-    #[Route("get_consultatii_luni", name: "get_consultatii_luni", methods: ["GET"])]
+    #[Route("/get_consultatii_luni", name: "get_consultatii_luni", methods: ["GET"])]
     public function getConsultatiiPeLuni(): JsonResponse
     {
         $calculation = $this->consultationService->calculateRevenueByMonth($this->getUser());
@@ -272,7 +270,7 @@ class ConsultatieController extends AbstractController
         ]);
     }
 
-    #[Route("get_incasari_medici_luni", name: "get_incasari_medici_luni", methods: ["GET"])]
+    #[Route("/get_incasari_medici_luni", name: "get_incasari_medici_luni", methods: ["GET"])]
     public function getIncasariMedicPeLuni(): JsonResponse
     {
         $doctorRevenue = $this->consultationService->calculateRevenueDoctorByMonth($this->getUser()->getId());
