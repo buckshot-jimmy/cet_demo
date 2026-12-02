@@ -13,6 +13,7 @@ use App\Services\PacientService;
 use App\Services\ResponseHelper;
 use App\Validator\FacturaConstraints;
 use Mpdf\Output\Destination;
+use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -23,10 +24,14 @@ use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
+#[Route('/facturi', name: 'facturi_')]
 class FacturaController extends AbstractController
 {
+    const VIEW = 'VIEW';
+    const ADD = 'ADD';
+    const DELETE = 'DELETE';
+
     public function __construct(
-        private AuthorizationCheckerInterface $authorizationChecker,
         private FacturaService $facturaService,
         private AdminService $adminService,
         private ValidatorInterface $validator,
@@ -35,12 +40,13 @@ class FacturaController extends AbstractController
         private FilterBuilder $filterBuilder,
         private ResponseHelper $responseHelper,
         private PacientService $pacientService,
+        private AuthorizationCheckerInterface $authorizationChecker,
     ) {}
 
     #[Route('/facturi', name: 'facturi', methods: ['GET'])]
-    public function facturi()
+    public function facturi(): Response
     {
-        if (!$this->authorizationChecker->isGranted('VIEW', new Factura())) {
+        if (!$this->authorizationChecker->isGranted(self::VIEW, new Factura())) {
             throw new AccessDeniedException();
         }
 
@@ -61,10 +67,10 @@ class FacturaController extends AbstractController
         ]);
     }
 
-    #[Route('/facturi/salveaza_factura', name: 'salveaza_factura', methods: ['POST'])]
+    #[Route('/salveaza_factura', name: 'salveaza_factura', methods: ['POST'])]
     public function salveazaFactura(Request $request): Response
     {
-        if (!$this->authorizationChecker->isGranted('ADD', new Factura())) {
+        if (!$this->authorizationChecker->isGranted(self::ADD, new Factura())) {
             throw new AccessDeniedException();
         }
 
@@ -85,7 +91,7 @@ class FacturaController extends AbstractController
         return $this->responseHelper->success();
     }
 
-    #[Route('/facturi/pdf_factura', name: 'pdf_factura', methods: ['POST'])]
+    #[Route('/pdf_factura', name: 'pdf_factura', methods: ['POST'])]
     public function pdf(Request $request): JsonResponse
     {
         $this->pdfService->printToPdf($request->request->get('factura_id'), 'factura.html.twig');
@@ -93,7 +99,7 @@ class FacturaController extends AbstractController
         return $this->responseHelper->success();
     }
 
-    #[Route('/facturi/trimite_email_factura', name: 'trimite_email_factura', methods: ['POST'])]
+    #[Route('/trimite_email_factura', name: 'trimite_email_factura', methods: ['POST'])]
     public function trimiteEmailFactura(Request $request, MessageBusInterface $messageBus): Response
     {
         $invoiceId = $request->request->get('id');
@@ -111,14 +117,12 @@ class FacturaController extends AbstractController
         return $this->responseHelper->success([], 'Email sent');
     }
 
-    #[Route('/storneaza_factura', name: 'storneaza_factura', methods: ['POST'])]
-    public function storneaza(Request $request): JsonResponse
+    #[Route('/storneaza_factura/{id}', name: 'storneaza_factura', methods: ['POST'])]
+    public function storneaza(#[MapEntity] Factura $factura): JsonResponse
     {
-        if (!$this->authorizationChecker->isGranted('ADD', new Factura())) {
+        if (!$this->authorizationChecker->isGranted(self::ADD, new Factura())) {
             throw new AccessDeniedException();
         }
-
-        $factura = $this->facturaService->getInvoiceById($request->request->get('factura_id'));
 
         if ($factura->getStornare() instanceof Factura) {
             return $this->responseHelper->fail('. Invoice already credited');
@@ -129,20 +133,20 @@ class FacturaController extends AbstractController
         return $this->responseHelper->success();
     }
 
-    #[Route('/facturi/consultatii_nefacturate', name: 'consultatii_nefacturate', methods: ['GET'])]
+    #[Route('/consultatii_nefacturate', name: 'consultatii_nefacturate', methods: ['GET'])]
     public function consultatiiNefacturate()
     {
-        if (!$this->authorizationChecker->isGranted('VIEW', new Factura())) {
+        if (!$this->authorizationChecker->isGranted(self::VIEW, new Factura())) {
             throw new AccessDeniedException();
         }
 
         return $this->render('@templates/consultatii_nefacturate.html.twig');
     }
 
-    #[Route('/facturi/consultatii_nefacturate_list', name: 'consultatii_nefacturate_list', methods: ['GET'])]
+    #[Route('/consultatii_nefacturate_list', name: 'consultatii_nefacturate_list', methods: ['GET'])]
     public function consultatiiNefacturateList(Request $request)
     {
-        if (!$this->authorizationChecker->isGranted('VIEW', new Factura())) {
+        if (!$this->authorizationChecker->isGranted(self::VIEW, new Factura())) {
             throw new AccessDeniedException();
         }
 
@@ -157,7 +161,7 @@ class FacturaController extends AbstractController
         ]);
     }
 
-    #[Route('/facturi/consultatii_nefacturate_pacient', name: 'consultatii_nefacturate_pacient', methods: ['GET'])]
+    #[Route('/consultatii_nefacturate_pacient', name: 'consultatii_nefacturate_pacient', methods: ['GET'])]
     public function consultatiiNefacturatePacient(Request $request, ConsultatieService $consultatieService): Response
     {
         $serviciiPacient = $consultatieService
