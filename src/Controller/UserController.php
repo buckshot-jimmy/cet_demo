@@ -106,9 +106,7 @@ class UserController extends AbstractController
         $errors = $this->validator->validate($formData, $this->userConstraint);
 
         if (count($errors)) {
-            $messages = $this->adminService->buildValidationErrors($errors);
-
-            return $this->responseHelper->fail($messages);
+            return $this->responseHelper->fail($errors);
         }
 
         $user = $this->repo->saveUser($formData);
