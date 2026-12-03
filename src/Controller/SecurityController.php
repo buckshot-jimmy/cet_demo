@@ -133,9 +133,7 @@ class SecurityController extends AbstractController
         );
 
         if (count($errors)) {
-            $messages = $this->adminService->buildValidationErrors($errors);
-
-            return $this->responseHelper->fail($messages);
+            return $this->responseHelper->fail($errors);
         }
 
         $repo->saveFirstTimeNewPassword([
