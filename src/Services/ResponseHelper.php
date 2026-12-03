@@ -2,8 +2,11 @@
 
 namespace App\Services;
 
+use Symfony\Component\Form\FormError;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Validator\ConstraintViolation;
+use Symfony\Component\Validator\ConstraintViolationInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 class ResponseHelper
@@ -18,8 +21,20 @@ class ResponseHelper
         ], $data), Response::HTTP_OK);
     }
 
-    public function fail(string $messages = ''): JsonResponse
+    public function fail($errors = []): JsonResponse
     {
+        $messages = '';
+
+        foreach ($errors as $error) {
+            $error = match (true) {
+                $error instanceof FormError => $error->getMessage() . ' ' . $error->getOrigin()?->getName(),
+                $error instanceof ConstraintViolationInterface => $error->getMessage(),
+                default => (string) $error,
+            };
+
+            $messages .= " / " . $this->translator->trans($error);
+        }
+
         return new JsonResponse([
             'status' => Response::HTTP_BAD_REQUEST,
             'message' => $this->translator->trans('Failed operation') . ' ' . $messages,
