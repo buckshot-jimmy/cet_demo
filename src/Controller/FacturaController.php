@@ -81,9 +81,7 @@ class FacturaController extends AbstractController
         $errors = $this->validator->validate($invoice, $this->constraint);
 
         if (count($errors)) {
-            $messages = $this->adminService->buildValidationErrors($errors);
-
-            return $this->responseHelper->fail($messages);
+            return $this->responseHelper->fail($errors);
         }
 
         $this->facturaService->saveInvoice($invoice);
@@ -125,7 +123,7 @@ class FacturaController extends AbstractController
         }
 
         if ($factura->getStornare() instanceof Factura) {
-            return $this->responseHelper->fail('. Invoice already credited');
+            return $this->responseHelper->fail(['Invoice already credited']);
         }
 
         $this->facturaService->reverseInvoice($factura);
