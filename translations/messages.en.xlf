@@ -5,126 +5,489 @@
       <tool tool-id="symfony" tool-name="Symfony"/>
     </header>
     <body>
-      <trans-unit id="vyZsA__" resname="Failed operation">
-        <source>Failed operation</source>
-        <target>__Failed operation</target>
-      </trans-unit>
-      <trans-unit id="rTFEF91" resname="Successful operation">
-        <source>Successful operation</source>
-        <target>__Successful operation</target>
-      </trans-unit>
-      <trans-unit id="9xoApz3" resname="An error occured">
-        <source>An error occured</source>
-        <target>__An error occured</target>
-      </trans-unit>
-      <trans-unit id="r6xCcbn" resname="Invoice attached">
-        <source>Invoice attached</source>
-        <target>__Invoice attached</target>
-      </trans-unit>
-      <trans-unit id="Zmc7KUF" resname="Invoice already credited">
-        <source>Invoice already credited</source>
-        <target>__Invoice already credited</target>
-      </trans-unit>
-      <trans-unit id="x14Tpve" resname="Owner has open consultations">
-        <source>Owner has open consultations</source>
-        <target>__Owner has open consultations</target>
-      </trans-unit>
-      <trans-unit id="miS6rdT" resname="Patient has consultations or appointments.">
-        <source>Patient has consultations or appointments.</source>
-        <target>__Patient has consultations or appointments.</target>
-      </trans-unit>
-      <trans-unit id=".v2LpaA" resname="Exists">
-        <source>Exists</source>
-        <target>__Exists</target>
-      </trans-unit>
-      <trans-unit id="CG7_p2Q" resname="Invalid token">
-        <source>Invalid token</source>
-        <target>__Invalid token</target>
-      </trans-unit>
-      <trans-unit id=".oxgJFa" resname="Appointment cancelled">
-        <source>Appointment cancelled</source>
-        <target>__Appointment cancelled</target>
-      </trans-unit>
-      <trans-unit id="Oi_fWMC" resname="Unavailable time for doctor">
-        <source>Unavailable time for doctor</source>
-        <target>__Unavailable time for doctor</target>
-      </trans-unit>
-      <trans-unit id="VW_r7lx" resname="Consultation appointment">
-        <source>Consultation appointment</source>
-        <target>__Consultation appointment</target>
-      </trans-unit>
-      <trans-unit id="z9cih2K" resname="It can be paid">
-        <source>It can be paid</source>
-        <target>__It can be paid</target>
-      </trans-unit>
-      <trans-unit id="Y97D4YF" resname="There is a report for the selected data">
-        <source>There is a report for the selected data</source>
-        <target>__There is a report for the selected data</target>
-      </trans-unit>
-      <trans-unit id="Sahia_i" resname="No amounts to pay">
-        <source>No amounts to pay</source>
-        <target>__No amounts to pay</target>
-      </trans-unit>
-      <trans-unit id="X7vnC_p" resname="Data collection success">
-        <source>Data collection success</source>
-        <target>__Data collection success</target>
-      </trans-unit>
-      <trans-unit id="NXVyXNw" resname="Password changed">
-        <source>Password changed</source>
-        <target>__Password changed</target>
-      </trans-unit>
-      <trans-unit id="SheT6ZA" resname="User not found">
-        <source>User not found</source>
-        <target>__User not found</target>
-      </trans-unit>
-      <trans-unit id="PyRyfxB" resname="You have already requested a password reset">
-        <source>You have already requested a password reset</source>
-        <target>__You have already requested a password reset</target>
-      </trans-unit>
-      <trans-unit id="4O3_s6c" resname="Reset password">
-        <source>Reset password</source>
-        <target>__Reset password</target>
-      </trans-unit>
-      <trans-unit id="f3zWe89" resname="Invalid reset link">
-        <source>Invalid reset link</source>
-        <target>__Invalid reset link</target>
-      </trans-unit>
-      <trans-unit id="JJz.ItQ" resname="Passwords are not equal">
-        <source>Passwords are not equal</source>
-        <target>__Passwords are not equal</target>
-      </trans-unit>
-      <trans-unit id="ewipSWx" resname="Invalid 2FA request">
-        <source>Invalid 2FA request</source>
-        <target>__Invalid 2FA request</target>
-      </trans-unit>
-      <trans-unit id=".z.Hh8L" resname="2FA code is invalid. Please login again or request a new code.">
-        <source>2FA code is invalid. Please login again or request a new code.</source>
-        <target>__2FA code is invalid. Please login again or request a new code.</target>
-      </trans-unit>
-      <trans-unit id="vYH6_YT" resname="Could not send a new 2FA token. Please try again">
-        <source>Could not send a new 2FA token. Please try again</source>
-        <target>__Could not send a new 2FA token. Please try again</target>
-      </trans-unit>
-      <trans-unit id="_6Y84Bn" resname="A new 2FA token was sent to your email">
-        <source>A new 2FA token was sent to your email</source>
-        <target>__A new 2FA token was sent to your email</target>
-      </trans-unit>
-      <trans-unit id="zBHUFdk" resname="Access denied">
-        <source>Access denied</source>
-        <target>__Access denied</target>
-      </trans-unit>
-      <trans-unit id="oTSwi5F" resname="Failed sending email">
-        <source>Failed sending email</source>
-        <target>__Failed sending email</target>
-      </trans-unit>
-      <trans-unit id="peFKWNc" resname="Email sent">
-        <source>Email sent</source>
-        <target>__Email sent</target>
-      </trans-unit>
-      <trans-unit id="button.add">
-        <source>button.add</source>
-        <target>Add</target>
-      </trans-unit>
+      <trans-unit id="vyZsA" resname="Failed operation"><source>Failed operation</source><target>Failed operation</target></trans-unit>
+      <trans-unit id="rTFEF91" resname="Successful operation"><source>Successful operation</source><target>Successful operation</target></trans-unit>
+      <trans-unit id="9xoApz3" resname="An error occured"><source>An error occured</source><target>An error occured</target></trans-unit>
+      <trans-unit id="r6xCcbn" resname="Invoice attached"><source>Invoice attached</source><target>Invoice attached</target></trans-unit>
+      <trans-unit id="Zmc7KUF" resname="Invoice already credited"><source>Invoice already credited</source><target>Invoice already credited</target></trans-unit>
+      <trans-unit id="x14Tpve" resname="Owner has open consultations"><source>Owner has open consultations</source><target>Owner has open consultations</target></trans-unit>
+      <trans-unit id="miS6rdT" resname="Patient has consultations or appointments."><source>Patient has consultations or appointments.</source><target>Patient has consultations or appointments.</target></trans-unit>
+      <trans-unit id=".v2LpaA" resname="Exists"><source>Exists</source><target>Exists</target></trans-unit>
+      <trans-unit id="CG7_p2Q" resname="Invalid token"><source>Invalid token</source><target>Invalid token</target></trans-unit>
+      <trans-unit id=".oxgJFa" resname="Appointment cancelled"><source>Appointment cancelled</source><target>Appointment cancelled</target></trans-unit>
+      <trans-unit id="Oi_fWMC" resname="Unavailable time for doctor"><source>Unavailable time for doctor</source><target>Unavailable time for doctor</target></trans-unit>
+      <trans-unit id="VW_r7lx" resname="Consultation appointment"><source>Consultation appointment</source><target>Consultation appointment</target></trans-unit>
+      <trans-unit id="z9cih2K" resname="It can be paid"><source>It can be paid</source><target>It can be paid</target></trans-unit>
+      <trans-unit id="Y97D4YF" resname="There is a report for the selected data"><source>There is a report for the selected data</source><target>There is a report for the selected data</target></trans-unit>
+      <trans-unit id="Sahia_i" resname="No amounts to pay"><source>No amounts to pay</source><target>No amounts to pay.</target></trans-unit>
+      <trans-unit id="X7vnC_p" resname="Data collection success"><source>Data collection success</source><target>Data collection success</target></trans-unit>
+      <trans-unit id="NXVyXNw" resname="Password changed"><source>Password changed</source><target>Password changed</target></trans-unit>
+      <trans-unit id="SheT6ZA" resname="User not found"><source>User not found</source><target>User not found</target></trans-unit>
+      <trans-unit id="PyRyfxB" resname="You have already requested a password reset"><source>You have already requested a password reset</source><target>You have already requested a password reset</target></trans-unit>
+      <trans-unit id="4O3_s6c" resname="Reset password"><source>Reset password</source><target>Reset password</target></trans-unit>
+      <trans-unit id="f3zWe89" resname="Invalid reset link"><source>Invalid reset link</source><target>Invalid reset link</target></trans-unit>
+      <trans-unit id="JJz.ItQ" resname="Passwords are not equal"><source>Passwords are not equal</source><target>Passwords are not equal</target></trans-unit>
+      <trans-unit id="ewipSWx" resname="Invalid 2FA request"><source>Invalid 2FA request</source><target>Invalid 2FA request</target></trans-unit>
+      <trans-unit id=".z.Hh8L" resname="2FA code is invalid. Please login again or request a new code."><source>2FA code is invalid. Please login again or request a new code.</source><target>2FA code is invalid. Please login again or request a new code.</target></trans-unit>
+      <trans-unit id="vYH6_YT" resname="Could not send a new 2FA token. Please try again"><source>Could not send a new 2FA token. Please try again</source><target>Could not send a new 2FA token. Please try again</target></trans-unit>
+      <trans-unit id="_6Y84Bn" resname="A new 2FA token was sent to your email"><source>A new 2FA token was sent to your email</source><target>A new 2FA token was sent to your email</target></trans-unit>
+      <trans-unit id="zBHUFdk" resname="Access denied"><source>Access denied</source><target>Access denied</target></trans-unit>
+      <trans-unit id="oTSwi5F" resname="Failed sending email"><source>Failed sending email</source><target>Failed sending email</target></trans-unit>
+      <trans-unit id="peFKWNc" resname="Email sent"><source>Email sent</source><target>Email sent</target></trans-unit>
+      <trans-unit id="mnJL3fQ" resname="button.add"><source>button.add</source><target>Add</target></trans-unit>
+      <trans-unit id="login.welcome"><source>login.welcome</source><target>Welcome!</target></trans-unit>
+      <trans-unit id="login.username"><source>login.username</source><target>Username</target></trans-unit>
+      <trans-unit id="login.password"><source>login.password</source><target>Password</target></trans-unit>
+      <trans-unit id="login.rememberme"><source>login.rememberme</source><target>Remember me</target></trans-unit>
+      <trans-unit id="login.login.btn"><source>login.login.btn</source><target>Login</target></trans-unit>
+      <trans-unit id="login.forgot.password"><source>login.forgot.password</source><target>Forgot password?</target></trans-unit>
+      <trans-unit id="logout.logged.with"><source>logout.logged.with</source><target>You are logged in with</target></trans-unit>
+      <trans-unit id="logout.logout"><source>logout.logout</source><target>Do you want to log out?</target></trans-unit>
+      <trans-unit id="logout.dashboard"><source>logout.dashboard</source><target>Go to dashboard</target></trans-unit>
+      <trans-unit id="logout.or"><source>logout.or</source><target>or</target></trans-unit>
+      <trans-unit id="ui.001"><source>Reception</source><target>Reception</target></trans-unit>
+      <trans-unit id="ui.002"><source>Patients</source><target>Patients</target></trans-unit>
+      <trans-unit id="ui.003"><source>Services and rates</source><target>Services and rates</target></trans-unit>
+      <trans-unit id="ui.004"><source>Billing</source><target>Billing</target></trans-unit>
+      <trans-unit id="ui.005"><source>Invoices</source><target>Invoices</target></trans-unit>
+      <trans-unit id="ui.006"><source>Corporate clients</source><target>Corporate clients</target></trans-unit>
+      <trans-unit id="ui.007"><source>Companies (owners)</source><target>Companies (owners)</target></trans-unit>
+      <trans-unit id="ui.008"><source>unbilledCons</source><target>Unbilled consultations</target></trans-unit>
+      <trans-unit id="ui.009"><source>Appointments</source><target>Appointments</target></trans-unit>
+      <trans-unit id="ui.010"><source>Medical office</source><target>Medical office</target></trans-unit>
+      <trans-unit id="ui.011"><source>Consultations</source><target>Consultations</target></trans-unit>
+      <trans-unit id="ui.012"><source>Reports</source><target>Reports</target></trans-unit>
+      <trans-unit id="ui.013"><source>Users</source><target>Users</target></trans-unit>
+      <trans-unit id="ui.014"><source>Language</source><target>Language</target></trans-unit>
+      <trans-unit id="ui.015"><source>Profile</source><target>Profile</target></trans-unit>
+      <trans-unit id="ui.016"><source>Announcement</source><target>Announcement</target></trans-unit>
+      <trans-unit id="ui.017"><source>Log out</source><target>Log out</target></trans-unit>
+      <trans-unit id="ui.018"><source>Log out?</source><target>Log out?</target></trans-unit>
+      <trans-unit id="ui.019"><source>Click to log out.</source><target>Click to log out.</target></trans-unit>
+      <trans-unit id="ui.020"><source>Cancel</source><target>Cancel</target></trans-unit>
+      <trans-unit id="ui.021"><source>Current consultations in office</source><target>Current consultations in office</target></trans-unit>
+      <trans-unit id="ui.022"><source>Patient consultations, investigations, and documents</source><target>Patient consultations, investigations, and documents</target></trans-unit>
+      <trans-unit id="ui.023"><source>Patients - unbilled consultations</source><target>Patients - unbilled consultations</target></trans-unit>
+      <trans-unit id="ui.024"><source>Companies</source><target>Companies</target></trans-unit>
+      <trans-unit id="ui.025"><source>Companies - owners</source><target>Companies - owners</target></trans-unit>
+      <trans-unit id="ui.026"><source>Patient list</source><target>Patient list</target></trans-unit>
+      <trans-unit id="ui.027"><source>Patient list in office</source><target>Patient list in office</target></trans-unit>
+      <trans-unit id="ui.028"><source>Patient appointments</source><target>Patient appointments</target></trans-unit>
+      <trans-unit id="ui.029"><source>Payments to collaborating doctors</source><target>Payments to collaborating doctors</target></trans-unit>
+      <trans-unit id="ui.030"><source>Generate</source><target>Generate</target></trans-unit>
+      <trans-unit id="ui.031"><source>addRate</source><target>Add rate</target></trans-unit>
+      <trans-unit id="ui.032"><source>addService</source><target>Add service</target></trans-unit>
+      <trans-unit id="ui.0321"><source>editService</source><target>Edit service</target></trans-unit>
+      <trans-unit id="ui.0322"><source>deleteService</source><target>Delete the service?</target></trans-unit>
+      <trans-unit id="ui.0323"><source>deleteSelectedOwner</source><target>Delete selected owner?</target></trans-unit>
+      <trans-unit id="ui.033"><source>Edit consultation</source><target>Edit consultation</target></trans-unit>
+      <trans-unit id="ui.034"><source>HISTORY</source><target>HISTORY</target></trans-unit>
+      <trans-unit id="ui.035"><source>Investigations</source><target>Investigations</target></trans-unit>
+      <trans-unit id="ui.036"><source>All</source><target>All</target></trans-unit>
+      <trans-unit id="ui.037"><source>Registration number</source><target>Registration number</target></trans-unit>
+      <trans-unit id="ui.038"><source>Patient</source><target>Patient</target></trans-unit>
+      <trans-unit id="ui.039"><source>Date of birth</source><target>Date of birth</target></trans-unit>
+      <trans-unit id="ui.040"><source>CNP / ID card</source><target>CNP / ID card</target></trans-unit>
+      <trans-unit id="ui.041"><source>Doctor</source><target>Doctor</target></trans-unit>
+      <trans-unit id="ui.042"><source>- Choose -</source><target>- Choose -</target></trans-unit>
+      <trans-unit id="ui.043"><source>Service</source><target>Service</target></trans-unit>
+      <trans-unit id="ui.044"><source>Diagnosis</source><target>Diagnosis</target></trans-unit>
+      <trans-unit id="ui.045"><source>Consultation</source><target>Consultation</target></trans-unit>
+      <trans-unit id="ui.046"><source>Recommendations and treatment</source><target>Recommendations and treatment</target></trans-unit>
+      <trans-unit id="ui.047"><source>Investigations performed</source><target>Investigations performed</target></trans-unit>
+      <trans-unit id="ui.048"><source>Treatments received</source><target>Treatments received</target></trans-unit>
+      <trans-unit id="ui.049"><source>Observations</source><target>Observations</target></trans-unit>
+      <trans-unit id="ui.050"><source>Consultation location</source><target>Consultation location</target></trans-unit>
+      <trans-unit id="ui.051"><source>Home</source><target>Home</target></trans-unit>
+      <trans-unit id="ui.052"><source>Referring doctor (search or enter)</source><target>Referring doctor (search or enter)</target></trans-unit>
+      <trans-unit id="ui.053"><source>Name and stamp number</source><target>Name and stamp number</target></trans-unit>
+      <trans-unit id="ui.054"><source>Consultation rate</source><target>Consultation rate</target></trans-unit>
+      <trans-unit id="ui.055"><source>Save</source><target>Save</target></trans-unit>
+      <trans-unit id="ui.056"><source>Edit investigation</source><target>Edit investigation</target></trans-unit>
+      <trans-unit id="ui.057"><source>Assessments</source><target>Assessments</target></trans-unit>
+      <trans-unit id="ui.058"><source>Investigation result</source><target>Investigation result</target></trans-unit>
+      <trans-unit id="ui.059"><source>Conclusion</source><target>Conclusion</target></trans-unit>
+      <trans-unit id="ui.060"><source>Investigation rate</source><target>Investigation rate</target></trans-unit>
+      <trans-unit id="ui.061"><source>Edit psychological assessment</source><target>Edit psychological assessment</target></trans-unit>
+      <trans-unit id="ui.062"><source>Psychodiagnostic and assessment objective</source><target>Psychodiagnostic and assessment objective</target></trans-unit>
+      <trans-unit id="ui.063"><source>Brief description of psychological components</source><target>Brief description of psychological components</target></trans-unit>
+      <trans-unit id="ui.064"><source>Subjective/emotional level (including satisfaction/quality of life)</source><target>Subjective/emotional level (including satisfaction/quality of life)</target></trans-unit>
+      <trans-unit id="ui.065"><source>What was assessed?</source><target>What was assessed?</target></trans-unit>
+      <trans-unit id="ui.066"><source>What was it assessed with?</source><target>What was it assessed with?</target></trans-unit>
+      <trans-unit id="ui.067"><source>Cognitive level</source><target>Cognitive level</target></trans-unit>
+      <trans-unit id="ui.068"><source>Behavioral level</source><target>Behavioral level</target></trans-unit>
+      <trans-unit id="ui.069"><source>Psychophysiological level</source><target>Psychophysiological level</target></trans-unit>
+      <trans-unit id="ui.070"><source>Personality level and defensive/adaptive mechanisms</source><target>Personality level and defensive/adaptive mechanisms</target></trans-unit>
+      <trans-unit id="ui.071"><source>Interpersonal relationship level (including couples, family, groups, etc.)</source><target>Interpersonal relationship level (including couples, family, groups, etc.)</target></trans-unit>
+      <trans-unit id="ui.072"><source>Conclusions</source><target>Conclusions</target></trans-unit>
+      <trans-unit id="ui.073"><source>Recommendations</source><target>Recommendations</target></trans-unit>
+      <trans-unit id="ui.074"><source>Assessment location</source><target>Assessment location</target></trans-unit>
+      <trans-unit id="ui.075"><source>Psychological assessment rate</source><target>Psychological assessment rate</target></trans-unit>
+      <trans-unit id="ui.076"><source>Investigation</source><target>Investigation</target></trans-unit>
+      <trans-unit id="ui.077"><source>Copy</source><target>Copy</target></trans-unit>
+      <trans-unit id="ui.078"><source>Copy all</source><target>Copy all</target></trans-unit>
+      <trans-unit id="ui.079"><source>Add patient</source><target>Add patient</target></trans-unit>
+      <trans-unit id="ui.080"><source>Confirm</source><target>Confirm</target></trans-unit>
+      <trans-unit id="ui.081"><source>Add appointment</source><target>Add appointment</target></trans-unit>
+      <trans-unit id="ui.082"><source>Appointment date</source><target>Appointment date</target></trans-unit>
+      <trans-unit id="ui.083"><source>Appointment time</source><target>Appointment time</target></trans-unit>
+      <trans-unit id="ui.084"><source>Add user</source><target>Add user</target></trans-unit>
+      <trans-unit id="ui.085"><source>Last name</source><target>Last name</target></trans-unit>
+      <trans-unit id="ui.086"><source>First name</source><target>First name</target></trans-unit>
+      <trans-unit id="ui.087"><source>Username</source><target>Username</target></trans-unit>
+      <trans-unit id="ui.088"><source>Phone</source><target>Phone</target></trans-unit>
+      <trans-unit id="ui.089"><source>Role</source><target>Role</target></trans-unit>
+      <trans-unit id="ui.090"><source>Stamp number - doctors</source><target>Stamp number - doctors</target></trans-unit>
+      <trans-unit id="ui.091"><source>Title - doctors</source><target>Title - doctors</target></trans-unit>
+      <trans-unit id="ui.092"><source>Specialty - doctors</source><target>Specialty - doctors</target></trans-unit>
+      <trans-unit id="ui.093"><source>addOwner</source><target>Add company - owner</target></trans-unit>
+      <trans-unit id="ui.0931"><source>editOwner</source><target>Edit company - owner</target></trans-unit>
+      <trans-unit id="ui.094"><source>Name</source><target>Name</target></trans-unit>
+      <trans-unit id="ui.095"><source>Company name</source><target>Company name</target></trans-unit>
+      <trans-unit id="ui.096"><source>Address</source><target>Address</target></trans-unit>
+      <trans-unit id="ui.097"><source>Company address</source><target>Company address</target></trans-unit>
+      <trans-unit id="ui.098"><source>invoiceSeries</source><target>Invoice series</target></trans-unit>
+      <trans-unit id="ui.099"><source>tradeRegNo</source><target>Trade Register No.</target></trans-unit>
+      <trans-unit id="ui.100"><source>shareCapitalRon</source><target>Share capital (RON)</target></trans-unit>
+      <trans-unit id="ui.101"><source>shareCapital</source><target>Share capital</target></trans-unit>
+      <trans-unit id="ui.102"><source>bankAccount</source><target>Bank account</target></trans-unit>
+      <trans-unit id="ui.103"><source>addCorporateClient</source><target>Add corporate client</target></trans-unit>
+      <trans-unit id="ui.1031"><source>editCorporateClient</source><target>Edit corporate client</target></trans-unit>
+      <trans-unit id="ui.1033"><source>deleteCorporateClient</source><target>Delete the selected client?</target></trans-unit>
+      <trans-unit id="ui.104"><source>Rate (RON)</source><target>Rate (RON)</target></trans-unit>
+      <trans-unit id="ui.105"><source>Doctor percentage</source><target>Doctor percentage</target></trans-unit>
+      <trans-unit id="ui.106"><source>VAT rate</source><target>VAT rate</target></trans-unit>
+      <trans-unit id="ui.107"><source>Add collaborator report</source><target>Add collaborator report</target></trans-unit>
+      <trans-unit id="ui.108"><source>-- Choose --</source><target>-- Choose --</target></trans-unit>
+      <trans-unit id="ui.109"><source>Collaborator</source><target>Collaborator</target></trans-unit>
+      <trans-unit id="ui.110"><source>Month</source><target>Month</target></trans-unit>
+      <trans-unit id="ui.111"><source>Amount (RON)</source><target>Amount (RON)</target></trans-unit>
+      <trans-unit id="ui.112"><source>Pay</source><target>Pay</target></trans-unit>
+      <trans-unit id="ui.113"><source>Type</source><target>Type</target></trans-unit>
+      <trans-unit id="ui.114"><source>Psychodiagnostic</source><target>Psychodiagnostic</target></trans-unit>
+      <trans-unit id="ui.115"><source>Issue invoice</source><target>Issue invoice</target></trans-unit>
+      <trans-unit id="ui.116"><source>Supplier</source><target>Supplier</target></trans-unit>
+      <trans-unit id="ui.117"><source>Patient - search by CNP</source><target>Patient - search by CNP</target></trans-unit>
+      <trans-unit id="ui.118"><source>Corporate client - search by CUI</source><target>Corporate client - search by CUI</target></trans-unit>
+      <trans-unit id="ui.119"><source>Amount</source><target>Amount</target></trans-unit>
+      <trans-unit id="ui.120"><source>lei</source><target>lei</target></trans-unit>
+      <trans-unit id="ui.121"><source>Patient - payment</source><target>Patient - payment</target></trans-unit>
+      <trans-unit id="ui.122"><source>Service value</source><target>Service value</target></trans-unit>
+      <trans-unit id="ui.123"><source>Collect payment</source><target>Collect payment</target></trans-unit>
+      <trans-unit id="ui.124"><source>For collaborator reporting and invoicing</source><target>For collaborator reporting and invoicing</target></trans-unit>
+      <trans-unit id="ui.125"><source>Change password</source><target>Change password</target></trans-unit>
+      <trans-unit id="ui.126"><source>Password</source><target>Password</target></trans-unit>
+      <trans-unit id="ui.127"><source>Re-enter password</source><target>Re-enter password</target></trans-unit>
+      <trans-unit id="ui.128"><source>Delete</source><target>Delete</target></trans-unit>
+      <trans-unit id="ui.129"><source>Close</source><target>Close</target></trans-unit>
+      <trans-unit id="ui.1291"><source>Open</source><target>Open</target></trans-unit>
+      <trans-unit id="ui.130"><source>Edit profile</source><target>Edit profile</target></trans-unit>
+      <trans-unit id="ui.131"><source>Stamp number</source><target>Stamp number</target></trans-unit>
+      <trans-unit id="ui.132"><source>Title</source><target>Title</target></trans-unit>
+      <trans-unit id="ui.133"><source>Specialty</source><target>Specialty</target></trans-unit>
+      <trans-unit id="ui.134"><source>Send invoice by email</source><target>Send invoice by email</target></trans-unit>
+      <trans-unit id="ui.135"><source>Send</source><target>Send</target></trans-unit>
+      <trans-unit id="ui.136"><source>Close / open</source><target>Close / open</target></trans-unit>
+      <trans-unit id="ui.137"><source>Close all of the patient’s consultations</source><target>Close all of the patient’s consultations</target></trans-unit>
+      <trans-unit id="ui.138"><source>Close all consultations for the selected patient?</source><target>Close all consultations for the selected patient?</target></trans-unit>
+      <trans-unit id="ui.139"><source>User announcement</source><target>User announcement</target></trans-unit>
+      <trans-unit id="ui.140"><source>Message</source><target>Message</target></trans-unit>
+      <trans-unit id="ui.141"><source>Active</source><target>Active</target></trans-unit>
+      <trans-unit id="ui.142"><source>Inactive</source><target>Inactive</target></trans-unit>
+      <trans-unit id="ui.143"><source>Collaborator payment</source><target>Collaborator payment</target></trans-unit>
+      <trans-unit id="ui.144"><source>unbilledConsList</source><target>Unbilled consultations list</target></trans-unit>
+      <trans-unit id="ui.145"><source>Search</source><target>Search</target></trans-unit>
+      <trans-unit id="ui.146"><source>Invoice</source><target>Invoice</target></trans-unit>
+      <trans-unit id="ui.147"><source>Patient - add consultation/investigation</source><target>Patient - add consultation/investigation</target></trans-unit>
+      <trans-unit id="ui.148"><source>SELECT CONSULTATIONS / INVESTIGATIONS</source><target>SELECT CONSULTATIONS / INVESTIGATIONS</target></trans-unit>
+      <trans-unit id="ui.149"><source>Services available to the patient</source><target>Services available to the patient</target></trans-unit>
+      <trans-unit id="ui.150"><source>Patient services in open or unpaid consultations today</source><target>Patient services in open or unpaid consultations today</target></trans-unit>
+      <trans-unit id="ui.151"><source>Patient - consultations / investigations list</source><target>Patient - consultations / investigations list</target></trans-unit>
+      <trans-unit id="consInvList"><source>consInvList</source><target>consultations / investigations list</target></trans-unit>
+      <trans-unit id="ui.152"><source>Void invoice</source><target>Void invoice</target></trans-unit>
+      <trans-unit id="ui.153"><source>Void the selected invoice?</source><target>Void the selected invoice?</target></trans-unit>
+      <trans-unit id="ui.154"><source>Hello,</source><target>Hello,</target></trans-unit>
+      <trans-unit id="ui.155"><source>Your authentication code is:</source><target>Your authentication code is:</target></trans-unit>
+      <trans-unit id="ui.156"><source>This code can only be used once.</source><target>This code can only be used once.</target></trans-unit>
+      <trans-unit id="ui.157"><source>Your invoice is attached.</source><target>Your invoice is attached.</target></trans-unit>
+      <trans-unit id="ui.158"><source>You have an appointment at the MIND RESET clinic on</source><target>You have an appointment at the MIND RESET clinic on</target></trans-unit>
+      <trans-unit id="ui.159"><source>at</source><target>at</target></trans-unit>
+      <trans-unit id="ui.160"><source>Price</source><target>Price</target></trans-unit>
+      <trans-unit id="ui.161"><source>Cancel appointment</source><target>Cancel appointment</target></trans-unit>
+      <trans-unit id="ui.162"><source>To reset your password, click the link below:</source><target>To reset your password, click the link below:</target></trans-unit>
+      <trans-unit id="ui.163"><source>The link expires in 1 hour.</source><target>The link expires in 1 hour.</target></trans-unit>
+      <trans-unit id="ui.164"><source>The code you entered is incorrect.</source><target>The code you entered is incorrect.</target></trans-unit>
+      <trans-unit id="ui.165"><source>Enter the code sent to your email</source><target>Enter the code sent to your email</target></trans-unit>
+      <trans-unit id="ui.166"><source>Code</source><target>Code</target></trans-unit>
+      <trans-unit id="ui.167"><source>Log in</source><target>Log in</target></trans-unit>
+      <trans-unit id="ui.168"><source>Resend code</source><target>Resend code</target></trans-unit>
+      <trans-unit id="ui.169"><source>Administration</source><target>Administration</target></trans-unit>
+      <trans-unit id="ui.170"><source>Total number of patients</source><target>Total number of patients</target></trans-unit>
+      <trans-unit id="ui.171"><source>Total number of medical services</source><target>Total number of medical services</target></trans-unit>
+      <trans-unit id="ui.172"><source>Patients consulted</source><target>Patients consulted</target></trans-unit>
+      <trans-unit id="ui.173"><source>Number of medical services</source><target>Number of medical services</target></trans-unit>
+      <trans-unit id="ui.174"><source>Patient count chart</source><target>Patient count chart</target></trans-unit>
+      <trans-unit id="ui.175"><source>Collections</source><target>Collections</target></trans-unit>
+      <trans-unit id="ui.176"><source>Collections chart</source><target>Collections chart</target></trans-unit>
+      <trans-unit id="ui.177"><source>Report</source><target>Report</target></trans-unit>
+      <trans-unit id="ui.178"><source>Patient ID</source><target>Patient ID</target></trans-unit>
+      <trans-unit id="ui.179"><source>Referring doctor</source><target>Referring doctor</target></trans-unit>
+      <trans-unit id="ui.180"><source>Age</source><target>Age</target></trans-unit>
+      <trans-unit id="ui.181"><source>Registration no.</source><target>Registration no.</target></trans-unit>
+      <trans-unit id="ui.182"><source>Examination date</source><target>Examination date</target></trans-unit>
+      <trans-unit id="ui.183"><source>Examiner</source><target>Examiner</target></trans-unit>
+      <trans-unit id="ui.184"><source>Result</source><target>Result</target></trans-unit>
+      <trans-unit id="ui.185"><source>Professional title</source><target>Professional title</target></trans-unit>
+      <trans-unit id="ui.186"><source>Signature and stamp</source><target>Signature and stamp</target></trans-unit>
+      <trans-unit id="ui.187"><source>PSYCHODIAGNOSTIC AND CLINICAL ASSESSMENT REPORT</source><target>PSYCHODIAGNOSTIC AND CLINICAL ASSESSMENT REPORT</target></trans-unit>
+      <trans-unit id="ui.188"><source>I. Patient information:</source><target>I. Patient information:</target></trans-unit>
+      <trans-unit id="ui.189"><source>Sex</source><target>Sex</target></trans-unit>
+      <trans-unit id="ui.190"><source>County</source><target>County</target></trans-unit>
+      <trans-unit id="ui.191"><source>Locality</source><target>Locality</target></trans-unit>
+      <trans-unit id="ui.192"><source>II. Psychodiagnostic and assessment objective:</source><target>II. Psychodiagnostic and assessment objective:</target></trans-unit>
+      <trans-unit id="ui.193"><source>III. Brief description of psychological components</source><target>III. Brief description of psychological components</target></trans-unit>
+      <trans-unit id="ui.194"><source>What was it assessed with? (tests/tasks/samples and/or interviews)</source><target>What was it assessed with? (tests/tasks/samples and/or interviews)</target></trans-unit>
+      <trans-unit id="ui.195"><source>IV. Conclusions:</source><target>IV. Conclusions:</target></trans-unit>
+      <trans-unit id="ui.196"><source>V. Recommendations:</source><target>V. Recommendations:</target></trans-unit>
+      <trans-unit id="ui.197"><source>Consultation record</source><target>Consultation record</target></trans-unit>
+      <trans-unit id="ui.198"><source>Healthcare facility</source><target>Healthcare facility</target></trans-unit>
+      <trans-unit id="ui.199"><source>Personal identification number</source><target>Personal identification number</target></trans-unit>
+      <trans-unit id="ui.200"><source>MEDICAL CONSULTATION RECORD</source><target>MEDICAL CONSULTATION RECORD</target></trans-unit>
+      <trans-unit id="ui.201"><source>year</source><target>year</target></trans-unit>
+      <trans-unit id="ui.2011"><source>years</source><target>years</target></trans-unit>
+      <trans-unit id="ui.202"><source>month</source><target>month</target></trans-unit>
+      <trans-unit id="ui.203"><source>day</source><target>day</target></trans-unit>
+      <trans-unit id="ui.204"><source>Marital status</source><target>Marital status</target></trans-unit>
+      <trans-unit id="ui.205"><source>Occupation</source><target>Occupation</target></trans-unit>
+      <trans-unit id="ui.206"><source>Workplace</source><target>Workplace</target></trans-unit>
+      <trans-unit id="ui.207"><source>Changes of:</source><target>Changes of:</target></trans-unit>
+      <trans-unit id="ui.208"><source>Address:</source><target>Address:</target></trans-unit>
+      <trans-unit id="ui.209"><source>Workplace:</source><target>Workplace:</target></trans-unit>
+      <trans-unit id="ui.210"><source>Medical history:</source><target>Medical history:</target></trans-unit>
+      <trans-unit id="ui.211"><source>Family history:</source><target>Family history:</target></trans-unit>
+      <trans-unit id="ui.212"><source>Personal history:</source><target>Personal history:</target></trans-unit>
+      <trans-unit id="ui.213"><source>Working conditions:</source><target>Working conditions:</target></trans-unit>
+      <trans-unit id="ui.214"><source>CONSULTATIONS, INVESTIGATIONS</source><target>CONSULTATIONS, INVESTIGATIONS</target></trans-unit>
+      <trans-unit id="ui.215"><source>Date</source><target>Date</target></trans-unit>
+      <trans-unit id="ui.216"><source>Symptoms</source><target>Symptoms</target></trans-unit>
+      <trans-unit id="ui.217"><source>Code</source><target>Code</target></trans-unit>
+      <trans-unit id="ui.218"><source>Prescriptions</source><target>Prescriptions</target></trans-unit>
+      <trans-unit id="ui.219"><source>Medical leave days</source><target>Medical leave days</target></trans-unit>
+      <trans-unit id="ui.220"><source>Certificate no.</source><target>Certificate no.</target></trans-unit>
+      <trans-unit id="ui.221"><source>office</source><target>office</target></trans-unit>
+      <trans-unit id="ui.222"><source>home</source><target>home</target></trans-unit>
+      <trans-unit id="ui.223"><source>The doctor’s signature and stamp must be entered after each consultation.</source><target>The doctor’s signature and stamp must be entered after each consultation.</target></trans-unit>
+      <trans-unit id="ui.224"><source>Payment report for %month% %year% - collaborating doctor: %doctor%</source><target>Payment report for %month% %year% - collaborating doctor: %doctor%</target></trans-unit>
+      <trans-unit id="ui.225"><source>Patient last name</source><target>Patient last name</target></trans-unit>
+      <trans-unit id="ui.226"><source>Patient first name</source><target>Patient first name</target></trans-unit>
+      <trans-unit id="ui.227"><source>Patient CNP</source><target>Patient CNP</target></trans-unit>
+      <trans-unit id="ui.228"><source>Amount collected</source><target>Amount collected</target></trans-unit>
+      <trans-unit id="ui.229"><source>Collaborator percentage</source><target>Collaborator percentage</target></trans-unit>
+      <trans-unit id="ui.230"><source>Amount payable (RON)</source><target>Amount payable (RON)</target></trans-unit>
+      <trans-unit id="ui.231"><source>Total payable</source><target>Total payable</target></trans-unit>
+      <trans-unit id="ui.232"><source>Status</source><target>Status</target></trans-unit>
+      <trans-unit id="ui.233"><source>Bank</source><target>Bank</target></trans-unit>
+      <trans-unit id="ui.234"><source>Registered address</source><target>Registered address</target></trans-unit>
+      <trans-unit id="ui.235"><source>Invoice no.</source><target>Invoice no.</target></trans-unit>
+      <trans-unit id="ui.236"><source>Buyer</source><target>Buyer</target></trans-unit>
+      <trans-unit id="ui.237"><source>VAT rate: “VAT exempt under Article 292 of the Fiscal Code”</source><target>VAT rate: “VAT exempt under Article 292 of the Fiscal Code”</target></trans-unit>
+      <trans-unit id="ui.238"><source>No.</source><target>No.</target></trans-unit>
+      <trans-unit id="ui.239"><source>Service description</source><target>Service description</target></trans-unit>
+      <trans-unit id="ui.240"><source>Unit</source><target>Unit</target></trans-unit>
+      <trans-unit id="ui.241"><source>Quantity</source><target>Quantity</target></trans-unit>
+      <trans-unit id="ui.242"><source>Unit price - lei</source><target>Unit price - lei</target></trans-unit>
+      <trans-unit id="ui.243"><source>Amount - lei</source><target>Amount - lei</target></trans-unit>
+      <trans-unit id="ui.244"><source>Credit note for invoice</source><target>Credit note for invoice</target></trans-unit>
+      <trans-unit id="ui.245"><source>Supplier signature and stamp</source><target>Supplier signature and stamp</target></trans-unit>
+      <trans-unit id="ui.246"><source>Shipping details</source><target>Shipping details</target></trans-unit>
+      <trans-unit id="ui.247"><source>Representative’s name</source><target>Representative’s name</target></trans-unit>
+      <trans-unit id="ui.248"><source>ID card</source><target>ID card</target></trans-unit>
+      <trans-unit id="ui.249"><source>issued by</source><target>issued by</target></trans-unit>
+      <trans-unit id="ui.250"><source>Means of transport</source><target>Means of transport</target></trans-unit>
+      <trans-unit id="ui.251"><source>Date and time of dispatch</source><target>Date and time of dispatch</target></trans-unit>
+      <trans-unit id="ui.252"><source>Signatures</source><target>Signatures</target></trans-unit>
+      <trans-unit id="ui.253"><source>Recipient’s signature:</source><target>Recipient’s signature:</target></trans-unit>
+      <trans-unit id="ui.254"><source>Total due - lei:</source><target>Total due - lei:</target></trans-unit>
+      <trans-unit id="ui.255"><source>Payment due date:</source><target>Payment due date:</target></trans-unit>
+      <trans-unit id="ui.256"><source>Contract/agreement no.</source><target>Contract/agreement no.</target></trans-unit>
+      <trans-unit id="ui.257"><source>MEDICAL REPORT</source><target>MEDICAL REPORT</target></trans-unit>
+      <trans-unit id="ui.258"><source>Regarding Mr/Ms %patient%, born on %birth_date%, personal identification number</source><target>Regarding Mr/Ms %patient%, born on %birth_date%, personal identification number</target></trans-unit>
+      <trans-unit id="ui.259"><source>residing at</source><target>residing at</target></trans-unit>
+      <trans-unit id="ui.260"><source>locality</source><target>locality</target></trans-unit>
+      <trans-unit id="ui.261"><source>county/district</source><target>county/district</target></trans-unit>
+      <trans-unit id="ui.262"><source>was assessed at our clinic on</source><target>was assessed at our clinic on</target></trans-unit>
+      <trans-unit id="ui.263"><source>consultation register no.</source><target>consultation register no.</target></trans-unit>
+      <trans-unit id="ui.264"><source>Clinical diagnosis:</source><target>Clinical diagnosis:</target></trans-unit>
+      <trans-unit id="ui.265"><source>Medical history *):</source><target>Medical history *):</target></trans-unit>
+      <trans-unit id="ui.266"><source>Detailed physical examination *):</source><target>Detailed physical examination *):</target></trans-unit>
+      <trans-unit id="ui.267"><source>Clinical and paraclinical investigations *):</source><target>Clinical and paraclinical investigations *):</target></trans-unit>
+      <trans-unit id="ui.268"><source>Observations:</source><target>Observations:</target></trans-unit>
+      <trans-unit id="ui.269"><source>Doctor’s signature and stamp,</source><target>Doctor’s signature and stamp,</target></trans-unit>
+      <trans-unit id="ui.270"><source>The information recorded must support the clinical diagnosis and the stage of the conditions presented. For patients who cannot be transported, the medical report must include information that medically justifies their inability to travel.</source><target>The information recorded must support the clinical diagnosis and the stage of the conditions presented. For patients who cannot be transported, the medical report must include information that medically justifies their inability to travel.</target></trans-unit>
+      <trans-unit id="ui.271"><source>MEDICAL LETTER*</source><target>MEDICAL LETTER*</target></trans-unit>
+      <trans-unit id="ui.272"><source>Dear colleague, we would like to inform you that</source><target>Dear colleague, we would like to inform you that</target></trans-unit>
+      <trans-unit id="ui.273"><source>born on</source><target>born on</target></trans-unit>
+      <trans-unit id="ui.274"><source>was examined at our clinic on</source><target>was examined at our clinic on</target></trans-unit>
+      <trans-unit id="ui.275"><source>Reason for visit:</source><target>Reason for visit:</target></trans-unit>
+      <trans-unit id="ui.276"><source>Diagnosis:</source><target>Diagnosis:</target></trans-unit>
+      <trans-unit id="ui.277"><source>Risk factors</source><target>Risk factors</target></trans-unit>
+      <trans-unit id="ui.278"><source>Clinical examination:</source><target>Clinical examination:</target></trans-unit>
+      <trans-unit id="ui.279"><source>Laboratory tests:</source><target>Laboratory tests:</target></trans-unit>
+      <trans-unit id="ui.280"><source>with normal values</source><target>with normal values</target></trans-unit>
+      <trans-unit id="ui.281"><source>with abnormal values</source><target>with abnormal values</target></trans-unit>
+      <trans-unit id="ui.282"><source>Paraclinical tests:</source><target>Paraclinical tests:</target></trans-unit>
+      <trans-unit id="ui.283"><source>Other:</source><target>Other:</target></trans-unit>
+      <trans-unit id="ui.284"><source>Treatment provided:</source><target>Treatment provided:</target></trans-unit>
+      <trans-unit id="ui.285"><source>Other information regarding the insured person’s health:</source><target>Other information regarding the insured person’s health:</target></trans-unit>
+      <trans-unit id="ui.286"><source>Return for admission:</source><target>Return for admission:</target></trans-unit>
+      <trans-unit id="ui.287"><source>yes, return for admission within</source><target>yes, return for admission within</target></trans-unit>
+      <trans-unit id="ui.288"><source>no, return for admission is not necessary</source><target>no, return for admission is not necessary</target></trans-unit>
+      <trans-unit id="ui.289"><source>You must complete one of the following three items:</source><target>You must complete one of the following three items:</target></trans-unit>
+      <trans-unit id="ui.290"><source>A medical prescription was issued; enter its series and number</source><target>A medical prescription was issued; enter its series and number</target></trans-unit>
+      <trans-unit id="ui.291"><source>No medical prescription was issued</source><target>No medical prescription was issued</target></trans-unit>
+      <trans-unit id="ui.292"><source>A medical leave certificate was issued upon discharge / outpatient consultation; enter its series and number</source><target>A medical leave certificate was issued upon discharge / outpatient consultation; enter its series and number</target></trans-unit>
+      <trans-unit id="ui.293"><source>No medical leave certificate was issued upon discharge</source><target>No medical leave certificate was issued upon discharge</target></trans-unit>
+      <trans-unit id="ui.294"><source>You must complete one of the following two items:</source><target>You must complete one of the following two items:</target></trans-unit>
+      <trans-unit id="ui.295"><source>A recommendation for home medical care / palliative care at home was issued</source><target>A recommendation for home medical care / palliative care at home was issued</target></trans-unit>
+      <trans-unit id="ui.296"><source>No recommendation for home medical care / palliative care was issued because it was not needed</source><target>No recommendation for home medical care / palliative care was issued because it was not needed</target></trans-unit>
+      <trans-unit id="ui.297"><source>A medical device prescription for outpatient care was issued</source><target>A medical device prescription for outpatient care was issued</target></trans-unit>
+      <trans-unit id="ui.298"><source>No medical device prescription for outpatient care was issued because it was not needed</source><target>No medical device prescription for outpatient care was issued because it was not needed</target></trans-unit>
+      <trans-unit id="ui.299"><source>endorsed by the County Diabetes Program Implementation Unit</source><target>endorsed by the County Diabetes Program Implementation Unit</target></trans-unit>
+      <trans-unit id="ui.300"><source>County diabetes unit:</source><target>County diabetes unit:</target></trans-unit>
+      <trans-unit id="ui.301"><source>Insured person’s registration no.:</source><target>Insured person’s registration no.:</target></trans-unit>
+      <trans-unit id="ui.302"><source>Method of transmission:</source><target>Method of transmission:</target></trans-unit>
+      <trans-unit id="ui.303"><source>by the insured person</source><target>by the insured person</target></trans-unit>
+      <trans-unit id="ui.304"><source>by mail</source><target>by mail</target></trans-unit>
+      <trans-unit id="ui.305"><source>The medical letter is prepared in two copies: one remains with the doctor who performed the consultation/service in the specialist outpatient clinic, and one is sent to the family doctor or specialist in the specialist outpatient clinic.</source><target>The medical letter is prepared in two copies: one remains with the doctor who performed the consultation/service in the specialist outpatient clinic, and one is sent to the family doctor or specialist in the specialist outpatient clinic.</target></trans-unit>
+      <trans-unit id="ui.306"><source>The medical letter or hospital discharge summary is a standardized document prepared on the date of discharge in a single copy and sent to the family doctor or specialist in the specialist outpatient clinic, either directly or through the insured person.</source><target>The medical letter or hospital discharge summary is a standardized document prepared on the date of discharge in a single copy and sent to the family doctor or specialist in the specialist outpatient clinic, either directly or through the insured person.</target></trans-unit>
+      <trans-unit id="ui.307"><source>Treatments received *):</source><target>Treatments received *):</target></trans-unit>
+      <trans-unit id="ui.308"><source>Owner</source><target>Owner</target></trans-unit>
+      <trans-unit id="ui.309"><source>Service name</source><target>Service name</target></trans-unit>
+      <trans-unit id="ui.310"><source>Company bank</source><target>Company bank</target></trans-unit>
+      <trans-unit id="ui.311"><source>Cancel the appointment on %date% at %time%</source><target>Cancel the appointment on %date% at %time%</target></trans-unit>
+      <trans-unit id="ui.312"><source>Enter your email address to receive a password reset link</source><target>Enter your email address to receive a password reset link</target></trans-unit>
+      <trans-unit id="ui.313"><source>Enter a new password - at least 6 characters</source><target>Enter a new password - at least 6 characters</target></trans-unit>
+      <trans-unit id="ui.314"><source>Psychological assessment</source><target>Psychological assessment</target></trans-unit>
+      <trans-unit id="ui.315"><source>Doctor’s signature and stamp</source><target>Doctor’s signature and stamp</target></trans-unit>
+      <trans-unit id="ui.316"><source>or</source><target>or</target></trans-unit>
+      <trans-unit id="consultation_date"><source>consultation_date</source><target>Consultation date</target></trans-unit>
+      <trans-unit id="patient"><source>patient</source><target>Patient</target></trans-unit>
+      <trans-unit id="doctor"><source>doctor</source><target>Doctor</target></trans-unit>
+      <trans-unit id="status"><source>status</source><target>Status</target></trans-unit>
+      <trans-unit id="price"><source>price</source><target>Price</target></trans-unit>
+      <trans-unit id="actions"><source>actions</source><target>Actions</target></trans-unit>
+      <trans-unit id="service"><source>service</source><target>Service</target></trans-unit>
+      <trans-unit id="owner"><source>owner</source><target>Owner</target></trans-unit>
+      <trans-unit id="nrInreg"><source>nrInreg</source><target>Reg. number</target></trans-unit>
+      <trans-unit id="january"><source>january</source><target>January</target></trans-unit>
+      <trans-unit id="february"><source>february</source><target>February</target></trans-unit>
+      <trans-unit id="march"><source>march</source><target>March</target></trans-unit>
+      <trans-unit id="april"><source>april</source><target>April</target></trans-unit>
+      <trans-unit id="may"><source>may</source><target>May</target></trans-unit>
+      <trans-unit id="june"><source>june</source><target>June</target></trans-unit>
+      <trans-unit id="july"><source>july</source><target>July</target></trans-unit>
+      <trans-unit id="august"><source>august</source><target>August</target></trans-unit>
+      <trans-unit id="september"><source>september</source><target>September</target></trans-unit>
+      <trans-unit id="october"><source>october</source><target>October</target></trans-unit>
+      <trans-unit id="november"><source>november</source><target>November</target></trans-unit>
+      <trans-unit id="december"><source>december</source><target>December</target></trans-unit>
+      <trans-unit id="consNo"><source>consNo</source><target>Number of consultations</target></trans-unit>
+      <trans-unit id="consNoOff"><source>consNoOff</source><target>Number of consultations in office</target></trans-unit>
+      <trans-unit id="valServ"><source>valServ</source><target>Services value</target></trans-unit>
+      <trans-unit id="revenue"><source>revenue</source><target>Revenue</target></trans-unit>
+      <trans-unit id="fullName"><source>fullName</source><target>Name</target></trans-unit>
+      <trans-unit id="country"><source>country</source><target>Country</target></trans-unit>
+      <trans-unit id="issuedBy"><source>issuedBy</source><target>Issued by</target></trans-unit>
+      <trans-unit id="birthdate"><source>birthdate</source><target>Birthdate</target></trans-unit>
+      <trans-unit id="showDate"><source>showDate</source><target>Show date</target></trans-unit>
+      <trans-unit id="age"><source>age</source><target>Age</target></trans-unit>
+      <trans-unit id="county"><source>county</source><target>County</target></trans-unit>
+      <trans-unit id="city"><source>city</source><target>City</target></trans-unit>
+      <trans-unit id="address"><source>address</source><target>Address</target></trans-unit>
+      <trans-unit id="phone"><source>phone</source><target>Phone</target></trans-unit>
+      <trans-unit id="phone2"><source>phone2</source><target>Phone 2</target></trans-unit>
+      <trans-unit id="job"><source>job</source><target>Job</target></trans-unit>
+      <trans-unit id="workplace"><source>workplace</source><target>Workplace</target></trans-unit>
+      <trans-unit id="regDate"><source>regDate</source><target>Reg. date</target></trans-unit>
+      <trans-unit id="observations"><source>observations</source><target>Observations</target></trans-unit>
+      <trans-unit id="tariff"><source>tariff</source><target>Tariff</target></trans-unit>
+      <trans-unit id="percentage"><source>percentage</source><target>Percentage</target></trans-unit>
+      <trans-unit id="series"><source>series</source><target>Series</target></trans-unit>
+      <trans-unit id="number"><source>number</source><target>Number</target></trans-unit>
+      <trans-unit id="dueDate"><source>dueDate</source><target>Due date</target></trans-unit>
+      <trans-unit id="issueDate"><source>issueDate</source><target>Date</target></trans-unit>
+      <trans-unit id="supplier"><source>supplier</source><target>Supplier</target></trans-unit>
+      <trans-unit id="client"><source>client</source><target>Client</target></trans-unit>
+      <trans-unit id="value"><source>value</source><target>Value</target></trans-unit>
+      <trans-unit id="type"><source>type</source><target>Type</target></trans-unit>
+      <trans-unit id="inversedBy"><source>inversedBy</source><target>Inversed by</target></trans-unit>
+      <trans-unit id="inverses"><source>inverses</source><target>Inverses</target></trans-unit>
+      <trans-unit id="hour"><source>hour</source><target>Hour</target></trans-unit>
+      <trans-unit id="date"><source>date</source><target>Date</target></trans-unit>
+      <trans-unit id="dateGenerated"><source>dateGenerated</source><target>Date generated</target></trans-unit>
+      <trans-unit id="year"><source>year</source><target>Year</target></trans-unit>
+      <trans-unit id="month"><source>month</source><target>Month</target></trans-unit>
+      <trans-unit id="amountToPay"><source>amountToPay</source><target>Amount to pay</target></trans-unit>
+      <trans-unit id="role"><source>role</source><target>Role</target></trans-unit>
+      <trans-unit id="username"><source>username</source><target>Username</target></trans-unit>
+      <trans-unit id="stampCode"><source>stampCode</source><target>Medical stamp code</target></trans-unit>
+      <trans-unit id="specialty"><source>specialty</source><target>Medical specialty</target></trans-unit>
+      <trans-unit id="title"><source>title</source><target>Medical title</target></trans-unit>
+      <trans-unit id="validatorRequired"><source>validatorRequired</source><target>Field required</target></trans-unit>
+      <trans-unit id="validatorDigits"><source>validatorDigits</source><target>Enter digits only</target></trans-unit>
+      <trans-unit id="validatorEmail"><source>validatorEmail</source><target>Enter a valid email address</target></trans-unit>
+      <trans-unit id="validatorMax"><source>validatorMax</source><target>Enter a value less or equal to {0}</target></trans-unit>
+      <trans-unit id="validatorMin"><source>validatorMin</source><target>Enter a value greater or equal to {0}</target></trans-unit>
+      <trans-unit id="validatorNumber"><source>validatorNumber</source><target>Enter digits only</target></trans-unit>
+      <trans-unit id="validatorEqualTo"><source>validatorEqualTo</source><target>The two fields should contain the same text</target></trans-unit>
+      <trans-unit id="validatorMinLength"><source>validatorMinLength</source><target>Enter at least {0} characters</target></trans-unit>
+      <trans-unit id="validatorValidHour"><source>validatorValidHour</source><target>Enter a valid hour (HH:mm)</target></trans-unit>
+      <trans-unit id="validatorValidDate"><source>validatorValidDate</source><target>Enter a valid date (dd-mm-yyyy)</target></trans-unit>
+      <trans-unit id="validatorWeakPassword"><source>validatorWeakPassword</source><target>The password it too weak. You need to use a capital letter, lowercase letter, a digit and a special character.Enter at least 6 characters.</target></trans-unit>
+      <trans-unit id="validatorLetters"><source>validatorLetters</source><target>Enter letters, space and sign '-' only</target></trans-unit>
+      <trans-unit id="validatorCnp"><source>validatorCnp</source><target>Enter a valid CNP</target></trans-unit>
+      <trans-unit id="validatorFiguresLetters"><source>validatorFiguresLetters</source><target>Enter figures and letters only</target></trans-unit>
+      <trans-unit id="validatorCui"><source>validatorCui</source><target>Enter a valid CUI</target></trans-unit>
+      <trans-unit id="validatorIban"><source>validatorIban</source><target>Enter a valid IBAN</target></trans-unit>
+      <trans-unit id="formValidationError"><source>formValidationError</source><target>Form validation error!</target></trans-unit>
+      <trans-unit id="closeAllCons"><source>closeAllCons</source><target>Close all consultations</target></trans-unit>
+      <trans-unit id="addServices"><source>addServices</source><target>Add services</target></trans-unit>
+      <trans-unit id="noActionAvailable"><source>noActionAvailable</source><target>No action available</target></trans-unit>
+      <trans-unit id="invoicePdf"><source>invoicePdf</source><target>Invoice PDF</target></trans-unit>
+      <trans-unit id="sendEmail"><source>sendEmail</source><target>Send email</target></trans-unit>
+      <trans-unit id="resendEmail"><source>resendEmail</source><target>Resend email</target></trans-unit>
+      <trans-unit id="inverse"><source>inverse</source><target>Inverse</target></trans-unit>
+      <trans-unit id="total"><source>total</source><target>Total</target></trans-unit>
+      <trans-unit id="openCons"><source>openCons</source><target>Open consultation</target></trans-unit>
+      <trans-unit id="cancelled"><source>cancelled</source><target>Cancelled</target></trans-unit>
+      <trans-unit id="addAppointment"><source>addAppointment</source><target>Add appointment</target></trans-unit>
+      <trans-unit id="choose"><source>choose</source><target>Choose</target></trans-unit>
+      <trans-unit id="editAppointment"><source>editAppointment</source><target>Edit appointment</target></trans-unit>
+      <trans-unit id="cancelAppointment"><source>cancelAppointment</source><target>Cancel selected appointment?</target></trans-unit>
+      <trans-unit id="fulfilled"><source>fulfilled</source><target>Fulfilled</target></trans-unit>
+      <trans-unit id="coming"><source>coming</source><target>Coming</target></trans-unit>
+      <trans-unit id="unfulfilled"><source>unfulfilled</source><target>Unfulfilled</target></trans-unit>
+      <trans-unit id="medicalLetter"><source>medicalLetter</source><target>Medical letter</target></trans-unit>
+      <trans-unit id="medConsRecord"><source>medConsRecord</source><target>Medical consultation record</target></trans-unit>
+      <trans-unit id="medicalReport"><source>medicalReport</source><target>Medical report</target></trans-unit>
+      <trans-unit id="investigationReport"><source>investigationReport</source><target>Investigation report</target></trans-unit>
+      <trans-unit id="psychoReport"><source>psychoReport</source><target>Psychodiagnostic assessment form</target></trans-unit>
+      <trans-unit id="cons"><source>cons</source><target>consultation</target></trans-unit>
+      <trans-unit id="inv"><source>inv</source><target>investigation</target></trans-unit>
+      <trans-unit id="servicesAndDocuments"><source>servicesAndDocuments</source><target>Services and documents</target></trans-unit>
+      <trans-unit id="otherDocs"><source>otherDocs</source><target>Other documents</target></trans-unit>
+      <trans-unit id="downloadReport"><source>downloadReport</source><target>Download report</target></trans-unit>
+      <trans-unit id="payCollaborator"><source>payCollaborator</source><target>Pay collaborator</target></trans-unit>
+      <trans-unit id="paySelectedCollaborator"><source>paySelectedCollaborator</source><target>Do you want to make the payment for selected collaborator?</target></trans-unit>
+      <trans-unit id="compulsoryForDoctors"><source>compulsoryForDoctors</source><target>Compulsory for doctors</target></trans-unit>
+      <trans-unit id="deleteSelectedUser"><source>deleteSelectedUser</source><target>Delete selected user?</target></trans-unit>
+      <trans-unit id="editUser"><source>editUser</source><target>Edit user</target></trans-unit>
+      <trans-unit id="addUser"><source>addUser</source><target>Add user</target></trans-unit>
+      <trans-unit id="addAtLeastClientOrCompany"><source>addAtLeastClientOrCompany</source><target>Add at least one private individual or business client</target></trans-unit>
+      <trans-unit id="searching"><source>searching</source><target>Searching...</target></trans-unit>
+      <trans-unit id="noResultsFound"><source>noResultsFound</source><target>No results found</target></trans-unit>
+      <trans-unit id="atLeast3Chars"><source>atLeast3Chars</source><target>Enter at least 3 characters</target></trans-unit>
+      <trans-unit id="errorLoadData"><source>errorLoadData</source><target>Error while loading data</target></trans-unit>
     </body>
   </file>
 </xliff>
