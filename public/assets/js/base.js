@@ -68,13 +68,13 @@ $(document).ready(function () {
             },
             messages: {
                 "edit_profile_cod_parafa":{
-                    required: "Camp obligatoriu pentru medici"
+                    required: translations.compulsoryForDoctors
                 },
                 "edit_profile_titulatura":{
-                    required: "Camp obligatoriu pentru medici"
+                    required: translations.compulsoryForDoctors
                 },
                 "edit_profile_specialitate":{
-                    required: "Camp obligatoriu pentru medici"
+                    required: translations.compulsoryForDoctors
                 }
             }
         });
@@ -88,12 +88,12 @@ $(document).ready(function () {
         resetRezultatOperatiune(true);
 
         if (!$("#edit_profile_form").valid()) {
-            addRezultatOperatiuneFail({'responseJSON': {'message': 'Eroare validare formular!'}});
+            addRezultatOperatiuneFail({'responseJSON': {'message': forms[localeLanguage].formValidationError}});
             return false;
         }
 
         $.ajax({
-            url: "user/add_edit_user",
+            url: urlAddEditUser,
             type: "POST",
             data: {
                 form: $("#edit_profile_form").serialize() + "&editUserId=" + $("#profile_user_id").val() +
@@ -318,10 +318,10 @@ function facturaFormValidation() {
         },
         messages: {
             "factura_pacient": {
-                required: "Adaugati cel putin un client persoana fizica sau juridica"
+                required: translations.addAtLeastClientOrCompany
             },
             "factura_pj": {
-                required: "Adaugati cel putin un client persoana fizica sau juridica"
+                required: translations.addAtLeastClientOrCompany
             }
         }
     });
@@ -335,20 +335,20 @@ function initSearchPacient(input) {
         numericInput: true,
         language: {
             searching: function () {
-                return "Se caută...";
+                return translations.searching;
             },
             noResults: function () {
-                return "Nu au fost găsite rezultate";
+                return translations.noResultsFound;
             },
             inputTooShort: function () {
-                return "Introduceti cel putin 3 cifre";
+                return translations.atLeast3Chars;
             },
             errorLoading: function () {
-                return "Eroare la incarcarea datelor";
+                return translations.errorLoadData;
             },
         },
         ajax: {
-            url: "/pacienti/get_pacienti_by_cnp",
+            url: urlGetPacienti,
             dataType: "json",
             delay: 200,
             data: function (params) {
@@ -378,20 +378,20 @@ function initSearchClientPj(input) {
         minimumInputLength: 3,
         language: {
             searching: function () {
-                return "Se caută...";
+                return translations.searching;
             },
             noResults: function () {
-                return "Nu au fost găsite rezultate";
+                return translations.noResultsFound;
             },
             inputTooShort: function () {
-                return "Introduceti cel putin 3 caractere";
+                return translations.atLeast3Chars;
             },
             errorLoading: function () {
-                return "Eroare la incarcarea datelor";
+                return translations.errorLoadData;
             },
         },
         ajax: {
-            url: "/clienti_pj/get_clienti_pj_by_cui",
+            url: urlGetClientiPj,
             dataType: "json",
             delay: 200,
             data: function (params) {
@@ -415,8 +415,12 @@ function initSearchClientPj(input) {
     });
 }
 
+function getLocaleLanguageTranslationUrl() {
+    return localeLanguage === 'ro' ? '/assets/datatable_translation.json' : '/assets/datatable_translation_ro.json';
+}
+
 function fetchPacienti(cnp) {
-    return fetch(`/pacienti/get_pacienti_by_cnp?cnp=${cnp}`)
+    return fetch(`${urlGetPacienti}?cnp=${encodeURIComponent(cnp)}`)
         .then(res => res.json());
 }
 
