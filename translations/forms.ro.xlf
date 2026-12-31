@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+    <file source-language="ro" target-language="ro" datatype="plaintext" original="file.ext">
+        <header>
+            <tool tool-id="symfony" tool-name="Symfony"/>
+        </header>
+        <body>
+            <trans-unit id="lastName"><source>lastName</source><target>Nume  *</target></trans-unit>
+            <trans-unit id="firstName"><source>firstName</source><target>Prenume *</target></trans-unit>
+            <trans-unit id="maritalStatus"><source>maritalStatus</source><target>Stare civilă</target></trans-unit>
+            <trans-unit id="unmarried"><source>unmarried</source><target>Necăsătorit</target></trans-unit>
+            <trans-unit id="married"><source>married</source><target>Căsătorit</target></trans-unit>
+            <trans-unit id="divorced"><source>divorced</source><target>Divorțat</target></trans-unit>
+            <trans-unit id="widowed"><source>widowed</source><target>Văduv</target></trans-unit>
+            <trans-unit id="age"><source>age</source><target>Vârstă *</target></trans-unit>
+            <trans-unit id="county"><source>county</source><target>Județ *</target></trans-unit>
+            <trans-unit id="locality"><source>locality</source><target>Localitate *</target></trans-unit>
+            <trans-unit id="country"><source>country</source><target>Țara *</target></trans-unit>
+            <trans-unit id="address"><source>address</source><target>Adresă *</target></trans-unit>
+            <trans-unit id="phone"><source>phone</source><target>Telefon *</target></trans-unit>
+            <trans-unit id="phone2"><source>phone2</source><target>Telefon 2</target></trans-unit>
+            <trans-unit id="issuedBy"><source>issuedBy</source><target>Eliberat de</target></trans-unit>
+            <trans-unit id="occupation"><source>occupation</source><target>Ocupație</target></trans-unit>
+            <trans-unit id="workplace"><source>workplace</source><target>Loc de muncă</target></trans-unit>
+            <trans-unit id="observations"><source>observations</source><target>Observații</target></trans-unit>
+            <trans-unit id="formValidationError"><source>formValidationError</source><target>Eroare validare formular!</target></trans-unit>
+            <trans-unit id="editPatient"><source>editPatient</source><target>Editează pacient</target></trans-unit>
+            <trans-unit id="addPatient"><source>addPatient</source><target>Adaugă pacient</target></trans-unit>
+            <trans-unit id="deletePatient"><source>deletePatient</source><target>Ștergeți pacientul selectat?</target></trans-unit>
+            <trans-unit id="showAllNo"><source>showAllNo</source><target>Arată toate {0}</target></trans-unit>
+            <trans-unit id="emptyList"><source>emptyList</source><target>Listă goală</target></trans-unit>
+            <trans-unit id="filterForm"><source>filterForm</source><target>Filtrează</target></trans-unit>
+            <trans-unit id="addConsInv"><source>addConsInv</source><target>Adaugă consultație / investigație</target></trans-unit>
+            <trans-unit id="ongoingCons"><source>ongoingCons</source><target>Click pentru consultații în desfășurare</target></trans-unit>
+            <trans-unit id="charge"><source>charge</source><target>Încasează</target></trans-unit>
+            <trans-unit id="payment"><source>payment</source><target>Plată</target></trans-unit>
+            <trans-unit id="totalGeneral"><source>totalGeneral</source><target>Total general</target></trans-unit>
+            <trans-unit id="show_all"><source>show_all</source><target>arată toate</target></trans-unit>
+            <trans-unit id="moveAll"><source>moveAll</source><target>Mută toate</target></trans-unit>
+            <trans-unit id="moveOption"><source>moveOption</source><target>Mută opțiunea</target></trans-unit>
+            <trans-unit id="deleteOption"><source>moveOption</source><target>Șterge opțiunea</target></trans-unit>
+            <trans-unit id="deleteAll"><source>deleteAll</source><target>Șterge toate</target></trans-unit>
+            <trans-unit id="cancelApp"><source>cancelApp</source><target>Anulează programarea</target></trans-unit>
+            <trans-unit id="sendEmail"><source>sendEmail</source><target>Trimite email</target></trans-unit>
+            <trans-unit id="resendEmail"><source>resendEmail</source><target>Retrimite email</target></trans-unit>
+        </body>
+    </file>
+</xliff>
