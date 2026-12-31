@@ -216,7 +216,7 @@ class ConsultatieController extends AbstractController
         return $this->responseHelper->success();
     }
 
-    #[Route("/get_istoric_pacient", name: "get_istoric_pacient", methods: ["POST"])]
+    #[Route("/get_istoric_pacient", name: "get_istoric_pacient", methods: ["GET"])]
     public function getIstoricPacient(Request $request) : JsonResponse
     {
         $patientId = $request->query->get('pacient_id');
