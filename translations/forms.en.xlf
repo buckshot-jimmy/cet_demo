@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+    <file source-language="ro" target-language="ro" datatype="plaintext" original="file.ext">
+        <header>
+            <tool tool-id="symfony" tool-name="Symfony"/>
+        </header>
+        <body>
+            <trans-unit id="unmarried"><source>unmarried</source><target>Unmarried</target></trans-unit>
+            <trans-unit id="married"><source>married</source><target>Married</target></trans-unit>
+            <trans-unit id="divorced"><source>divorced</source><target>Divorced</target></trans-unit>
+            <trans-unit id="widowed"><source>widowed</source><target>Widowed</target></trans-unit>
+            <trans-unit id="lastName"><source>lastName</source><target>Last name *</target></trans-unit>
+            <trans-unit id="firstName"><source>firstName</source><target>First name *</target></trans-unit>
+            <trans-unit id="maritalStatus"><source>maritalStatus</source><target>Marital status</target></trans-unit>
+            <trans-unit id="age"><source>age</source><target>Age *</target></trans-unit>
+            <trans-unit id="county"><source>county</source><target>County *</target></trans-unit>
+            <trans-unit id="country"><source>country</source><target>Country *</target></trans-unit>
+            <trans-unit id="locality"><source>locality</source><target>Locality *</target></trans-unit>
+            <trans-unit id="address"><source>address</source><target>Address *</target></trans-unit>
+            <trans-unit id="phone"><source>phone</source><target>Phone *</target></trans-unit>
+            <trans-unit id="phone2"><source>phone2</source><target>Phone 2</target></trans-unit>
+            <trans-unit id="issuedBy"><source>issuedBy</source><target>Issued by</target></trans-unit>
+            <trans-unit id="occupation"><source>occupation</source><target>Occupation</target></trans-unit>
+            <trans-unit id="workplace"><source>workplace</source><target>Workplace</target></trans-unit>
+            <trans-unit id="observations"><source>observations</source><target>Observations</target></trans-unit>
+            <trans-unit id="formValidationError"><source>formValidationError</source><target>Form validation error!</target></trans-unit>
+            <trans-unit id="editPatient"><source>editPatient</source><target>Edit patient</target></trans-unit>
+            <trans-unit id="addPatient"><source>addPatient</source><target>Add patient</target></trans-unit>
+            <trans-unit id="deletePatient"><source>deletePatient</source><target>Delete the selected patient?</target></trans-unit>
+            <trans-unit id="showAllNo"><source>showAllNo</source><target>Show all {0}</target></trans-unit>
+            <trans-unit id="emptyList"><source>emptyList</source><target>Empty list</target></trans-unit>
+            <trans-unit id="filterForm"><source>filterForm</source><target>Filter</target></trans-unit>
+            <trans-unit id="addConsInv"><source>addConsInv</source><target>Add consultation / investigation</target></trans-unit>
+            <trans-unit id="ongoingCons"><source>ongoingCons</source><target>Click for ongoing consultations</target></trans-unit>
+            <trans-unit id="charge"><source>charge</source><target>Charge</target></trans-unit>
+            <trans-unit id="payment"><source>payment</source><target>Payment</target></trans-unit>
+            <trans-unit id="totalGeneral"><source>totalGeneral</source><target>Overall total</target></trans-unit>
+            <trans-unit id="show_all"><source>show_all</source><target>show all</target></trans-unit>
+            <trans-unit id="moveAll"><source>moveAll</source><target>Move all</target></trans-unit>
+            <trans-unit id="moveOption"><source>moveOption</source><target>Move option</target></trans-unit>
+            <trans-unit id="deleteOption"><source>moveOption</source><target>Delete option</target></trans-unit>
+            <trans-unit id="deleteAll"><source>deleteAll</source><target>Delete all</target></trans-unit>
+            <trans-unit id="cancelApp"><source>cancelApp</source><target>Cancel appointment</target></trans-unit>
+            <trans-unit id="sendEmail"><source>sendEmail</source><target>Send email</target></trans-unit>
+            <trans-unit id="resendEmail"><source>resendEmail</source><target>Resend email</target></trans-unit>
+        </body>
+    </file>
+</xliff>
