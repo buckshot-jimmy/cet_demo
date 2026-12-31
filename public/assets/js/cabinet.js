@@ -12,14 +12,14 @@ let consultatiiCurenteCabinet = function () {
     let initTableCabinet = function () {
         tableCabinet = $('#consultatii_curente_cabinet').DataTable({
             "language": {
-                "url": "/assets/datatable_translation.json"
+                "url": getLocaleLanguageTranslationUrl()
             },
             "processing": true,
             "serverSide": true,
             "rowId": "id",
             "ajax": {
                 type: "GET",
-                url: "/consultatii/list_consultatii_curente_cabinet",
+                url: "list_consultatii_curente_cabinet",
                 dataSrc: "data"
             },
             "paging": true,
@@ -31,40 +31,40 @@ let consultatiiCurenteCabinet = function () {
             "order": [[ 1, "desc" ]],
             "columns": [
                 {
-                    title: "Actiuni",
+                    title: translations.actions,
                     width: 50,
                     render: function (data, type, row) {
-                        let titluDocument = "Tipareste Scrisoare medicala";
+                        let titluDocument = translations.medicalLetter;
                         let stare = (row.inchisa === false ? STARE_DESCHISA : STARE_INCHISA);
                         let incasata = (row.incasata === false ? NEINCASATA : INCASATA);
 
                         if (row.tipServiciu === TIP_INVESTIGATIE) {
-                            titluDocument = "Tipareste buletin de investigatie";
+                            titluDocument = translations.investigationReport;
                         }
                         if (row.tipServiciu === TIP_PSIHODIAGNOSTIC) {
-                            titluDocument = "Tipareste fisa de psihodiagnostic";
+                            titluDocument = translations.psychoReport;
                         }
 
                         let denumireServiciu =
                             (row.tipServiciu === TIP_CONSULTATIE || row.tipServiciu === TIP_PSIHODIAGNOSTIC)
-                                ? "consultatia"
-                                : "investigatia";
+                                ? translations.cons
+                                : translations.inv;
 
                         let actiuni = '';
 
                         if (stare === STARE_DESCHISA) {
                             actiuni += '<a href="#" class="btn btn-info btn-circle btn-sm edit_from_cabinet"' +
-                                ' title="Editeaza ' + denumireServiciu + '">' +
+                                ' title="' + translations.Edit + ' ' + denumireServiciu + '">' +
                                 '<i class="fas fa-edit"></i></a>';
 
                             actiuni += '<a href="#" class="btn btn-light btn-circle btn-sm inchide_cons_inv" ' +
-                                'title="Inchideti ' + denumireServiciu + '" stare="'+ stare
+                                'title="' + translations.Close + ' ' + denumireServiciu + '" stare="'+ stare
                                 + '" tip="' + row.tipServiciu + '"><i class="fas fa-lock"></i></a>';
                         }
 
                         if (stare === STARE_INCHISA && incasata === NEINCASATA) {
                             actiuni += '<a href="#" class="btn btn-light btn-circle btn-sm deschide_cons_inv" ' +
-                                'title="Deschide ' + denumireServiciu + '" stare="'+ stare
+                                'title="' + translations.Open + ' ' + denumireServiciu + '" stare="'+ stare
                                 + '" tip="' + row.tipServiciu + '"><i class="fas fa-lock-open"></i></a>';
                         }
 
@@ -78,36 +78,36 @@ let consultatiiCurenteCabinet = function () {
                         }
                         if (row.tipServiciu === TIP_CONSULTATIE) {
                             actiuni += `<a href="#" class="btn btn-outline-warning btn-circle btn-sm pdf_fisa_consultatii"
-                                title="Fisa consultatii" data-id="${row.id}"><i class="fas fa-file-pdf"></i></a>`;
+                                title="${translations.medConsRecord}" data-id="${row.id}"><i class="fas fa-file-pdf"></i></a>`;
                         }
 
                         if (row.tipServiciu === TIP_PSIHODIAGNOSTIC) {
                             actiuni += `<a href="#" class="btn btn-outline-success btn-circle btn-sm fisa_psiho" 
-                                title="${titluDocument}" data-id="${row.id}"><i class="fas fa-file-pdf"></i></a>`;
+                                title="${translations.psychoReport}" data-id="${row.id}"><i class="fas fa-file-pdf"></i></a>`;
                         }
 
                         if (row.tipServiciu === TIP_CONSULTATIE) {
                             actiuni += `<a href="#" class="btn btn-outline-success btn-circle btn-sm referat_medical"
-                                title="Referat medical" data-id="${row.id}"><i class="fas fa-file-medical-alt"></i></a>`;
+                                title="${translations.medicalReport}" data-id="${row.id}"><i class="fas fa-file-medical-alt"></i></a>`;
                         }
 
                         return actiuni;
                     }
                 },
                 {
-                    title: "Nr. inreg.",
+                    title: translations.nrInreg,
                     data: "nrInreg",
                     name: "nrInreg",
                     width: 25
                 },
                 {
-                    title: "Data consultatie",
+                    title: translations.consultationDate,
                     data: "dataConsultatie",
                     name: "dataConsultatie",
                     width: 55
                 },
                 {
-                    title: "Pacient",
+                    title: translations.patient,
                     data: "pacient",
                     name: "pacient",
                     render: function (data, type, row) {
@@ -120,7 +120,7 @@ let consultatiiCurenteCabinet = function () {
                     name: "cnp"
                 },
                 {
-                    title: "Medic",
+                    title: translations.doctor,
                     data: "medic",
                     name: "medic",
                     render: function (data, type, row) {
@@ -128,12 +128,12 @@ let consultatiiCurenteCabinet = function () {
                     }
                 },
                 {
-                    title: "Serviciu",
+                    title: translations.service,
                     data: "denumireServiciu",
                     name: "denumireServiciu"
                 },
                 {
-                    title: "Owner",
+                    title: translations.owner,
                     data: "denumireOwner",
                     name: "denumireOwner"
                 }
@@ -147,11 +147,11 @@ let consultatiiCurenteCabinet = function () {
             $("#modal_cons_inv_id").val(consultatieId);
 
             let stare = $(this).attr('stare');
-            let textStare = parseInt(stare) === STARE_INCHISA ? 'Deschideti' : 'Inchideti';
+            let textStare = parseInt(stare) === STARE_INCHISA ? translations.Open : translations.Close;
             let tip = $(this).attr('tip');
             let tipText = ((parseInt(tip) === TIP_CONSULTATIE || parseInt(tip) === TIP_PSIHODIAGNOSTIC)
-                ? " consultatia selectata?"
-                : " investigatia selectata?");
+                ? " " + translations.cons + "?"
+                : " " + translations.inv + "?");
 
             let titluText = textStare + tipText;
 
@@ -223,7 +223,7 @@ function inchideDeschide(consInvId, tableToRefresh) {
     resetRezultatOperatiune(true);
 
     $.ajax({
-        url: "/consultatii/inchide_deschide/" + consInvId,
+        url: "inchide_deschide/" + consInvId,
         type: "POST",
         success: function (response) {
             addRezultatOperatiuneSuccess(response, '.modal_inchide_deschide');
