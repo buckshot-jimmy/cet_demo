@@ -13,10 +13,11 @@ class PatientCancelAppointmentFormType extends AbstractType
     {
         $builder
             ->add('pacient_anuleaza_programare', SubmitType::class, [
-                'label' => 'Anuleaza programarea',
+                'label' => 'cancelApp',
                 'attr' => [
                     'id' => 'anuleaza_programare_btn',
-                    'class' => 'btn btn-info'
+                    'class' => 'btn btn-info',
+                    'translation_domain' => 'forms'
                 ]
             ]);
     }
