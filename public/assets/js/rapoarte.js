@@ -6,7 +6,7 @@ let rapoarte = function () {
     let initTableRapoarteColaboratori = function () {
         tableRapoarteColaboratori = $('#rapoarte_colaboratori').DataTable({
             "language": {
-                "url": "/assets/datatable_translation.json"
+                "url": getLocaleLanguageTranslationUrl()
             },
             "processing": true,
             "serverSide": true,
@@ -23,57 +23,63 @@ let rapoarte = function () {
             "order": [[ 1, "desc" ]],
             "columns": [
                 {
-                    title: "Actiuni",
+                    title: translations.actions,
                     width: 50,
                     render: function (data, type, row) {
-                        let actiuni = "<a href='#' "
-                            + "data-id='" + row.id + "' "
-                            + "class='btn btn-outline-danger btn-circle btn-sm pdf_raport_colaborator' "
-                            + 'title="Descarca raport"><i class="fas fa-file-pdf"></i></a>';
+                        let actiuni = `
+                            <a href="#"
+                            data-id="${row.id}"
+                            class="btn btn-outline-danger btn-circle btn-sm pdf_raport_colaborator"
+                            title="${translations.downloadReport}">
+                            <i class="fas fa-file-pdf"></i>
+                            </a>`;
 
                         if (row.stare === 'neplatita' && $("#rol_user").val() === 'ROLE_Administrator') {
-                            actiuni += '<a href="#" class="btn btn-info btn-circle btn-sm plateste_colaborator_grid" ' +
-                                'title="Plateste colaborator"><i class="fas fa-credit-card">'
-                                + '</i></a>';
+                            actiuni += `
+                            <a href="#"
+                            class="btn btn-info btn-circle btn-sm plateste_colaborator_grid"
+                            title="${translations.payCollaborator}">
+                            <i class="fas fa-credit-card"></i>
+                            </a>`;
                         }
 
                         return actiuni;
                     }
                 },
                 {
-                    title: 'Data generarii',
+                    title: translations.dateGenerated,
                     data: 'dataGenerarii',
                     name: 'dataGenerarii',
                     width: 150
                 },
                 {
-                    title: "Medic",
+                    title: translations.doctor,
                     data: "nume_medic",
                     name: "nume_medic"
                 },
                 {
-                    title: "Owner",
+                    title: translations.owner,
                     data: "denumire_owner",
                     name: "denumire_owner"
                 },
                 {
-                    title: "An",
+                    title: translations.year,
                     data: "an",
                     name: "an"
                 },
                 {
-                    title: "Luna",
+                    title: translations.month,
                     data: "luna",
                     name: "luna"
                 },
                 {
-                    title: "Suma de plata",
+                    title: translations.amountToPay,
                     data: "sumaDePlata",
                     name: "sumaDePlata",
                     width: 150
                 },
                 {
-                    title: 'Stare',
+                    title: translations.status,
                     data: 'stare',
                     name: 'stare'
                 }
@@ -131,7 +137,7 @@ let rapoarte = function () {
             let raportId = this.closest('tr').id;
             $("#raport_plateste_id").val(raportId);
 
-            $("#plateste_colaborator_text").html("Faceti plata pentru colaboratorul selectat?");
+            $("#plateste_colaborator_text").html(translations.paySelectedCollaborator);
 
             $(".modal_plateste_colaborator").modal("show");
         });
@@ -163,7 +169,7 @@ let rapoarte = function () {
             $(".spinner_conf_raport").show();
 
             if (!$("#add_raport_colaboratori_form").valid()) {
-                addRezultatOperatiuneFail({'responseJSON': {'message': 'Eroare validare formular!'}});
+                addRezultatOperatiuneFail({'responseJSON': {'message': forms[localeLanguage].formValidationError}});
                 return false;
             }
 
@@ -195,7 +201,7 @@ let rapoarte = function () {
             $(".spinner_conf_plata_raport").show();
 
             if (!$("#add_raport_colaboratori_form").valid()) {
-                addRezultatOperatiuneFail({'responseJSON': {'message': 'Eroare validare formular!'}});
+                addRezultatOperatiuneFail({'responseJSON': {'message': forms[localeLanguage].formValidationError}});
                 return false;
             }
 
