@@ -1,0 +1,108 @@
+{% set nonceStyle = csp_nonce('style') %}
+<!DOCTYPE html>
+<html lang="{{ app.request.locale }}">
+<head>
+<title></title>
+    <link nonce="{{ nonceStyle }}" href="{{ asset('assets/css/twig-extracted.css') }}" rel="stylesheet" type="text/css">
+    <link nonce="{{ nonceStyle }}" href="{{ asset('assets/css/twig-templates-extracted.css') }}" rel="stylesheet" type="text/css">
+</head>
+<body>
+<table class="twig-style-007">
+    <tr>
+        <td class="twig-style-021">
+            <br />
+            <div class="twig-style-022">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>{{ data.owner.denumire }}</b></div>
+            <div class="twig-style-022">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>CUI: {{ data.owner.cui }}</b></div>
+            <br /><br /><br /><br /><br /><br />
+        </td>
+        <td class="twig-style-023">
+            <img src="{{ asset('assets/sigla_pdf.png') }}" alt="MIND RESET" class="twig-style-024">
+        </td>
+    </tr>
+</table>
+<div class="twig-style-025">{{ 'Report'|trans }} - {{ data.tipInvestigatie }}</div>
+<table class="twig-style-026">
+    <tr>
+        <td><b>{{ 'Last name'|trans }}:</b></td>
+        <td>{{ data.pacient.nume }}</td>
+        <td><b>{{ 'First name'|trans }}:</b></td>
+        <td>{{ data.pacient.prenume }}</td>
+    </tr>
+    <tr>
+        <td><b>{{ 'Patient ID'|trans }}:</b></td>
+        <td>{{ data.pacient.id }}</td>
+        <td><b>{{ 'Referring doctor'|trans }}:</b></td>
+        <td>{{ data.medicTrimitator }}</td>
+    </tr>
+    <tr>
+        <td><b>CNP:</b></td>
+        <td>{{ data.pacient.cnp }}</td>
+        <td><b>{{ 'Age'|trans }}:</b></td>
+        <td>{{ data.pacient.varsta }}</td>
+    </tr>
+    <tr>
+        <td><b>{{ 'Specialty'|trans }}:</b></td>
+        <td>{{ data.medic.denumireSpecialitate }}</td>
+        <td><b>{{ 'Registration no.'|trans }}:</b></td>
+        <td>{{ data.nrInreg }}</td>
+    </tr>
+    <tr>
+        <td><b>{{ 'Examination date'|trans }}:</b></td>
+        <td>{{ data.dataConsultatie }}</td>
+        <td><b>{{ 'Examiner'|trans }}:</b></td>
+        <td>{{ data.medic.nume ~ ' ' ~ data.medic.prenume }}</td>
+    </tr>
+</table>
+<br>
+<table class="twig-style-026">
+    <tr>
+        <td class="twig-style-027"><b>{{ 'Result'|trans }}:</b></td>
+    </tr>
+    <tr>
+        <td class="twig-style-027">
+            {% for line in data.consultatie %}
+                {{ line }}<br/>
+            {% endfor %}
+        </td>
+    </tr>
+</table>
+<br>
+<table class="twig-style-026">
+    <tr>
+        <td class="twig-style-027"><b>{{ 'Conclusions'|trans }}:</b></td>
+    </tr>
+    <tr>
+        <td class="twig-style-027">
+            {% for line in data.tratament %}
+                {{ line }}<br/>
+            {% endfor %}
+        </td>
+    </tr>
+</table>
+<br>
+<table class="twig-style-028">
+    <tr>
+        <td class="twig-style-029"><b>{{ 'Examiner'|trans }}:</b></td>
+        <td class="twig-style-030">{{ data.medic.nume ~ ' ' ~ data.medic.prenume }}</td>
+        <td class="twig-style-030"><b>{{ 'Specialty'|trans }}:</b></td>
+        <td class="twig-style-031">{{ data.medic.denumireSpecialitate }}</td>
+    </tr>
+    <tr>
+        <td class="twig-style-032"><b>{{ 'Stamp number'|trans }}:</b></td>
+        <td class="twig-style-033">{{ data.medic.codParafa }}</td>
+        <td class="twig-style-033"><b>{{ 'Professional title'|trans }}:</b></td>
+        <td class="twig-style-034">{{ data.medic.denumireTitulatura }}</td>
+    </tr>
+</table>
+<table class="twig-style-035">
+    <tr>
+        <td class="twig-style-021">
+            <b>{{ "now"|date('d-m-Y') }}</b>
+        </td>
+        <td class="twig-style-036">
+            <b>{{ 'Signature and stamp'|trans }}</b><br/>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
