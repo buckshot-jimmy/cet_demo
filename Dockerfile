@@ -1,55 +1,31 @@
-FROM php:8.2-apache
+FROM dunglas/frankenphp:1.14.2-php8.4
 
-RUN apt-get update && apt-get install -y \
+RUN apt-get update && apt-get install -y --no-install-recommends \
       git \
       unzip \
-      zip \
-      libicu-dev \
-      libonig-dev \
-      libzip-dev \
-      libpng-dev \
-      libjpeg62-turbo-dev \
-      libfreetype6-dev \
-      libxml2-dev \
-      libpq-dev \
+      procps \
       default-mysql-client \
-      librabbitmq-dev \
-      && docker-php-ext-configure gd \
-          --with-freetype=/usr/include/ \
-          --with-jpeg=/usr/include/ \
-      && docker-php-ext-install -j$(nproc) \
-          gd \
-          pdo \
-          pdo_mysql \
-          intl \
-          zip \
-          opcache \
-      && pecl install amqp \
-      && docker-php-ext-enable amqp \
       && rm -rf /var/lib/apt/lists/*
 
-RUN a2enmod rewrite
+RUN install-php-extensions \
+      gd \
+      pdo_mysql \
+      intl \
+      zip \
+      opcache \
+      amqp
 
-ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
+RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
+    && echo "expose_php=Off" > /usr/local/etc/php/conf.d/security.ini
 
-COPY apache-symfony.conf /etc/apache2/sites-available/000-default.conf
-RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
-
-RUN echo "expose_php=Off" > /usr/local/etc/php/conf.d/security.ini
-
-RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' \
-    /etc/apache2/sites-available/*.conf \
-    /etc/apache2/apache2.conf \
-    /etc/apache2/conf-available/*.conf
-
-RUN sed -i 's/^ServerTokens .*/ServerTokens Prod/' /etc/apache2/conf-available/security.conf \
-    && sed -i 's/^ServerSignature .*/ServerSignature Off/' /etc/apache2/conf-available/security.conf
+RUN sed -i 's/{\$SERVER_NAME} {/{\$SERVER_NAME} {\n\theader -Server/' /etc/frankenphp/Caddyfile
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
-WORKDIR /var/www/html
+WORKDIR /app
 
 ENV APP_ENV=prod
+ENV SERVER_NAME=:80
 
 COPY composer.json composer.lock ./
 
@@ -61,13 +37,16 @@ RUN composer install \
     --optimize-autoloader \
     --no-scripts
 
-COPY . /var/www/html
+COPY . /app
 
-RUN mkdir -p /var/www/html/var/cache \
-    /var/www/html/var/log \
-    /var/www/html/var/sessions \
-    /var/www/html/tmp/mpdf \
-    && chown -R www-data:www-data /var/www/html/var /var/www/html/tmp
+RUN composer dump-autoload --optimize --no-dev --classmap-authoritative \
+    && composer run-script post-install-cmd --no-interaction
+
+RUN mkdir -p /app/var/cache \
+    /app/var/log \
+    /app/var/sessions \
+    /app/tmp/mpdf \
+    && chown -R www-data:www-data /app/var /app/tmp
 
 RUN su -s /bin/sh www-data -c \
     "php bin/console cache:clear --env=prod"
