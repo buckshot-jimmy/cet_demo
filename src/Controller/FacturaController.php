@@ -5,7 +5,6 @@ namespace App\Controller;
 use App\Entity\Factura;
 use App\Message\SendInvoiceEmail;
 use App\PDF\Service\PdfService;
-use App\Services\AdminService;
 use App\Services\ConsultatieService;
 use App\Services\FacturaService;
 use App\Services\FilterBuilder;
@@ -33,7 +32,6 @@ class FacturaController extends AbstractController
 
     public function __construct(
         private FacturaService $facturaService,
-        private AdminService $adminService,
         private ValidatorInterface $validator,
         private FacturaConstraints $constraint,
         private PdfService $pdfService,
@@ -43,7 +41,7 @@ class FacturaController extends AbstractController
         private AuthorizationCheckerInterface $authorizationChecker,
     ) {}
 
-    #[Route('/facturi', name: 'facturi', methods: ['GET'])]
+    #[Route('', name: 'facturi', methods: ['GET'])]
     public function facturi(): Response
     {
         if (!$this->authorizationChecker->isGranted(self::VIEW, new Factura())) {
