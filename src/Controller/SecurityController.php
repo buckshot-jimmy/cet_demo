@@ -38,8 +38,8 @@ class SecurityController extends AbstractController
         private ResponseHelper $responseHelper,
     ) {}
 
-    #[Route('/', name: 'app_login')]
-    #[Route('', name: 'app_login')]
+    #[Route('/', name: 'app_login', methods: ['GET', 'POST'])]
+    #[Route('', name: 'app_login', methods: ['GET', 'POST'])]
     public function login(AuthenticationUtils $authenticationUtils): Response
     {
         $error = $authenticationUtils->getLastAuthenticationError();
@@ -59,11 +59,13 @@ class SecurityController extends AbstractController
     #[Route('/admin', name: 'admin')]
     public function dashboard(NomenclatoareService $service): Response
     {
+        $mesajAdmin = $this->mesajAdminRepo->getMesajAdmin();
+
         $nomenclatoareMed = $this->adminService->getNomenclatoareMedicale();
         $userData = $this->adminService->getLoggedUserData($this->getUser());
         $valoriServicii = $this->adminService->getValoriGrafice($userData);
         $totaluriPacienti = $this->adminService->getTotaluriPacienti($userData);
-        $mesaj = $this->mesajAdminRepo->getMesajAdmin();
+        $mesaj = $mesajAdmin->getActiv() ? $mesajAdmin->getMesaj() : null;
 
         $this->adminService->setSessionInfo(
             $this->requestStack->getSession(),
@@ -108,8 +110,9 @@ class SecurityController extends AbstractController
         $mesajInformare = $this->mesajAdminRepo->getMesajAdmin();
 
         return $this->responseHelper->success([
-            'activ' => true
-        ], $mesajInformare);
+            'activ' => $mesajInformare->getActiv(),
+            'mesaj' => $mesajInformare->getMesaj()
+        ]);
     }
 
     #[Route('/salveaza_noua_parola', name: 'salveaza_noua_parola', methods: ['POST'])]
@@ -181,7 +184,7 @@ class SecurityController extends AbstractController
             if (!$resetToken) {
                 $this->addFlash('danger', $this->translator->trans('You have already requested a password reset'));
 
-                return $this->redirectToRoute('login');
+                return $this->redirectToRoute('app_login');
             }
 
             $emailData = [
@@ -195,7 +198,7 @@ class SecurityController extends AbstractController
 
             $this->addFlash('success', $this->translator->trans('Email sent'));
 
-            return $this->redirectToRoute('login');
+            return $this->redirectToRoute('app_login');
         }
 
         return $this->render('request/forgot_password_enter_email.html.twig', [
@@ -203,7 +206,7 @@ class SecurityController extends AbstractController
         ]);
     }
 
-    #[Route('/forgot_password_reset', name: 'forgot_password_reset')]
+    #[Route('/forgot_password_reset', name: 'forgot_password_reset', methods: ['GET', 'POST'])]
     public function forgotPasswordReset(
         Request $request,
         AuthService $authService,
@@ -231,7 +234,7 @@ class SecurityController extends AbstractController
             $this->addFlash('danger', $this->translator->trans('Invalid reset link'));
             $session->remove(self::RESET_PASSWORD_TOKEN_SESSION_KEY);
 
-            return $this->redirectToRoute('login');
+            return $this->redirectToRoute('app_login');
         }
 
         $form = $this->createForm(ChangePasswordFormType::class);
@@ -272,7 +275,7 @@ class SecurityController extends AbstractController
             $authService->processRequestReset($session, $user, $password, $token);
 
             $this->addFlash('success', $this->translator->trans('Password changed'));
-            return $this->redirectToRoute('login');
+            return $this->redirectToRoute('app_login');
         }
 
         return $this->render('reset_password/forgot_password_reset.html.twig', [
@@ -294,7 +297,7 @@ class SecurityController extends AbstractController
             $this->addFlash('danger',
                 $this->translator->trans('2FA code is invalid. Please login again or request a new code.'));
 
-            return $this->redirectToRoute('login');
+            return $this->redirectToRoute('app_login');
         }
 
         if (!$authService->resendTwoFactorCode($user)) {
@@ -322,6 +325,6 @@ class SecurityController extends AbstractController
 
         $tokenStorage->setToken(null);
 
-        return $this->redirectToRoute('login');
+        return $this->redirectToRoute('app_login');
     }
 }
