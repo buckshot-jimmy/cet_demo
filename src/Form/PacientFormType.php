@@ -6,7 +6,6 @@ use App\Entity\Pacient;
 use App\Validator\PacientConstraints;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
-use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -19,23 +18,26 @@ class PacientFormType extends AbstractType
     {
         $builder
             ->add('nume', TextType::class, [
-                'label' => 'Nume',
+                'label' => 'firstName',
                 'constraints' => [new NotBlank()],
-                'attr' => ['class' => 'form-control', 'placeholder' => 'Nume'],
+                'attr' => ['class' => 'form-control', 'placeholder' => 'firstName'],
+                'translation_domain' => 'forms',
             ])
             ->add('prenume', TextType::class, [
-                'label' => 'Prenume',
+                'label' => 'lastName',
                 'constraints' => [new NotBlank()],
-                'attr' => ['class' => 'form-control', 'placeholder' => 'Prenume'],
+                'attr' => ['class' => 'form-control', 'placeholder' => 'lastName'],
+                'translation_domain' => 'forms',
             ])
             ->add('tara', ChoiceType::class, [
-                'label' => 'Tara',
+                'label' => 'country',
                 'choices' => $this->buildValueChoices($options['tari']),
                 'constraints' => [new NotBlank()],
                 'attr' => ['class' => 'form-control'],
+                'translation_domain' => 'forms',
             ])
             ->add('cnp', TextType::class, [
-                'label' => 'CNP / ID',
+                'label' => 'CNP / ID *',
                 'constraints' => [new NotBlank()],
                 'attr' => ['class' => 'form-control', 'placeholder' => 'CNP / ID'],
             ])
@@ -45,42 +47,49 @@ class PacientFormType extends AbstractType
                 'attr' => ['class' => 'form-control date-or-time'],
             ])
             ->add('ciEliberat', TextType::class, [
-                'label' => 'Eliberata de',
+                'label' => 'issuedBy',
                 'required' => false,
                 'attr' => ['class' => 'form-control'],
+                'translation_domain' => 'forms',
             ])
             ->add('varsta', TextType::class, [
-                'label' => 'Varsta',
+                'label' => 'age',
                 'mapped' => false,
                 'required' => false,
                 'data' => $options['varsta'],
-                'attr' => ['class' => 'form-control', 'placeholder' => 'Varsta', 'readonly' => 'readonly'],
+                'attr' => ['class' => 'form-control', 'placeholder' => 'age', 'readonly' => 'readonly'],
+                'translation_domain' => 'forms',
             ])
             ->add('judet', ChoiceType::class, [
-                'label' => 'Judet',
+                'label' => 'county',
                 'choices' => ['---' => ''] + $this->buildValueChoices($options['judete']),
                 'required' => false,
                 'attr' => ['class' => 'form-control select2-search'],
+                'translation_domain' => 'forms',
             ])
             ->add('localitate', TextType::class, [
-                'label' => 'Localitate *',
+                'label' => 'locality',
                 'constraints' => [new NotBlank()],
-                'attr' => ['class' => 'form-control', 'placeholder' => 'Localitate'],
+                'attr' => ['class' => 'form-control', 'placeholder' => 'locality'],
+                'translation_domain' => 'forms',
             ])
             ->add('adresa', TextType::class, [
-                'label' => 'Adresa *',
+                'label' => 'address',
                 'constraints' => [new NotBlank()],
-                'attr' => ['class' => 'form-control', 'placeholder' => 'Adresa'],
+                'attr' => ['class' => 'form-control', 'placeholder' => 'address'],
+                'translation_domain' => 'forms',
             ])
             ->add('telefon', TextType::class, [
-                'label' => 'Telefon *',
+                'label' => 'phone',
                 'constraints' => [new NotBlank()],
-                'attr' => ['class' => 'form-control', 'placeholder' => 'Telefon'],
+                'attr' => ['class' => 'form-control', 'placeholder' => 'phone'],
+                'translation_domain' => 'forms',
             ])
             ->add('telefon2', TextType::class, [
-                'label' => 'Telefon 2',
+                'label' => 'phone2',
                 'required' => false,
-                'attr' => ['class' => 'form-control', 'placeholder' => 'Telefon 2'],
+                'attr' => ['class' => 'form-control', 'placeholder' => 'phone2'],
+                'translation_domain' => 'forms',
             ])
             ->add('email', TextType::class, [
                 'label' => 'Email',
@@ -88,30 +97,29 @@ class PacientFormType extends AbstractType
                 'attr' => ['class' => 'form-control', 'placeholder' => 'Email'],
             ])
             ->add('ocupatie', TextType::class, [
-                'label' => 'Ocupatie',
+                'label' => 'occupation',
                 'required' => false,
-                'attr' => ['class' => 'form-control', 'placeholder' => 'Ocupatie'],
+                'attr' => ['class' => 'form-control', 'placeholder' => 'occupation'],
+                'translation_domain' => 'forms',
             ])
             ->add('locMunca', TextType::class, [
-                'label' => 'Loc de munca',
+                'label' => 'workplace',
                 'required' => false,
-                'attr' => ['class' => 'form-control', 'placeholder' => 'Loc de munca'],
+                'attr' => ['class' => 'form-control', 'placeholder' => 'workplace'],
+                'translation_domain' => 'forms',
             ])
             ->add('stareCivila', ChoiceType::class, [
-                'label' => 'Stare civila',
+                'label' => 'maritalStatus',
                 'choices' => array_flip($options['stariCivile']),
                 'constraints' => [new NotBlank()],
                 'attr' => ['class' => 'form-control'],
+                'translation_domain' => 'forms',
             ])
             ->add('observatii', TextareaType::class, [
-                'label' => 'Observatii',
+                'label' => 'observations',
                 'required' => false,
-                'attr' => ['class' => 'form-control', 'placeholder' => 'Observatii'],
-            ])
-            ->add('pacient_id', HiddenType::class, [
-                'mapped' => false,
-                'required' => false,
-                'data' => $options['pacient_id'],
+                'attr' => ['class' => 'form-control', 'placeholder' => 'observations'],
+                'translation_domain' => 'forms',
             ]);
     }
 
@@ -125,14 +133,12 @@ class PacientFormType extends AbstractType
             'judete' => [],
             'stariCivile' => [],
             'varsta' => '',
-            'pacient_id' => '',
         ]);
 
         $resolver->setAllowedTypes('tari', 'array');
         $resolver->setAllowedTypes('judete', 'array');
         $resolver->setAllowedTypes('stariCivile', 'array');
         $resolver->setAllowedTypes('varsta', ['string', 'int', 'null']);
-        $resolver->setAllowedTypes('pacient_id', ['string', 'int', 'null']);
     }
 
     private function buildValueChoices(array $values): array
