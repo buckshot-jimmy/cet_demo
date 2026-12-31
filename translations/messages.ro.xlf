@@ -5,226 +5,520 @@
       <tool tool-id="symfony" tool-name="Symfony"/>
     </header>
     <body>
-      <trans-unit id="zBHUFdk" resname="Access denied">
-        <source>Access denied</source>
-        <target>Nu aveti acces la aceasta operatiune!</target>
-      </trans-unit>
-      <trans-unit id="jxnKAck" resname="There is currently no session available.">
-        <source>There is currently no session available.</source>
-        <target>Nu exista o sesiune curenta.</target>
-      </trans-unit>
-      <trans-unit id="ABnfxLM" resname="Not Found">
-        <source>Not Found</source>
-        <target>Negasit.</target>
-      </trans-unit>
-      <trans-unit id="5BZW6yu" resname="Internal Server Error">
-        <source>Internal Server Error</source>
-        <target>Eroare.</target>
-      </trans-unit>
-      <trans-unit id="fEG4mMX" resname="Bad Request">
-        <source>Bad Request</source>
-        <target>Eroare.</target>
-      </trans-unit>
-      <trans-unit id="0InIqfw" resname="Unauthorized">
-        <source>Unauthorized</source>
-        <target>Nu aveti acces la aceasta operatiune!</target>
-      </trans-unit>
-      <trans-unit id="eDQqCQW" resname="Forbidden">
-        <source>Forbidden</source>
-        <target>Acces interzis!</target>
-      </trans-unit>
-      <trans-unit id="9xoApz3" resname="An error occured">
-        <source>An error occured</source>
-        <target>A aparut o eroare.</target>
-      </trans-unit>
-      <trans-unit id="rTFEF91" resname="Successful operation">
-        <source>Successful operation</source>
-        <target>Operatiune reusita.</target>
-      </trans-unit>
-      <trans-unit id="vyZsA__" resname="Failed operation">
-        <source>Failed operation</source>
-        <target>Operatiune esuata.</target>
-      </trans-unit>
-      <trans-unit id="T7EnK1a" resname="Dr-Owner tariff in DB">
-        <source>Dr-Owner tariff in DB</source>
-        <target>Tariful pentru combinatia medic-serviciu-owner exista in baza de date.</target>
-      </trans-unit>
-      <trans-unit id="I8oYNva" resname="Negative tariff">
-        <source>Negative tariff</source>
-        <target>Tariful sau procentajul nu pot fi mai mici ca zero.</target>
-      </trans-unit>
-      <trans-unit id="Y1_BTB8" resname="Data not found">
-        <source>Data not found</source>
-        <target>Nu s-au gasit date.</target>
-      </trans-unit>
-      <trans-unit id="lhAtTKP" resname="Data collection error">
-        <source>Data collection error</source>
-        <target>Eroare la preluarea datelor.</target>
-      </trans-unit>
-      <trans-unit id="01zN8XH" resname="Template not found">
-        <source>Template not found</source>
-        <target>Nu exista formular.</target>
-      </trans-unit>
-      <trans-unit id="X7vnC_p" resname="Data collection success">
-        <source>Data collection success</source>
-        <target>Succes la preluarea datelor.</target>
-      </trans-unit>
-      <trans-unit id=".v2LpaA" resname="Exists">
-        <source>Exists</source>
-        <target>Exista.</target>
-      </trans-unit>
-      <trans-unit id="8E.z0Pv" resname="There is no tarif for this service">
-        <source>There is no tarif for this service</source>
-        <target>Nu exista tariful pentru acest serviciu.</target>
-      </trans-unit>
-      <trans-unit id="Y97D4YF" resname="There is a report for the selected data">
-        <source>There is a report for the selected data</source>
-        <target>Exista un raport generat pentru datele selectate.</target>
-      </trans-unit>
-      <trans-unit id="z9cih2K" resname="It can be paid">
-        <source>It can be paid</source>
-        <target>Se poate plati.</target>
-      </trans-unit>
-      <trans-unit id="Sahia_i" resname="No amounts to pay">
-        <source>No amounts to pay</source>
-        <target>Nu exista sume de platit pentru datele selectate.</target>
-      </trans-unit>
-      <trans-unit id="jGttURt" resname="Successful operation but failed to publish notification">
-        <source>Successful operation but failed to publish notification</source>
-        <target>Operatiune reusita dar nu s-a putut trimite notificare catre medic.</target>
-      </trans-unit>
-      <trans-unit id="NXVyXNw" resname="Password changed">
-        <source>Password changed</source>
-        <target>Parola a fost schimbata.</target>
-      </trans-unit>
-      <trans-unit id="JJz.ItQ" resname="Passwords are not equal">
-        <source>Passwords are not equal</source>
-        <target>Parolele nu se potrivesc.</target>
-      </trans-unit>
-      <trans-unit id="jWzl_Xn" resname="No tarrif">
-        <source>No tarrif</source>
-        <target>Nu exista tarif.</target>
-      </trans-unit>
-      <trans-unit id="atAOCtg" resname="Missing ID">
-        <source>Missing ID</source>
-        <target>ID lipsa.</target>
-      </trans-unit>
-      <trans-unit id="_s7fJXg" resname="You are not allowed to change your role">
-        <source>You are not allowed to change your role</source>
-        <target>Nu aveti permisiunea de a va schimba rolul.</target>
-      </trans-unit>
-      <trans-unit id="lsJJVzK" resname="Password cannot be the same as your current password">
-        <source>Password cannot be the same as your current password</source>
-        <target>Parola nu poate fi aceeasi cu parola curenta.</target>
-      </trans-unit>
-      <trans-unit id="DBOBP1t" resname="You are not allowed to change another user's password">
-        <source>You are not allowed to change another user's password</source>
-        <target>Nu aveti permisiunea de a modifica parola altui utilizator.</target>
-      </trans-unit>
-      <trans-unit id="JNdkZO8" resname="You are not allowed to change another administrator's password">
-        <source>You are not allowed to change another administrator's password</source>
-        <target>Nu aveti permisiunea de a modifica parola altui administrator.</target>
-      </trans-unit>
-      <trans-unit id="pNpICL_" resname="Test error">
-        <source>Test error</source>
-        <target>Eroare test.</target>
-      </trans-unit>
+      <trans-unit id="zBHUFdk" resname="Access denied"><source>Access denied</source><target>Nu aveți acces la această operațiune!</target></trans-unit>
+      <trans-unit id="jxnKAck" resname="There is currently no session available."><source>There is currently no session available.</source><target>Nu există o sesiune curentă.</target></trans-unit>
+      <trans-unit id="ABnfxLM" resname="Not Found"><source>Not Found</source><target>Negăsit.</target></trans-unit>
+      <trans-unit id="5BZW6yu" resname="Internal Server Error"><source>Internal Server Error</source><target>Eroare.</target></trans-unit>
+      <trans-unit id="fEG4mMX" resname="Bad Request"><source>Bad Request</source><target>Eroare.</target></trans-unit>
+      <trans-unit id="0InIqfw" resname="Unauthorized"><source>Unauthorized</source><target>Nu aveți acces la această operațiune!</target></trans-unit>
+      <trans-unit id="eDQqCQW" resname="Forbidden"><source>Forbidden</source><target>Acces interzis!</target></trans-unit>
+      <trans-unit id="9xoApz3" resname="An error occured"><source>An error occured</source><target>A apărut o eroare.</target></trans-unit>
+      <trans-unit id="rTFEF91" resname="Successful operation"><source>Successful operation</source><target>Operațiune reușită.</target></trans-unit>
+      <trans-unit id="vyZsA__" resname="Failed operation"><source>Failed operation</source><target>Operațiune eșuată.</target></trans-unit>
+      <trans-unit id="T7EnK1a" resname="Dr-Owner tariff in DB"><source>Dr-Owner tariff in DB</source><target>Tariful pentru combinația medic-serviciu-owner există în baza de date.</target></trans-unit>
+      <trans-unit id="I8oYNva" resname="Negative tariff"><source>Negative tariff</source><target>Tariful sau procentajul nu pot fi mai mici ca zero.</target></trans-unit>
+      <trans-unit id="Y1_BTB8" resname="Data not found"><source>Data not found</source><target>Nu s-au găsit date.</target></trans-unit>
+      <trans-unit id="lhAtTKP" resname="Data collection error"><source>Data collection error</source><target>Eroare la preluarea datelor.</target></trans-unit>
+      <trans-unit id="01zN8XH" resname="Template not found"><source>Template not found</source><target>Nu există formular.</target></trans-unit>
+      <trans-unit id="X7vnC_p" resname="Data collection success"><source>Data collection success</source><target>Succes la preluarea datelor.</target></trans-unit>
+      <trans-unit id=".v2LpaA" resname="Exists"><source>Exists CNP / ID</source><target>Există. CNP / ID</target></trans-unit>
+      <trans-unit id="8E.z0Pv" resname="There is no tarif for this service"><source>There is no tarif for this service</source><target>Nu există tariful pentru acest serviciu.</target></trans-unit>
+      <trans-unit id="Y97D4YF" resname="There is a report for the selected data"><source>There is a report for the selected data</source><target>Există un raport generat pentru datele selectate.</target></trans-unit>
+      <trans-unit id="z9cih2K" resname="It can be paid"><source>It can be paid</source><target>Se poate plăti.</target></trans-unit>
+      <trans-unit id="Sahia_i" resname="No amounts to pay"><source>No amounts to pay</source><target>Nu există sume de plătit pentru datele selectate.</target></trans-unit>
+      <trans-unit id="jGttURt" resname="Successful operation but failed to publish notification"><source>Successful operation but failed to publish notification</source><target>Operațiune reușită dar nu s-a putut trimite notificare către medic.</target></trans-unit>
+      <trans-unit id="NXVyXNw" resname="Password changed"><source>Password changed</source><target>Parola a fost schimbată.</target></trans-unit>
+      <trans-unit id="JJz.ItQ" resname="Passwords are not equal"><source>Passwords are not equal</source><target>Parolele nu se potrivesc.</target></trans-unit>
+      <trans-unit id="jWzl_Xn" resname="No tarrif"><source>No tarrif</source><target>Nu există tarif.</target></trans-unit>
+      <trans-unit id="atAOCtg" resname="Missing ID"><source>Missing ID</source><target>ID lipsă.</target></trans-unit>
+      <trans-unit id="_s7fJXg" resname="You are not allowed to change your role"><source>You are not allowed to change your role</source><target>Nu aveți permisiunea de a vă schimba rolul.</target></trans-unit>
+      <trans-unit id="lsJJVzK" resname="Password cannot be the same as your current password"><source>Password cannot be the same as your current password</source><target>Parola nu poate fi aceeași cu parola curentă.</target></trans-unit>
+      <trans-unit id="DBOBP1t" resname="You are not allowed to change another user's password"><source>You are not allowed to change another user's password</source><target>Nu aveți permisiunea de a modifica parola altui utilizator.</target></trans-unit>
+      <trans-unit id="JNdkZO8" resname="You are not allowed to change another administrator's password"><source>You are not allowed to change another administrator's password</source><target>Nu aveți permisiunea de a modifica parola altui administrator.</target></trans-unit>
+      <trans-unit id="pNpICL_" resname="Test error"><source>Test error</source><target>Eroare test.</target></trans-unit>
       <trans-unit id="xXN2EWk" resname="Password is too weak. You should use one capital letter, one letter, one digit and one special character. It should be at least 6 characters long.">
         <source>Password is too weak. You should use one capital letter, one letter, one digit and one special character. It should be at least 6 characters long.</source>
-        <target>Parola este prea slaba. Trebuie sa folosesti o litera mare, o litera mica, un numar si un caracter special. Trebuie sa fie cel putin 6 caractere.</target>
+        <target>Parola este prea slabă. Trebuie să folosești o literă mare, o literă mică, un număr și un caracter special. Trebuie să fie cel puțin 6 caractere.</target>
       </trans-unit>
-      <trans-unit id="oTSwi5F" resname="Failed sending email">
-        <source>Failed sending email</source>
-        <target>Email-ul nu a putut fi trimis.</target>
-      </trans-unit>
-      <trans-unit id="peFKWNc" resname="Email sent">
-        <source>Email sent</source>
-        <target>Email-ul a fost trimis.</target>
-      </trans-unit>
-      <trans-unit id="f3zWe89" resname="Invalid reset link">
-        <source>Invalid reset link</source>
-        <target>Link-ul pentru resetare este invalid. Solicitati un nou link de resetare.</target>
-      </trans-unit>
-      <trans-unit id="wg.7ovU" resname="Enter a valid email address">
-        <source>Enter a valid email address</source>
-        <target>Introduceti o adresa de email valida.</target>
-      </trans-unit>
-      <trans-unit id="SheT6ZA" resname="User not found">
-        <source>User not found</source>
-        <target>Utilizatorul nu a fost gasit.</target>
-      </trans-unit>
-      <trans-unit id="F5ggQi4" resname="Please enter an email">
-        <source>Please enter an email</source>
-        <target>Introduceti o adresa de email.</target>
-      </trans-unit>
-      <trans-unit id="PyRyfxB" resname="You have already requested a password reset">
-        <source>You have already requested a password reset</source>
-        <target>Ai solicitat deja resetarea parolei.</target>
-      </trans-unit>
-      <trans-unit id="ewipSWx" resname="Invalid 2FA request">
-        <source>Invalid 2FA request</source>
-        <target>Cod de autentificare invalid.</target>
-      </trans-unit>
-      <trans-unit id=".z.Hh8L" resname="2FA code is invalid. Please login again or request a new code.">
-        <source>2FA code is invalid. Please login again or request a new code.</source>
-        <target>Codul de autentificare este invalid. Mergeti la pagina de login sau solicitati un nou cod.</target>
-      </trans-unit>
-      <trans-unit id="_6Y84Bn" resname="A new 2FA token was sent to your email">
-        <source>A new 2FA token was sent to your email</source>
-        <target>Un nou cod de autentificare a fost trimis la adresa de email.</target>
-      </trans-unit>
-      <trans-unit id="vYH6_YT" resname="Could not send a new 2FA token. Please try again">
-        <source>Could not send a new 2FA token. Please try again</source>
-        <target>Nu s-a putut trimite un nou cod de autentificare. Solicitati un nou cod.</target>
-      </trans-unit>
-      <trans-unit id="Oi_fWMC" resname="Unavailable time for doctor">
-        <source>Unavailable time for doctor</source>
-        <target>Ora indisponibila pentru medicul selectat.</target>
-      </trans-unit>
-      <trans-unit id="4O3_s6c" resname="Reset password">
-        <source>Reset password</source>
-        <target>Resetare parola</target>
-      </trans-unit>
-      <trans-unit id="VW_r7lx" resname="Consultation appointment">
-        <source>Consultation appointment</source>
-        <target>Programarea consultatie</target>
-      </trans-unit>
-      <trans-unit id="CG7_p2Q" resname="Invalid token">
-        <source>Invalid token</source>
-        <target>Token de anulare invalid.</target>
-      </trans-unit>
-      <trans-unit id=".oxgJFa" resname="Appointment cancelled">
-        <source>Appointment cancelled</source>
-        <target>Programarea a fost anulata.</target>
-      </trans-unit>
-      <trans-unit id="miS6rdT" resname="Patient has consultations or appointments.">
-        <source>Patient has consultations or appointments.</source>
-        <target>Pacientul are programari sau consultatii.</target>
-      </trans-unit>
-      <trans-unit id="_v.2Zqy" resname="Username already exists">
-        <source>Username already exists</source>
-        <target>Numele de utilizator exista deja.</target>
-      </trans-unit>
-      <trans-unit id="gcNAi7R" resname="Email already exists">
-        <source>Email already exists</source>
-        <target>Adresa de email exista deja.</target>
-      </trans-unit>
-      <trans-unit id="x14Tpve" resname="Owner has open consultations">
-        <source>Owner has open consultations</source>
-        <target>Owner-ul are consultatii deschise.</target>
-      </trans-unit>
-      <trans-unit id="r6xCcbn" resname="Invoice attached">
-        <source>Invoice attached</source>
-        <target>Factura atasata</target>
-      </trans-unit>
-      <trans-unit id="Zmc7KUF" resname="Invoice already credited">
-        <source>Invoice already credited</source>
-        <target>Factura este deja stornata.</target>
-      </trans-unit>
-      <trans-unit id="button.add">
-        <source>button.add</source>
-        <target>Adaugă</target>
-      </trans-unit>
+      <trans-unit id="oTSwi5F" resname="Failed sending email"><source>Failed sending email</source><target>Email-ul nu a putut fi trimis.</target></trans-unit>
+      <trans-unit id="peFKWNc" resname="Email sent"><source>Email sent</source><target>Email-ul a fost trimis.</target></trans-unit>
+      <trans-unit id="f3zWe89" resname="Invalid reset link"><source>Invalid reset link</source><target>Link-ul pentru resetare este invalid. Solicitați un nou link de resetare.</target></trans-unit>
+      <trans-unit id="wg.7ovU" resname="Enter a valid email address"><source>Enter a valid email address</source><target>Introduceți o adresă de email validă.</target></trans-unit>
+      <trans-unit id="missing_patient_email"><source>Missing email address</source><target>Lipsește adresa de email.</target></trans-unit>
+      <trans-unit id="SheT6ZA" resname="User not found"><source>User not found</source><target>Utilizatorul nu a fost găsit.</target></trans-unit>
+      <trans-unit id="F5ggQi4" resname="Please enter an email"><source>Please enter an email</source><target>Introduceți o adresă de email.</target></trans-unit>
+      <trans-unit id="PyRyfxB" resname="You have already requested a password reset"><source>You have already requested a password reset</source><target>Ai solicitat deja resetarea parolei.</target></trans-unit>
+      <trans-unit id="ewipSWx" resname="Invalid 2FA request"><source>Invalid 2FA request</source><target>Cod de autentificare invalid.</target></trans-unit>
+      <trans-unit id=".z.Hh8L" resname="2FA code is invalid. Please login again or request a new code."><source>2FA code is invalid. Please login again or request a new code.</source><target>Codul de autentificare este invalid. Mergeți la pagina de login sau solicitați un nou cod.</target></trans-unit>
+      <trans-unit id="_6Y84Bn" resname="A new 2FA token was sent to your email"><source>A new 2FA token was sent to your email</source><target>Un nou cod de autentificare a fost trimis la adresa de email.</target></trans-unit>
+      <trans-unit id="vYH6_YT" resname="Could not send a new 2FA token. Please try again"><source>Could not send a new 2FA token. Please try again</source><target>Nu s-a putut trimite un nou cod de autentificare. Solicitați un nou cod.</target></trans-unit>
+      <trans-unit id="Oi_fWMC" resname="Unavailable time for doctor"><source>Unavailable time for doctor</source><target>Ora indisponibilă pentru medicul selectat.</target></trans-unit>
+      <trans-unit id="4O3_s6c" resname="Reset password"><source>Reset password</source><target>Resetare parolă</target></trans-unit>
+      <trans-unit id="VW_r7lx" resname="Consultation appointment"><source>Consultation appointment</source><target>Programarea consultației</target></trans-unit>
+      <trans-unit id="CG7_p2Q" resname="Invalid token"><source>Invalid token</source><target>Token de anulare invalid.</target></trans-unit>
+      <trans-unit id=".oxgJFa" resname="Appointment cancelled"><source>Appointment cancelled</source><target>Programarea a fost anulată.</target></trans-unit>
+      <trans-unit id="PT4NeM4" resname="Patient has consultations or appointments"><source>Patient has consultations or appointments</source><target>Pacientul are programări sau consultații.</target></trans-unit>
+      <trans-unit id="_v.2Zqy" resname="Username already exists"><source>Username already exists</source><target>Numele de utilizator există deja.</target></trans-unit>
+      <trans-unit id="gcNAi7R" resname="Email already exists"><source>Email already exists</source><target>Adresa de email există deja.</target></trans-unit>
+      <trans-unit id="x14Tpve" resname="Owner has open consultations"><source>Owner has open consultations</source><target>Owner-ul are consultații deschise.</target></trans-unit>
+      <trans-unit id="r6xCcbn" resname="Invoice attached"><source>Invoice attached</source><target>Factura atașată</target></trans-unit>
+      <trans-unit id="Zmc7KUF" resname="Invoice already credited"><source>Invoice already credited</source><target>Factura este deja stornată.</target></trans-unit>
+      <trans-unit id="_ndXxi9" resname="Invalid form payload"><source>Invalid form payload</source><target>Date invalide.</target></trans-unit>
+      <trans-unit id="miS6rdT" resname="Patient has consultations or appointments."><source>Patient has consultations or appointments.</source><target>Pacientul are programări sau consultații.</target></trans-unit>
+      <trans-unit id="mnJL3fQ" resname="button.add"><source>button.add</source><target>Adaugă</target></trans-unit>
+      <trans-unit id="login.welcome"><source>login.welcome</source><target>Bun venit!</target></trans-unit>
+      <trans-unit id="login.username"><source>login.username</source><target>Nume utilizator</target></trans-unit>
+      <trans-unit id="login.password"><source>login.password</source><target>Parolă</target></trans-unit>
+      <trans-unit id="login.rememberme"><source>login.rememberme</source><target>Ține-mă minte</target></trans-unit>
+      <trans-unit id="login.login.btn"><source>login.login.btn</source><target>Login</target></trans-unit>
+      <trans-unit id="login.forgot.password"><source>login.forgot.password</source><target>Ai uitat parola?</target></trans-unit>
+      <trans-unit id="logout.logged.with"><source>logout.logged.with</source><target>Ești logat cu</target></trans-unit>
+      <trans-unit id="logout.logout"><source>logout.logout</source><target>Ieși din aplicație?</target></trans-unit>
+      <trans-unit id="logout.dashboard"><source>logout.dashboard</source><target>Mergi la pagina principală</target></trans-unit>
+      <trans-unit id="logout.or"><source>logout.or</source><target>sau</target></trans-unit>
+      <trans-unit id="ui.001"><source>Reception</source><target>Recepție</target></trans-unit>
+      <trans-unit id="ui.002"><source>Patients</source><target>Pacienți</target></trans-unit>
+      <trans-unit id="ui.003"><source>Services and rates</source><target>Servicii și tarife</target></trans-unit>
+      <trans-unit id="ui.004"><source>Billing</source><target>Facturare</target></trans-unit>
+      <trans-unit id="ui.005"><source>Invoices</source><target>Facturi</target></trans-unit>
+      <trans-unit id="ui.006"><source>Corporate clients</source><target>Clienți persoane juridice</target></trans-unit>
+      <trans-unit id="ui.007"><source>Companies (owners)</source><target>Firme (beneficiari)</target></trans-unit>
+      <trans-unit id="ui.008"><source>unbilledCons</source><target>Consultații nefacturate</target></trans-unit>
+      <trans-unit id="ui.009"><source>Appointments</source><target>Programări</target></trans-unit>
+      <trans-unit id="ui.010"><source>Medical office</source><target>Cabinet</target></trans-unit>
+      <trans-unit id="ui.011"><source>Consultations</source><target>Consultații</target></trans-unit>
+      <trans-unit id="ui.012"><source>Reports</source><target>Rapoarte</target></trans-unit>
+      <trans-unit id="ui.013"><source>Users</source><target>Utilizatori</target></trans-unit>
+      <trans-unit id="ui.014"><source>Language</source><target>Limba</target></trans-unit>
+      <trans-unit id="ui.015"><source>Profile</source><target>Profil</target></trans-unit>
+      <trans-unit id="ui.016"><source>Announcement</source><target>Informare</target></trans-unit>
+      <trans-unit id="ui.017"><source>Log out</source><target>Deconectare</target></trans-unit>
+      <trans-unit id="ui.018"><source>Log out?</source><target>Doriți să vă deconectați?</target></trans-unit>
+      <trans-unit id="ui.019"><source>Click to log out.</source><target>Apăsați pentru a vă deconecta</target></trans-unit>
+      <trans-unit id="ui.020"><source>Cancel</source><target>Anulează</target></trans-unit>
+      <trans-unit id="ui.021"><source>Current consultations in office</source><target>Consultații curente în cabinet</target></trans-unit>
+      <trans-unit id="ui.022"><source>Patient consultations, investigations, and documents</source><target>Consultații, investigații și documente ale pacienților</target></trans-unit>
+      <trans-unit id="ui.023"><source>Patients - unbilled consultations</source><target>Pacienți - consultații nefacturate</target></trans-unit>
+      <trans-unit id="ui.024"><source>Companies</source><target>Firme</target></trans-unit>
+      <trans-unit id="ui.025"><source>Companies - owners</source><target>Firme - beneficiari</target></trans-unit>
+      <trans-unit id="ui.026"><source>Patient list</source><target>Lista pacienților</target></trans-unit>
+      <trans-unit id="ui.027"><source>Patient list in office</source><target>Lista pacienților în cabinet</target></trans-unit>
+      <trans-unit id="ui.028"><source>Patient appointments</source><target>Programările pacienților</target></trans-unit>
+      <trans-unit id="ui.029"><source>Payments to collaborating doctors</source><target>Plăți către medicii colaboratori</target></trans-unit>
+      <trans-unit id="ui.030"><source>Generate</source><target>Generează</target></trans-unit>
+      <trans-unit id="ui.031"><source>addRate</source><target>Adaugă tarif</target></trans-unit>
+      <trans-unit id="ui.032"><source>addService</source><target>Adaugă serviciu</target></trans-unit>
+      <trans-unit id="ui.0321"><source>editService</source><target>Editează serviciu</target></trans-unit>
+      <trans-unit id="ui.0322"><source>deleteService</source><target>Ștergeți serviciul?</target></trans-unit>
+      <trans-unit id="ui.0323"><source>deleteSelectedOwner</source><target>Ștergeți owner-ul salectat?</target></trans-unit>
+      <trans-unit id="ui.033"><source>Edit consultation</source><target>Editează consultația</target></trans-unit>
+      <trans-unit id="ui.034"><source>HISTORY</source><target>ISTORIC</target></trans-unit>
+      <trans-unit id="ui.035"><source>Investigations</source><target>Investigații</target></trans-unit>
+      <trans-unit id="ui.036"><source>All</source><target>Toate</target></trans-unit>
+      <trans-unit id="ui.037"><source>Registration number</source><target>Număr de înregistrare</target></trans-unit>
+      <trans-unit id="ui.038"><source>Patient</source><target>Pacient</target></trans-unit>
+      <trans-unit id="ui.039"><source>Date of birth</source><target>Data nașterii</target></trans-unit>
+      <trans-unit id="ui.040"><source>CNP / ID card</source><target>CNP / CI</target></trans-unit>
+      <trans-unit id="ui.041"><source>Doctor</source><target>Medic</target></trans-unit>
+      <trans-unit id="ui.042"><source>- Choose -</source><target>- Alegeți -</target></trans-unit>
+      <trans-unit id="ui.043"><source>Service</source><target>Serviciu</target></trans-unit>
+      <trans-unit id="ui.044"><source>Diagnosis</source><target>Diagnostic</target></trans-unit>
+      <trans-unit id="ui.045"><source>Consultation</source><target>Consultație</target></trans-unit>
+      <trans-unit id="ui.046"><source>Recommendations and treatment</source><target>Recomandări și tratament</target></trans-unit>
+      <trans-unit id="ui.047"><source>Investigations performed</source><target>Investigații efectuate</target></trans-unit>
+      <trans-unit id="ui.048"><source>Treatments received</source><target>Tratamente urmate</target></trans-unit>
+      <trans-unit id="ui.049"><source>Observations</source><target>Observații</target></trans-unit>
+      <trans-unit id="ui.050"><source>Consultation location</source><target>Locul consultației</target></trans-unit>
+      <trans-unit id="ui.051"><source>Home</source><target>Domiciliu</target></trans-unit>
+      <trans-unit id="ui.052"><source>Referring doctor (search or enter)</source><target>Medic trimițător (căutați sau introduceți)</target></trans-unit>
+      <trans-unit id="ui.053"><source>Name and stamp number</source><target>Nume și cod parafă</target></trans-unit>
+      <trans-unit id="ui.054"><source>Consultation rate</source><target>Tarif consultație</target></trans-unit>
+      <trans-unit id="ui.055"><source>Save</source><target>Salvează</target></trans-unit>
+      <trans-unit id="ui.056"><source>Edit investigation</source><target>Editează investigația</target></trans-unit>
+      <trans-unit id="ui.057"><source>Assessments</source><target>Evaluări</target></trans-unit>
+      <trans-unit id="ui.058"><source>Investigation result</source><target>Rezultatul investigației</target></trans-unit>
+      <trans-unit id="ui.059"><source>Conclusion</source><target>Concluzie</target></trans-unit>
+      <trans-unit id="ui.060"><source>Investigation rate</source><target>Tarif investigație</target></trans-unit>
+      <trans-unit id="ui.061"><source>Edit psychological assessment</source><target>Editează evaluarea psihologică</target></trans-unit>
+      <trans-unit id="ui.062"><source>Psychodiagnostic and assessment objective</source><target>Obiectivul psihodiagnosticului și evaluării</target></trans-unit>
+      <trans-unit id="ui.063"><source>Brief description of psychological components</source><target>Descriere succintă a componentelor psihologice</target></trans-unit>
+      <trans-unit id="ui.064"><source>Subjective/emotional level (including satisfaction/quality of life)</source><target>Nivel subiectiv/emoțional (inclusiv satisfacția/calitatea vieții)</target></trans-unit>
+      <trans-unit id="ui.065"><source>What was assessed?</source><target>Ce s-a evaluat?</target></trans-unit>
+      <trans-unit id="ui.066"><source>What was it assessed with?</source><target>Cu ce s-a evaluat?</target></trans-unit>
+      <trans-unit id="ui.067"><source>Cognitive level</source><target>Nivel cognitiv</target></trans-unit>
+      <trans-unit id="ui.068"><source>Behavioral level</source><target>Nivel comportamental</target></trans-unit>
+      <trans-unit id="ui.069"><source>Psychophysiological level</source><target>Nivel psihofiziologic</target></trans-unit>
+      <trans-unit id="ui.070"><source>Personality level and defensive/adaptive mechanisms</source><target>Nivel de personalitate și mecanisme defensive/de adaptare</target></trans-unit>
+      <trans-unit id="ui.071"><source>Interpersonal relationship level (including couples, family, groups, etc.)</source><target>Nivelul relațiilor interpersonale (inclusiv de cuplu, familie, grup etc.)</target></trans-unit>
+      <trans-unit id="ui.072"><source>Conclusions</source><target>Concluzii</target></trans-unit>
+      <trans-unit id="ui.073"><source>Recommendations</source><target>Recomandări</target></trans-unit>
+      <trans-unit id="ui.074"><source>Assessment location</source><target>Locul evaluării</target></trans-unit>
+      <trans-unit id="ui.075"><source>Psychological assessment rate</source><target>Tarif evaluare psihologică</target></trans-unit>
+      <trans-unit id="ui.076"><source>Investigation</source><target>Investigație</target></trans-unit>
+      <trans-unit id="ui.077"><source>Copy</source><target>Preia</target></trans-unit>
+      <trans-unit id="ui.078"><source>Copy all</source><target>Preia tot</target></trans-unit>
+      <trans-unit id="ui.079"><source>Add patient</source><target>Adaugă pacient</target></trans-unit>
+      <trans-unit id="ui.080"><source>Confirm</source><target>Confirmă</target></trans-unit>
+      <trans-unit id="ui.081"><source>Add appointment</source><target>Adaugă programare</target></trans-unit>
+      <trans-unit id="ui.082"><source>Appointment date</source><target>Data programării</target></trans-unit>
+      <trans-unit id="ui.083"><source>Appointment time</source><target>Ora programării</target></trans-unit>
+      <trans-unit id="ui.084"><source>Add user</source><target>Adaugă utilizator</target></trans-unit>
+      <trans-unit id="ui.085"><source>Last name</source><target>Nume</target></trans-unit>
+      <trans-unit id="ui.086"><source>First name</source><target>Prenume</target></trans-unit>
+      <trans-unit id="ui.087"><source>Username</source><target>Nume utilizator</target></trans-unit>
+      <trans-unit id="ui.088"><source>Phone</source><target>Telefon</target></trans-unit>
+      <trans-unit id="ui.089"><source>Role</source><target>Rol</target></trans-unit>
+      <trans-unit id="ui.090"><source>Stamp number - doctors</source><target>Cod parafă - medici</target></trans-unit>
+      <trans-unit id="ui.091"><source>Title - doctors</source><target>Titulatură - medici</target></trans-unit>
+      <trans-unit id="ui.092"><source>Specialty - doctors</source><target>Specialitate - medici</target></trans-unit>
+      <trans-unit id="ui.093"><source>addOwner</source><target>Adaugă firmă - owner</target></trans-unit>
+      <trans-unit id="ui.0931"><source>editOwner</source><target>Editează firmă - owner</target></trans-unit>
+      <trans-unit id="ui.094"><source>Name</source><target>Denumire</target></trans-unit>
+      <trans-unit id="ui.095"><source>Company name</source><target>Denumirea firmei</target></trans-unit>
+      <trans-unit id="ui.096"><source>Address</source><target>Adresă</target></trans-unit>
+      <trans-unit id="ui.097"><source>Company address</source><target>Adresa firmei</target></trans-unit>
+      <trans-unit id="ui.098"><source>invoiceSeries</source><target>Seria facturii</target></trans-unit>
+      <trans-unit id="ui.099"><source>tradeRegNo</source><target>Nr. Registrul Comerțului</target></trans-unit>
+      <trans-unit id="ui.100"><source>shareCapitalRon</source><target>Capital social (RON)</target></trans-unit>
+      <trans-unit id="ui.101"><source>shareCapital</source><target>Capital social</target></trans-unit>
+      <trans-unit id="ui.102"><source>bankAccount</source><target>Cont bancar</target></trans-unit>
+      <trans-unit id="ui.103"><source>addCorporateClient</source><target>Adaugă client persoană juridică</target></trans-unit>
+      <trans-unit id="ui.1031"><source>editCorporateClient</source><target>Editează client persoană juridică</target></trans-unit>
+      <trans-unit id="ui.1033"><source>deleteCorporateClient</source><target>Șterge clientul selectat?</target></trans-unit>
+      <trans-unit id="ui.104"><source>Rate (RON)</source><target>Tarif (RON)</target></trans-unit>
+      <trans-unit id="ui.105"><source>Doctor percentage</source><target>Procent medic</target></trans-unit>
+      <trans-unit id="ui.106"><source>VAT rate</source><target>Cotă TVA</target></trans-unit>
+      <trans-unit id="ui.107"><source>Add collaborator report</source><target>Adaugă raport colaboratori</target></trans-unit>
+      <trans-unit id="ui.108"><source>-- Choose --</source><target>-- Alegeți --</target></trans-unit>
+      <trans-unit id="ui.109"><source>Collaborator</source><target>Colaborator</target></trans-unit>
+      <trans-unit id="ui.110"><source>Month</source><target>Lună</target></trans-unit>
+      <trans-unit id="ui.111"><source>Amount (RON)</source><target>Sumă (RON)</target></trans-unit>
+      <trans-unit id="ui.112"><source>Pay</source><target>Plătește</target></trans-unit>
+      <trans-unit id="ui.113"><source>Type</source><target>Tip</target></trans-unit>
+      <trans-unit id="ui.114"><source>Psychodiagnostic</source><target>Psihodiagnostic</target></trans-unit>
+      <trans-unit id="ui.115"><source>Issue invoice</source><target>Emite factura</target></trans-unit>
+      <trans-unit id="ui.116"><source>Supplier</source><target>Furnizor</target></trans-unit>
+      <trans-unit id="ui.117"><source>Patient - search by CNP</source><target>Pacient - caută după CNP</target></trans-unit>
+      <trans-unit id="ui.118"><source>Corporate client - search by CUI</source><target>Client persoană juridică - caută după CUI</target></trans-unit>
+      <trans-unit id="ui.119"><source>Amount</source><target>Sumă</target></trans-unit>
+      <trans-unit id="ui.120"><source>lei</source><target>lei</target></trans-unit>
+      <trans-unit id="ui.121"><source>Patient - payment</source><target>Pacient - plată</target></trans-unit>
+      <trans-unit id="ui.122"><source>Service value</source><target>Valoarea serviciilor</target></trans-unit>
+      <trans-unit id="ui.123"><source>Collect payment</source><target>Încasează</target></trans-unit>
+      <trans-unit id="ui.124"><source>For collaborator reporting and invoicing</source><target>Pentru raportul colaboratorului și facturare</target></trans-unit>
+      <trans-unit id="ui.125"><source>Change password</source><target>Schimbă parola</target></trans-unit>
+      <trans-unit id="ui.126"><source>Password</source><target>Parolă</target></trans-unit>
+      <trans-unit id="ui.127"><source>Re-enter password</source><target>Reintroduceți parola</target></trans-unit>
+      <trans-unit id="ui.128"><source>Delete</source><target>Șterge</target></trans-unit>
+      <trans-unit id="ui.1281"><source>Edit</source><target>Editează</target></trans-unit>
+      <trans-unit id="ui.129"><source>Close</source><target>Închide</target></trans-unit>
+      <trans-unit id="ui.1291"><source>Open</source><target>Deschide</target></trans-unit>
+      <trans-unit id="ui.130"><source>Edit profile</source><target>Editează profilul</target></trans-unit>
+      <trans-unit id="ui.131"><source>Stamp number</source><target>Cod parafă</target></trans-unit>
+      <trans-unit id="ui.132"><source>Title</source><target>Titulatură</target></trans-unit>
+      <trans-unit id="ui.133"><source>Specialty</source><target>Specialitate</target></trans-unit>
+      <trans-unit id="ui.134"><source>Send invoice by email</source><target>Trimite factura prin e-mail</target></trans-unit>
+      <trans-unit id="ui.135"><source>Send</source><target>Trimite</target></trans-unit>
+      <trans-unit id="ui.136"><source>Close / open</source><target>Închide / deschide</target></trans-unit>
+      <trans-unit id="ui.137"><source>Close all of the patient’s consultations</source><target>Închide toate consultațiile pacientului</target></trans-unit>
+      <trans-unit id="ui.138"><source>Close all consultations for the selected patient?</source><target>Închideți toate consultațiile pacientului selectat?</target></trans-unit>
+      <trans-unit id="ui.139"><source>User announcement</source><target>Informare utilizatori</target></trans-unit>
+      <trans-unit id="ui.140"><source>Message</source><target>Mesaj</target></trans-unit>
+      <trans-unit id="ui.141"><source>Active</source><target>Activ</target></trans-unit>
+      <trans-unit id="ui.142"><source>Inactive</source><target>Inactiv</target></trans-unit>
+      <trans-unit id="ui.143"><source>Collaborator payment</source><target>Plata colaboratorului</target></trans-unit>
+      <trans-unit id="ui.144"><source>unbilledConsList</source><target>Lista consultațiilor nefacturate</target></trans-unit>
+      <trans-unit id="ui.145"><source>Search</source><target>Caută</target></trans-unit>
+      <trans-unit id="ui.146"><source>Invoice</source><target>Factură</target></trans-unit>
+      <trans-unit id="ui.147"><source>Patient - add consultation/investigation</source><target>Pacient - adăugare consultație/investigație</target></trans-unit>
+      <trans-unit id="ui.148"><source>SELECT CONSULTATIONS / INVESTIGATIONS</source><target>SELECTAȚI CONSULTAȚII / INVESTIGAȚII</target></trans-unit>
+      <trans-unit id="ui.149"><source>Services available to the patient</source><target>Servicii disponibile pentru pacient</target></trans-unit>
+      <trans-unit id="ui.150"><source>Patient services in open or unpaid consultations today</source><target>Serviciile pacientului din consultațiile deschise sau neachitate astăzi</target></trans-unit>
+      <trans-unit id="ui.151"><source>Patient - consultations / investigations list</source><target>Pacient - lista consultațiilor / investigațiilor</target></trans-unit>
+      <trans-unit id="consInvList"><source>consInvList</source><target>listă consultații / investigații</target></trans-unit>
+      <trans-unit id="ui.152"><source>Void invoice</source><target>Stornează factura</target></trans-unit>
+      <trans-unit id="ui.153"><source>Void the selected invoice?</source><target>Stornați factura selectată?</target></trans-unit>
+      <trans-unit id="ui.154"><source>Hello,</source><target>Bună ziua,</target></trans-unit>
+      <trans-unit id="ui.155"><source>Your authentication code is:</source><target>Codul dumneavoastră de autentificare este:</target></trans-unit>
+      <trans-unit id="ui.156"><source>This code can only be used once.</source><target>Acest cod poate fi folosit o singură dată.</target></trans-unit>
+      <trans-unit id="ui.157"><source>Your invoice is attached.</source><target>Factura dumneavoastră este atașată.</target></trans-unit>
+      <trans-unit id="ui.158"><source>You have an appointment at the MIND RESET clinic on</source><target>Aveți o programare la clinica MIND RESET în data de</target></trans-unit>
+      <trans-unit id="ui.159"><source>at</source><target>la ora</target></trans-unit>
+      <trans-unit id="ui.160"><source>Price</source><target>Preț</target></trans-unit>
+      <trans-unit id="ui.161"><source>Cancel appointment</source><target>Anulați programarea</target></trans-unit>
+      <trans-unit id="ui.162"><source>To reset your password, click the link below:</source><target>Pentru a reseta parola, accesați linkul de mai jos:</target></trans-unit>
+      <trans-unit id="ui.163"><source>The link expires in 1 hour.</source><target>Linkul expiră într-o oră.</target></trans-unit>
+      <trans-unit id="ui.164"><source>The code you entered is incorrect.</source><target>Codul introdus este incorect.</target></trans-unit>
+      <trans-unit id="ui.165"><source>Enter the code sent to your email</source><target>Introduceți codul primit prin e-mail</target></trans-unit>
+      <trans-unit id="ui.166"><source>Code</source><target>Cod</target></trans-unit>
+      <trans-unit id="ui.167"><source>Log in</source><target>Autentificare</target></trans-unit>
+      <trans-unit id="ui.168"><source>Resend code</source><target>Retrimite codul</target></trans-unit>
+      <trans-unit id="ui.169"><source>Administration</source><target>Administrare</target></trans-unit>
+      <trans-unit id="ui.170"><source>Total number of patients</source><target>Numărul total de pacienți</target></trans-unit>
+      <trans-unit id="ui.171"><source>Total number of medical services</source><target>Numărul total de servicii medicale</target></trans-unit>
+      <trans-unit id="ui.172"><source>Patients consulted</source><target>Pacienți consultați</target></trans-unit>
+      <trans-unit id="ui.173"><source>Number of medical services</source><target>Numărul de servicii medicale</target></trans-unit>
+      <trans-unit id="ui.174"><source>Patient count chart</source><target>Graficul numărului de pacienți</target></trans-unit>
+      <trans-unit id="ui.175"><source>Collections</source><target>Încasări</target></trans-unit>
+      <trans-unit id="ui.176"><source>Collections chart</source><target>Graficul încasărilor</target></trans-unit>
+      <trans-unit id="ui.177"><source>Report</source><target>Raport</target></trans-unit>
+      <trans-unit id="ui.178"><source>Patient ID</source><target>ID pacient</target></trans-unit>
+      <trans-unit id="ui.179"><source>Referring doctor</source><target>Medic trimițător</target></trans-unit>
+      <trans-unit id="ui.180"><source>Age</source><target>Vârstă</target></trans-unit>
+      <trans-unit id="ui.181"><source>Registration no.</source><target>Nr. înregistrare</target></trans-unit>
+      <trans-unit id="ui.182"><source>Examination date</source><target>Data examinării</target></trans-unit>
+      <trans-unit id="ui.183"><source>Examiner</source><target>Examinator</target></trans-unit>
+      <trans-unit id="ui.184"><source>Result</source><target>Rezultat</target></trans-unit>
+      <trans-unit id="ui.185"><source>Professional title</source><target>Grad profesional</target></trans-unit>
+      <trans-unit id="ui.186"><source>Signature and stamp</source><target>Semnătură și parafă</target></trans-unit>
+      <trans-unit id="ui.187"><source>PSYCHODIAGNOSTIC AND CLINICAL ASSESSMENT REPORT</source><target>RAPORT DE PSIHODIAGNOSTIC ȘI EVALUARE CLINICĂ</target></trans-unit>
+      <trans-unit id="ui.188"><source>I. Patient information:</source><target>I. Informații despre pacient:</target></trans-unit>
+      <trans-unit id="ui.189"><source>Sex</source><target>Sex</target></trans-unit>
+      <trans-unit id="ui.190"><source>County</source><target>Județ</target></trans-unit>
+      <trans-unit id="ui.191"><source>Locality</source><target>Localitate</target></trans-unit>
+      <trans-unit id="ui.192"><source>II. Psychodiagnostic and assessment objective:</source><target>II. Obiectivul psihodiagnosticului și evaluării:</target></trans-unit>
+      <trans-unit id="ui.193"><source>III. Brief description of psychological components</source><target>III. Descrierea succintă a componentelor psihologice</target></trans-unit>
+      <trans-unit id="ui.194"><source>What was it assessed with? (tests/tasks/samples and/or interviews)</source><target>Cu ce s-a evaluat? (teste/sarcini/probe și/sau interviuri)</target></trans-unit>
+      <trans-unit id="ui.195"><source>IV. Conclusions:</source><target>IV. Concluzii:</target></trans-unit>
+      <trans-unit id="ui.196"><source>V. Recommendations:</source><target>V. Recomandări:</target></trans-unit>
+      <trans-unit id="ui.197"><source>Consultation record</source><target>Fișa consultației</target></trans-unit>
+      <trans-unit id="ui.198"><source>Healthcare facility</source><target>Unitatea sanitară</target></trans-unit>
+      <trans-unit id="ui.199"><source>Personal identification number</source><target>Cod numeric personal</target></trans-unit>
+      <trans-unit id="ui.200"><source>MEDICAL CONSULTATION RECORD</source><target>FIȘA DE CONSULTAȚII MEDICALE</target></trans-unit>
+      <trans-unit id="ui.201"><source>year</source><target>anul</target></trans-unit>
+      <trans-unit id="ui.2011"><source>years</source><target>ani</target></trans-unit>
+      <trans-unit id="ui.202"><source>month</source><target>luna</target></trans-unit>
+      <trans-unit id="ui.203"><source>day</source><target>ziua</target></trans-unit>
+      <trans-unit id="ui.204"><source>Marital status</source><target>Stare civilă</target></trans-unit>
+      <trans-unit id="ui.205"><source>Occupation</source><target>Ocupație</target></trans-unit>
+      <trans-unit id="ui.206"><source>Workplace</source><target>Loc de muncă</target></trans-unit>
+      <trans-unit id="ui.207"><source>Changes of:</source><target>Schimbări de:</target></trans-unit>
+      <trans-unit id="ui.208"><source>Address:</source><target>Domiciliu:</target></trans-unit>
+      <trans-unit id="ui.209"><source>Workplace:</source><target>Loc de muncă:</target></trans-unit>
+      <trans-unit id="ui.210"><source>Medical history:</source><target>Anamneză:</target></trans-unit>
+      <trans-unit id="ui.211"><source>Family history:</source><target>Antecedente heredocolaterale:</target></trans-unit>
+      <trans-unit id="ui.212"><source>Personal history:</source><target>Antecedente personale:</target></trans-unit>
+      <trans-unit id="ui.213"><source>Working conditions:</source><target>Condiții de muncă:</target></trans-unit>
+      <trans-unit id="ui.214"><source>CONSULTATIONS, INVESTIGATIONS</source><target>CONSULTAȚII, INVESTIGAȚII</target></trans-unit>
+      <trans-unit id="ui.215"><source>Date</source><target>Data</target></trans-unit>
+      <trans-unit id="ui.216"><source>Symptoms</source><target>Simptome</target></trans-unit>
+      <trans-unit id="ui.217"><source>Code</source><target>Cod</target></trans-unit>
+      <trans-unit id="ui.218"><source>Prescriptions</source><target>Prescripții</target></trans-unit>
+      <trans-unit id="ui.219"><source>Medical leave days</source><target>Nr. zile concediu medical</target></trans-unit>
+      <trans-unit id="ui.220"><source>Certificate no.</source><target>Nr. certificat</target></trans-unit>
+      <trans-unit id="ui.221"><source>office</source><target>cabinet</target></trans-unit>
+      <trans-unit id="ui.222"><source>home</source><target>domiciliu</target></trans-unit>
+      <trans-unit id="ui.223"><source>The doctor’s signature and stamp must be entered after each consultation.</source><target>Semnătura și parafa medicului se vor trece după fiecare consultație.</target></trans-unit>
+      <trans-unit id="ui.224"><source>Payment report for %month% %year% - collaborating doctor: %doctor%</source><target>Raport plăți %month% %year% - medic colaborator: %doctor%</target></trans-unit>
+      <trans-unit id="ui.225"><source>Patient last name</source><target>Nume pacient</target></trans-unit>
+      <trans-unit id="ui.226"><source>Patient first name</source><target>Prenume pacient</target></trans-unit>
+      <trans-unit id="ui.227"><source>Patient CNP</source><target>CNP pacient</target></trans-unit>
+      <trans-unit id="ui.228"><source>Amount collected</source><target>Sumă încasată</target></trans-unit>
+      <trans-unit id="ui.229"><source>Collaborator percentage</source><target>Procent colaborator</target></trans-unit>
+      <trans-unit id="ui.230"><source>Amount payable (RON)</source><target>Sumă de plată (RON)</target></trans-unit>
+      <trans-unit id="ui.231"><source>Total payable</source><target>Total de plată</target></trans-unit>
+      <trans-unit id="ui.232"><source>Status</source><target>Stare</target></trans-unit>
+      <trans-unit id="ui.233"><source>Bank</source><target>Bancă</target></trans-unit>
+      <trans-unit id="ui.234"><source>Registered address</source><target>Sediul</target></trans-unit>
+      <trans-unit id="ui.235"><source>Invoice no.</source><target>Nr. factură</target></trans-unit>
+      <trans-unit id="ui.236"><source>Buyer</source><target>Cumpărător</target></trans-unit>
+      <trans-unit id="ui.237"><source>VAT rate: “VAT exempt under Article 292 of the Fiscal Code”</source><target>Cotă TVA: „Scutit de TVA conform art. 292 din Codul fiscal”</target></trans-unit>
+      <trans-unit id="ui.238"><source>No.</source><target>Nr. crt.</target></trans-unit>
+      <trans-unit id="ui.239"><source>Service description</source><target>Denumirea serviciilor</target></trans-unit>
+      <trans-unit id="ui.240"><source>Unit</source><target>U.M.</target></trans-unit>
+      <trans-unit id="ui.241"><source>Quantity</source><target>Cantitate</target></trans-unit>
+      <trans-unit id="ui.242"><source>Unit price - lei</source><target>Preț unitar - lei</target></trans-unit>
+      <trans-unit id="ui.243"><source>Amount - lei</source><target>Valoare - lei</target></trans-unit>
+      <trans-unit id="ui.244"><source>Credit note for invoice</source><target>Storno la factură</target></trans-unit>
+      <trans-unit id="ui.245"><source>Supplier signature and stamp</source><target>Semnătura și ștampila furnizorului</target></trans-unit>
+      <trans-unit id="ui.246"><source>Shipping details</source><target>Date privind expediția</target></trans-unit>
+      <trans-unit id="ui.247"><source>Representative’s name</source><target>Numele delegatului</target></trans-unit>
+      <trans-unit id="ui.248"><source>ID card</source><target>Buletin/C.I.</target></trans-unit>
+      <trans-unit id="ui.249"><source>issued by</source><target>Eliberat de</target></trans-unit>
+      <trans-unit id="ui.250"><source>Means of transport</source><target>Mijlocul de transport</target></trans-unit>
+      <trans-unit id="ui.251"><source>Date and time of dispatch</source><target>Data și ora expedierii</target></trans-unit>
+      <trans-unit id="ui.252"><source>Signatures</source><target>Semnături</target></trans-unit>
+      <trans-unit id="ui.253"><source>Recipient’s signature:</source><target>Semnătura de primire:</target></trans-unit>
+      <trans-unit id="ui.254"><source>Total due - lei:</source><target>Total de plată - lei:</target></trans-unit>
+      <trans-unit id="ui.255"><source>Payment due date:</source><target>Termen de plată:</target></trans-unit>
+      <trans-unit id="ui.256"><source>Contract/agreement no.</source><target>Nr. contract/convenție</target></trans-unit>
+      <trans-unit id="ui.257"><source>MEDICAL REPORT</source><target>REFERAT MEDICAL</target></trans-unit>
+      <trans-unit id="ui.258"><source>Regarding Mr/Ms %patient%, born on %birth_date%, personal identification number</source><target>Privind pe dl./dna. %patient%, născut(ă) la data de %birth_date%, având CNP</target></trans-unit>
+      <trans-unit id="ui.259"><source>residing at</source><target>cu domiciliul în</target></trans-unit>
+      <trans-unit id="ui.260"><source>locality</source><target>localitatea</target></trans-unit>
+      <trans-unit id="ui.261"><source>county/district</source><target>județul/sectorul</target></trans-unit>
+      <trans-unit id="ui.262"><source>was assessed at our clinic on</source><target>a fost evaluat(ă) în serviciul nostru la data de</target></trans-unit>
+      <trans-unit id="ui.263"><source>consultation register no.</source><target>nr. registru de consultații</target></trans-unit>
+      <trans-unit id="ui.264"><source>Clinical diagnosis:</source><target>Diagnostic clinic:</target></trans-unit>
+      <trans-unit id="ui.265"><source>Medical history *):</source><target>Anamneză *):</target></trans-unit>
+      <trans-unit id="ui.266"><source>Detailed physical examination *):</source><target>Examen obiectiv detaliat *):</target></trans-unit>
+      <trans-unit id="ui.267"><source>Clinical and paraclinical investigations *):</source><target>Investigații clinice, paraclinice *):</target></trans-unit>
+      <trans-unit id="ui.268"><source>Observations:</source><target>Observații:</target></trans-unit>
+      <trans-unit id="ui.269"><source>Doctor’s signature and stamp,</source><target>Semnătura și parafa medicului,</target></trans-unit>
+      <trans-unit id="ui.270"><source>The information recorded must support the clinical diagnosis and the stage of the conditions presented. For patients who cannot be transported, the medical report must include information that medically justifies their inability to travel.</source><target>Datele înscrise trebuie să susțină diagnosticul clinic și stadiul evolutiv al afecțiunilor prezentate. Pentru pacienții netransportabili, referatul medical trebuie să conțină date care să justifice din punct de vedere medical imposibilitatea deplasării.</target></trans-unit>
+      <trans-unit id="ui.271"><source>MEDICAL LETTER*</source><target>SCRISOARE MEDICALĂ*)</target></trans-unit>
+      <trans-unit id="ui.272"><source>Dear colleague, we would like to inform you that</source><target>Stimate coleg(ă), vă informăm că</target></trans-unit>
+      <trans-unit id="ui.273"><source>born on</source><target>născut(ă) la data de</target></trans-unit>
+      <trans-unit id="ui.274"><source>was examined at our clinic on</source><target>a fost consultat(ă) în serviciul nostru la data de</target></trans-unit>
+      <trans-unit id="ui.275"><source>Reason for visit:</source><target>Motivele prezentării:</target></trans-unit>
+      <trans-unit id="ui.276"><source>Diagnosis:</source><target>Diagnosticul:</target></trans-unit>
+      <trans-unit id="ui.277"><source>Risk factors</source><target>Factori de risc</target></trans-unit>
+      <trans-unit id="ui.278"><source>Clinical examination:</source><target>Examen clinic:</target></trans-unit>
+      <trans-unit id="ui.279"><source>Laboratory tests:</source><target>Examene de laborator:</target></trans-unit>
+      <trans-unit id="ui.280"><source>with normal values</source><target>cu valori normale</target></trans-unit>
+      <trans-unit id="ui.281"><source>with abnormal values</source><target>cu valori patologice</target></trans-unit>
+      <trans-unit id="ui.282"><source>Paraclinical tests:</source><target>Examene paraclinice:</target></trans-unit>
+      <trans-unit id="ui.283"><source>Other:</source><target>Altele:</target></trans-unit>
+      <trans-unit id="ui.284"><source>Treatment provided:</source><target>Tratament efectuat:</target></trans-unit>
+      <trans-unit id="ui.285"><source>Other information regarding the insured person’s health:</source><target>Alte informații referitoare la starea de sănătate a asiguratului:</target></trans-unit>
+      <trans-unit id="ui.286"><source>Return for admission:</source><target>Indicație de revenire pentru internare:</target></trans-unit>
+      <trans-unit id="ui.287"><source>yes, return for admission within</source><target>da, revine pentru internare în termen de</target></trans-unit>
+      <trans-unit id="ui.288"><source>no, return for admission is not necessary</source><target>nu, nu este necesară revenirea pentru internare</target></trans-unit>
+      <trans-unit id="ui.289"><source>You must complete one of the following three items:</source><target>Se completează obligatoriu una din cele trei informații:</target></trans-unit>
+      <trans-unit id="ui.290"><source>A medical prescription was issued; enter its series and number</source><target>S-a eliberat prescripție medicală, caz în care se vor înscrie seria și numărul acesteia</target></trans-unit>
+      <trans-unit id="ui.291"><source>No medical prescription was issued</source><target>Nu s-a eliberat prescripție medicală</target></trans-unit>
+      <trans-unit id="ui.292"><source>A medical leave certificate was issued upon discharge / outpatient consultation; enter its series and number</source><target>S-a eliberat concediu medical la externare / consultația din ambulatoriu, caz în care se vor înscrie seria și numărul acestuia</target></trans-unit>
+      <trans-unit id="ui.293"><source>No medical leave certificate was issued upon discharge</source><target>Nu s-a eliberat concediu medical la externare</target></trans-unit>
+      <trans-unit id="ui.294"><source>You must complete one of the following two items:</source><target>Se completează obligatoriu una din cele două informații:</target></trans-unit>
+      <trans-unit id="ui.295"><source>A recommendation for home medical care / palliative care at home was issued</source><target>S-a eliberat recomandare pentru îngrijiri medicale la domiciliu / paliative la domiciliu</target></trans-unit>
+      <trans-unit id="ui.296"><source>No recommendation for home medical care / palliative care was issued because it was not needed</source><target>Nu s-a eliberat recomandare pentru îngrijiri medicale la domiciliu / paliative la domiciliu, deoarece nu a fost necesar</target></trans-unit>
+      <trans-unit id="ui.297"><source>A medical device prescription for outpatient care was issued</source><target>S-a eliberat prescripție medicală pentru dispozitive medicale în ambulatoriu</target></trans-unit>
+      <trans-unit id="ui.298"><source>No medical device prescription for outpatient care was issued because it was not needed</source><target>Nu s-a eliberat prescripție medicală pentru dispozitive medicale în ambulatoriu, deoarece nu a fost necesar</target></trans-unit>
+      <trans-unit id="ui.299"><source>endorsed by the County Diabetes Program Implementation Unit</source><target>cu viza Unității județene de implementare a programului pentru diabet</target></trans-unit>
+      <trans-unit id="ui.300"><source>County diabetes unit:</source><target>Unitate județeană de diabet zaharat:</target></trans-unit>
+      <trans-unit id="ui.301"><source>Insured person’s registration no.:</source><target>Nr. înregistrare a asiguratului:</target></trans-unit>
+      <trans-unit id="ui.302"><source>Method of transmission:</source><target>Calea de transmitere:</target></trans-unit>
+      <trans-unit id="ui.303"><source>by the insured person</source><target>prin asigurat</target></trans-unit>
+      <trans-unit id="ui.304"><source>by mail</source><target>prin poștă</target></trans-unit>
+      <trans-unit id="ui.305"><source>The medical letter is prepared in two copies: one remains with the doctor who performed the consultation/service in the specialist outpatient clinic, and one is sent to the family doctor or specialist in the specialist outpatient clinic.</source><target>Scrisoarea medicală se întocmește în două exemplare, dintre care unul rămâne la medicul care a efectuat consultația/serviciul în ambulatoriul de specialitate, iar celălalt se transmite medicului de familie/medicului de specialitate din ambulatoriul de specialitate.</target></trans-unit>
+      <trans-unit id="ui.306"><source>The medical letter or hospital discharge summary is a standardized document prepared on the date of discharge in a single copy and sent to the family doctor or specialist in the specialist outpatient clinic, either directly or through the insured person.</source><target>Scrisoarea medicală sau biletul de ieșire din spital este un document tipizat, întocmit la data externării într-un singur exemplar și transmis medicului de familie/medicului de specialitate din ambulatoriul de specialitate, direct sau prin intermediul asiguratului.</target></trans-unit>
+      <trans-unit id="ui.307"><source>Treatments received *):</source><target>Tratamente urmate *):</target></trans-unit>
+      <trans-unit id="ui.308"><source>Owner</source><target>Firmă</target></trans-unit>
+      <trans-unit id="ui.309"><source>Service name</source><target>Denumire serviciu</target></trans-unit>
+      <trans-unit id="ui.310"><source>Company bank</source><target>Banca firmei</target></trans-unit>
+      <trans-unit id="ui.311"><source>Cancel the appointment on %date% at %time%</source><target>Anulați programarea din data de %date%, de la ora %time%</target></trans-unit>
+      <trans-unit id="ui.312"><source>Enter your email address to receive a password reset link</source><target>Introduceți adresa de e-mail pentru a primi un link de resetare a parolei</target></trans-unit>
+      <trans-unit id="ui.313"><source>Enter a new password - at least 6 characters</source><target>Introduceți noua parolă - minimum 6 caractere</target></trans-unit>
+      <trans-unit id="ui.314"><source>Psychological assessment</source><target>Evaluare psihologică</target></trans-unit>
+      <trans-unit id="ui.315"><source>Doctor’s signature and stamp</source><target>Semnătura și parafa medicului</target></trans-unit>
+      <trans-unit id="ui.316"><source>or</source><target>sau</target></trans-unit>
+      <trans-unit id="consultation_date"><source>consultation_date</source><target>Data consultației</target></trans-unit>
+      <trans-unit id="patient"><source>patient</source><target>Pacient</target></trans-unit>
+      <trans-unit id="doctor"><source>doctor</source><target>Medic</target></trans-unit>
+      <trans-unit id="status"><source>status</source><target>Status</target></trans-unit>
+      <trans-unit id="price"><source>price</source><target>Preț</target></trans-unit>
+      <trans-unit id="actions"><source>actions</source><target>Acțiuni</target></trans-unit>
+      <trans-unit id="service"><source>service</source><target>Serviciu</target></trans-unit>
+      <trans-unit id="owner"><source>owner</source><target>Prestator</target></trans-unit>
+      <trans-unit id="nrInreg"><source>nrInreg</source><target>Nr. înreg.</target></trans-unit>
+      <trans-unit id="january"><source>january</source><target>Ianuarie</target></trans-unit>
+      <trans-unit id="february"><source>february</source><target>Februarie</target></trans-unit>
+      <trans-unit id="march"><source>march</source><target>Martie</target></trans-unit>
+      <trans-unit id="april"><source>april</source><target>Aprilie</target></trans-unit>
+      <trans-unit id="may"><source>may</source><target>Mai</target></trans-unit>
+      <trans-unit id="june"><source>june</source><target>Iunie</target></trans-unit>
+      <trans-unit id="july"><source>july</source><target>Iulie</target></trans-unit>
+      <trans-unit id="august"><source>august</source><target>August</target></trans-unit>
+      <trans-unit id="september"><source>september</source><target>Septembrie</target></trans-unit>
+      <trans-unit id="october"><source>october</source><target>Octombrie</target></trans-unit>
+      <trans-unit id="november"><source>november</source><target>Noiembrie</target></trans-unit>
+      <trans-unit id="december"><source>december</source><target>Decembrie</target></trans-unit>
+      <trans-unit id="consNo"><source>consNo</source><target>Număr consultații</target></trans-unit>
+      <trans-unit id="consNoOff"><source>consNoOff</source><target>Număr consultații în cabinet</target></trans-unit>
+      <trans-unit id="valServ"><source>valServ</source><target>Valoare servicii</target></trans-unit>
+      <trans-unit id="revenue"><source>revenue</source><target>Încasări</target></trans-unit>
+      <trans-unit id="fullName"><source>fullName</source><target>Nume</target></trans-unit>
+      <trans-unit id="country"><source>country</source><target>Țara</target></trans-unit>
+      <trans-unit id="issuedBy"><source>issuedBy</source><target>Eliberată de</target></trans-unit>
+      <trans-unit id="birthdate"><source>birthdate</source><target>Data nașterii</target></trans-unit>
+      <trans-unit id="showDate"><source>showDate</source><target>Data prezentării</target></trans-unit>
+      <trans-unit id="age"><source>age</source><target>Vârsta</target></trans-unit>
+      <trans-unit id="county"><source>county</source><target>Județ</target></trans-unit>
+      <trans-unit id="city"><source>city</source><target>Localitate</target></trans-unit>
+      <trans-unit id="address"><source>address</source><target>Adresă</target></trans-unit>
+      <trans-unit id="phone"><source>phone</source><target>Telefon</target></trans-unit>
+      <trans-unit id="phone2"><source>phone2</source><target>Telefon 2</target></trans-unit>
+      <trans-unit id="job"><source>job</source><target>Ocupație</target></trans-unit>
+      <trans-unit id="workplace"><source>workplace</source><target>Loc de muncă</target></trans-unit>
+      <trans-unit id="regDate"><source>regDate</source><target>Data înreg.</target></trans-unit>
+      <trans-unit id="observations"><source>observations</source><target>Observații</target></trans-unit>
+      <trans-unit id="tariff"><source>tariff</source><target>Tarif</target></trans-unit>
+      <trans-unit id="percentage"><source>percentage</source><target>Procentaj</target></trans-unit>
+      <trans-unit id="series"><source>series</source><target>Serie</target></trans-unit>
+      <trans-unit id="number"><source>number</source><target>Număr</target></trans-unit>
+      <trans-unit id="dueDate"><source>dueDate</source><target>Scadență</target></trans-unit>
+      <trans-unit id="issueDate"><source>issueDate</source><target>Data</target></trans-unit>
+      <trans-unit id="supplier"><source>supplier</source><target>Furnizor</target></trans-unit>
+      <trans-unit id="client"><source>client</source><target>Client</target></trans-unit>
+      <trans-unit id="value"><source>value</source><target>Valoare</target></trans-unit>
+      <trans-unit id="type"><source>type</source><target>Tip</target></trans-unit>
+      <trans-unit id="inversedBy"><source>inversedBy</source><target>Stornată cu</target></trans-unit>
+      <trans-unit id="inverses"><source>inverses</source><target>Stornează</target></trans-unit>
+      <trans-unit id="hour"><source>hour</source><target>Ora</target></trans-unit>
+      <trans-unit id="date"><source>date</source><target>Data</target></trans-unit>
+      <trans-unit id="dateGenerated"><source>dateGenerated</source><target>Data generării</target></trans-unit>
+      <trans-unit id="year"><source>year</source><target>An</target></trans-unit>
+      <trans-unit id="month"><source>month</source><target>Luna</target></trans-unit>
+      <trans-unit id="amountToPay"><source>amountToPay</source><target>Suma de plată</target></trans-unit>
+      <trans-unit id="role"><source>role</source><target>Rol</target></trans-unit>
+      <trans-unit id="username"><source>username</source><target>Nume utilizator</target></trans-unit>
+      <trans-unit id="stampCode"><source>stampCode</source><target>Cod parafă</target></trans-unit>
+      <trans-unit id="specialty"><source>specialty</source><target>Specialitate</target></trans-unit>
+      <trans-unit id="title"><source>title</source><target>Titulatură</target></trans-unit>
+      <trans-unit id="validatorRequired"><source>validatorRequired</source><target>Câmp obligatoriu</target></trans-unit>
+      <trans-unit id="validatorDigits"><source>validatorDigits</source><target>Introduceți doar cifre</target></trans-unit>
+      <trans-unit id="validatorEmail"><source>validatorEmail</source><target>Introduceți o adresă de email validă</target></trans-unit>
+      <trans-unit id="validatorMax"><source>validatorMax</source><target>Introduceți o valoare mai mică sau egală cu {0}</target></trans-unit>
+      <trans-unit id="validatorMin"><source>validatorMin</source><target>Introduceți o valoare egală sau mai mare decât {0}</target></trans-unit>
+      <trans-unit id="validatorNumber"><source>validatorNumber</source><target>Introduceți doar cifre</target></trans-unit>
+      <trans-unit id="validatorEqualTo"><source>validatorEqualTo</source><target>Cele două câmpuri trebuie să conțină același text</target></trans-unit>
+      <trans-unit id="validatorMinLength"><source>validatorMinLength</source><target>Introduceți cel puțin {0} caractere</target></trans-unit>
+      <trans-unit id="validatorValidHour"><source>validatorValidHour</source><target>Introduceți o oră validă (HH:mm)</target></trans-unit>
+      <trans-unit id="validatorValidDate"><source>validatorValidDate</source><target>Introduceți o dată validă (dd-mm-yyyy)</target></trans-unit>
+      <trans-unit id="validatorWeakPassword"><source>validatorWeakPassword</source><target>Parola este prea slabă. Trebuie să folosești o literă mare, o literă mică, un număr și un caracter special. Trebuie să fie cel puțin 6 caractere.</target></trans-unit>
+      <trans-unit id="validatorLetters"><source>validatorLetters</source><target>Introduceți doar litere, spațiu și semnul '-'</target></trans-unit>
+      <trans-unit id="validatorCnp"><source>validatorCnp</source><target>Introduceți un CNP valid</target></trans-unit>
+      <trans-unit id="validatorFiguresLetters"><source>validatorFiguresLetters</source><target>Introduceți litere și cifre</target></trans-unit>
+      <trans-unit id="validatorCui"><source>validatorCui</source><target>Introduceți un CUI valid</target></trans-unit>
+      <trans-unit id="validatorIban"><source>validatorIban</source><target>Introduceți un IBAN valid</target></trans-unit>
+      <trans-unit id="closeAllCons"><source>closeAllCons</source><target>Închideți toate consultațiile</target></trans-unit>
+      <trans-unit id="addServices"><source>addServices</source><target>Adaugă servicii</target></trans-unit>
+      <trans-unit id="noActionAvailable"><source>noActionAvailable</source><target>Nicio acțiune disponibilă</target></trans-unit>
+      <trans-unit id="invoicePdf"><source>invoicePdf</source><target>Factura PDF</target></trans-unit>
+      <trans-unit id="sendEmail"><source>sendEmail</source><target>Trimite email</target></trans-unit>
+      <trans-unit id="resendEmail"><source>resendEmail</source><target>Retrimite email</target></trans-unit>
+      <trans-unit id="inverse"><source>inverse</source><target>Stornează</target></trans-unit>
+      <trans-unit id="total"><source>total</source><target>Total</target></trans-unit>
+      <trans-unit id="openCons"><source>openCons</source><target>Deschide consultație</target></trans-unit>
+      <trans-unit id="cancelled"><source>cancelled</source><target>Anulată</target></trans-unit>
+      <trans-unit id="addAppointment"><source>addAppointment</source><target>Adaugă programare</target></trans-unit>
+      <trans-unit id="editAppointment"><source>editAppointment</source><target>Editează programare</target></trans-unit>
+      <trans-unit id="cancelAppointment"><source>cancelAppointment</source><target>Anulezi programarea?</target></trans-unit>
+      <trans-unit id="choose"><source>choose</source><target>Alege</target></trans-unit>
+      <trans-unit id="fulfilled"><source>fulfilled</source><target>Onorată</target></trans-unit>
+      <trans-unit id="coming"><source>coming</source><target>Viitoare</target></trans-unit>
+      <trans-unit id="unfulfilled"><source>unfulfilled</source><target>Neonorată</target></trans-unit>
+      <trans-unit id="medicalLetter"><source>medicalLetter</source><target>Scrisoare medicală</target></trans-unit>
+      <trans-unit id="medConsRecord"><source>medConsRecord</source><target>Fișă consultații</target></trans-unit>
+      <trans-unit id="medicalReport"><source>medicalReport</source><target>Referat medical</target></trans-unit>
+      <trans-unit id="investigationReport"><source>investigationReport</source><target>Buletin investigație</target></trans-unit>
+      <trans-unit id="psychoReport"><source>psychoReport</source><target>Fișă psihodiagnostic</target></trans-unit>
+      <trans-unit id="cons"><source>cons</source><target>consultația</target></trans-unit>
+      <trans-unit id="inv"><source>inv</source><target>investigația</target></trans-unit>
+      <trans-unit id="servicesAndDocuments"><source>servicesAndDocuments</source><target>Servicii și documente</target></trans-unit>
+      <trans-unit id="otherDocs"><source>otherDocs</source><target>Alte documente</target></trans-unit>
+      <trans-unit id="downloadReport"><source>downloadReport</source><target>Descarcă raport</target></trans-unit>
+      <trans-unit id="payCollaborator"><source>payCollaborator</source><target>Plătește colaborator</target></trans-unit>
+      <trans-unit id="paySelectedCollaborator"><source>paySelectedCollaborator</source><target>Faceți plata pentru colaboratorul selectat?</target></trans-unit>
+      <trans-unit id="compulsoryForDoctors"><source>compulsoryForDoctors</source><target>Obligatoriu pentru medici</target></trans-unit>
+      <trans-unit id="deleteSelectedUser"><source>deleteSelectedUser</source><target>Ștergeți utilizatorul selectat?</target></trans-unit>
+      <trans-unit id="editUser"><source>editUser</source><target>Editează utilizator</target></trans-unit>
+      <trans-unit id="addUser"><source>addUser</source><target>Adaugă utilizator</target></trans-unit>
+      <trans-unit id="addAtLeastClientOrCompany"><source>addAtLeastClientOrCompany</source><target>Adăugați cel puțin un client persoană fizică sau juridică</target></trans-unit>
+      <trans-unit id="searching"><source>searching</source><target>Se caută...</target></trans-unit>
+      <trans-unit id="noResultsFound"><source>noResultsFound</source><target>Nu au fost găsite rezultate</target></trans-unit>
+      <trans-unit id="atLeast3Chars"><source>atLeast3Chars</source><target>Introduceți cel puțin 3 caractere</target></trans-unit>
+      <trans-unit id="errorLoadData"><source>errorLoadData</source><target>Eroare la încărcarea datelor</target></trans-unit>
     </body>
   </file>
 </xliff>
