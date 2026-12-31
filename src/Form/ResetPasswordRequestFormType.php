@@ -28,14 +28,16 @@ class ResetPasswordRequestFormType extends AbstractType
                 ]
             ])
             ->add('trimite_email_btn', SubmitType::class, [
-                'label' => 'Trimite email',
+                'label' => 'sendEmail',
+                'translation_domain' => 'forms',
                 'attr' => [
                     'id' => 'trimite_email_btn',
                     'class' => 'btn btn-light'
                 ]
             ])
             ->add('retrimite_email_btn', SubmitType::class, [
-                'label' => 'Retrimite email',
+                'label' => 'resendEmail',
+                'translation_domain' => 'forms',
                 'attr' => [
                     'id' => 'retrimite_email_btn',
                     'class' => 'btn btn-info',
