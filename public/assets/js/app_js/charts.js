@@ -31,7 +31,7 @@ const SHOW_CHART_MEDIC = "1";
 
 let dataSetFirst = [
     {
-        label: "Numar consultatii cabinet",
+        label: translations.consNoOff,
         lineTension: 0,
         backgroundColor: "rgba(78, 115, 223, 0.05)",
         borderColor: "rgba(78, 115, 223, 1)",
@@ -50,7 +50,7 @@ let dataSetFirst = [
 if (document.getElementById("show_chart_medic").getAttribute('value') === SHOW_CHART_MEDIC) {
     dataSetFirst.push(
         {
-            label: "Numar consultatii",
+            label: translations.consNo,
             lineTension: 0,
             backgroundColor: "rgba(78, 115, 223, 0.05)",
             borderColor: "red",
@@ -74,7 +74,7 @@ Chart.platform.disableCSSInjection = true;
 let myLineChart = new Chart(ctx, {
     type: 'line',
     data: {
-        labels: ["Ianuarie", "Februarie", "Martie", "Aprilie", "Mai", "Iunie", "Iulie", "August", "Septembrie", "Octombrie", "Noiembrie", "Decembrie"],
+        labels: chartMonthsTranslations[localeLanguage].months,
         datasets: dataSetFirst
     },
     options: {
@@ -150,11 +150,11 @@ populateChart(myLineChart, 'consultatii/get_consultatii_luni');
 
 function populateChart(chart, url, data) {
     $.getJSON(url, data).done(function(response) {
-        chart.data.labels = response.consultatii.luni;
+        chart.data.labels = chartMonthsTranslations[localeLanguage].months;
         chart.data.datasets[0].data = response.consultatii.consultatii;
         if (document.getElementById("show_chart_medic").getAttribute('value') === SHOW_CHART_MEDIC) {
             chart.data.datasets[1].data = response.consultatiiMedic.consultatii;
-            chart.data.datasets[1].label = "Numar consultatii - " + response.medic;
+            chart.data.datasets[1].label = translations.consNo + " - " + response.medic;
         }
         chart.update();
     });
@@ -165,10 +165,10 @@ if (document.getElementById("show_chart_medic").getAttribute('value') === SHOW_C
     let myLineChartM = new Chart(ctxM, {
         type: 'line',
         data: {
-            labels: ["Ianuarie", "Februarie", "Martie", "Aprilie", "Mai", "Iunie", "Iulie", "August", "Septembrie", "Octombrie", "Noiembrie", "Decembrie"],
+            labels: chartMonthsTranslations[localeLanguage].months,
             datasets: [
                 {
-                    label: "Valoare servicii",
+                    label: translations.valServ,
                     lineTension: 0,
                     backgroundColor: "rgba(78, 115, 223, 0.05)",
                     borderColor: "rgba(78, 115, 223, 1)",
@@ -183,7 +183,7 @@ if (document.getElementById("show_chart_medic").getAttribute('value') === SHOW_C
                     data: []
                 },
                 {
-                    label: "Incasari",
+                    label: translations.revenue,
                     lineTension: 0,
                     backgroundColor: "rgba(78, 115, 223, 0.05)",
                     borderColor: "red",
@@ -272,11 +272,11 @@ if (document.getElementById("show_chart_medic").getAttribute('value') === SHOW_C
 
     function populateChartMedic(chart, url, data) {
         $.getJSON(url, data).done(function (response) {
-            chart.data.labels = response.incasariMedic.luni;
+            chart.data.labels = chartMonthsTranslations[localeLanguage].months;
             chart.data.datasets[0].data = response.incasariMedic.incasari;
-            chart.data.datasets[0].label = "Valoare servicii - " + response.medic;
+            chart.data.datasets[0].label = translations.valServ + " - " + response.medic;
             chart.data.datasets[1].data = response.incasariMedic.comision;
-            chart.data.datasets[1].label = "Incasari - " + response.medic;
+            chart.data.datasets[1].label = translations.revenue + " - " + response.medic;
             chart.update();
         });
     }
