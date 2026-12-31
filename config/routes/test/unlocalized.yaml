@@ -1,0 +1,6 @@
+app_default_locale:
+    resource: '../../../src/Controller/'
+    type: attribute
+    name_prefix: test_unlocalized_
+    defaults:
+        _locale: ro
