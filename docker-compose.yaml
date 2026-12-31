@@ -11,13 +11,15 @@ services:
       - db
     environment:
       APP_ENV: prod
+      FRANKENPHP_CONFIG: "worker ./public/index.php"
+      APP_RUNTIME: "Runtime\\FrankenPhpSymfony\\Runtime"
       DATABASE_URL: "mysql://symfony:symfony@cet_mysql:3306/cet_test?serverVersion=8.0"
       MERCURE_URL: "http://mercure/.well-known/mercure"
       MERCURE_PUBLIC_URL: "http://204.216.222.134:3000/.well-known/mercure"
       MERCURE_JWT_SECRET: "${MERCURE_PUBLISHER_JWT_KEY}"
       MESSENGER_TRANSPORT_DSN: "${MESSENGER_TRANSPORT_DSN}"
       MAILER_DSN: "${MAILER_DSN}"
-    working_dir: /var/www/html
+    working_dir: /app
 
   db:
     image: mysql:8.0
@@ -35,7 +37,7 @@ services:
 
   mercure:
     image: dunglas/mercure:v0.17
-    container_name: mercure
+    container_name: cet_mercure
     restart: always
     environment:
       MERCURE_PUBLISHER_JWT_ALG: HS256
@@ -56,22 +58,24 @@ services:
     environment:
       RABBITMQ_DEFAULT_USER: "${RABBITMQ_USER}"
       RABBITMQ_DEFAULT_PASS: "${RABBITMQ_PASSWORD}"
+      RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS: "-rabbit vm_memory_high_watermark {absolute,\"512MiB\"}"
     volumes:
       - rabbitmq_data:/var/lib/rabbitmq
     ports:
       - "127.0.0.1:15672:15672"
     healthcheck:
-      test: [ "CMD", "rabbitmq-diagnostics", "-q", "ping" ]
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/localhost/5672'"]
       interval: 10s
-      timeout: 5s
-      retries: 5
-      start_period: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 120s
 
   worker:
     build: .
     image: cet_test-app:latest
     container_name: cet_worker
     user: "www-data:www-data"
+    working_dir: /app
     command: php bin/console messenger:consume async --time-limit=3600 --memory-limit=128M
     restart: unless-stopped
     environment:
@@ -81,6 +85,12 @@ services:
     depends_on:
       rabbitmq:
         condition: service_healthy
+    healthcheck:
+      test: [ "CMD-SHELL", "pgrep -f '[m]essenger:consume async' > /dev/null || exit 1" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
 
 volumes:
   mysql_data:
