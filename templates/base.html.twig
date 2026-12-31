@@ -1,0 +1,333 @@
+{% set specialitati = app.session.get('specialitati') %}
+{% set titulaturi = app.session.get('titulaturi') %}
+{% set roluri = app.session.get('roluri') %}
+{% set nonceScript = csp_nonce('script') %}
+{% set nonceStyle = csp_nonce('style') %}
+
+<!DOCTYPE html>
+<html lang="{{ app.request.locale }}">
+<head>
+    <meta charset="UTF-8">
+    <title >{% block title %}MIND RESET{% endblock %}</title>
+
+    {% block stylesheets %}
+        <link nonce="{{ nonceStyle }}" href="{{ asset('assets/sigla.ico') }}" rel="icon" type="image/icon" />
+        <link nonce="{{ nonceStyle }}" href="{{ asset('assets/css/all.min.css') }}" rel="stylesheet" type="text/css">
+        <link nonce="{{ nonceStyle }}" href="{{ asset('assets/css/google_fonts.css') }}" rel="stylesheet">
+        <link nonce="{{ nonceStyle }}" href="{{ asset('assets/css/sb-admin-2.min.css') }}" rel="stylesheet" type="text/css" />
+        <link nonce="{{ nonceStyle }}" href="{{ asset('assets/css/dataTables.bootstrap4.min.css') }}" rel="stylesheet" type="text/css">
+        <link nonce="{{ nonceStyle }}" href="{{ asset('assets/css/dual_listbox.css') }}" rel="stylesheet" type="text/css">
+        <link nonce="{{ nonceStyle }}" href="{{ asset('assets/css/bootstrap_datepicker.css') }}" rel="stylesheet" type="text/css">
+        <link nonce="{{ nonceStyle }}" href="{{ asset('assets/css/bootstrap_timepicker.css') }}" rel="stylesheet" type="text/css">
+        <link nonce="{{ nonceStyle }}" href="{{ asset('assets/css/select2.min.css') }}" rel="stylesheet" type="text/css">
+        <link nonce="{{ nonceStyle }}" href="{{ asset('assets/css/twig-extracted.css') }}" rel="stylesheet" type="text/css">
+        <link nonce="{{ nonceStyle }}" href="{{ asset('assets/css/js-extracted.css') }}" rel="stylesheet" type="text/css">
+        <link nonce="{{ nonceStyle }}" href="{{ asset('assets/css/custom.css') }}" rel="stylesheet" type="text/css">
+        <link nonce="{{ nonceStyle }}" href="{{ asset('assets/css/bootstrap_toogle.css') }}" rel="stylesheet" type="text/css">
+    {% endblock %}
+</head>
+<body class="bg-gradient-primary" id="page-top">
+
+{% set flashes = app.flashes %}
+{% set current_flag = app.request.locale == 'ro' ? 'assets/flag-ro.svg' : 'assets/flag-gb.svg' %}
+{% set current_route = app.request.attributes.get('_route') %}
+{% set current_params = app.request.attributes.get('_route_params', {}) %}
+
+{% block body %}
+    {% set user = app.user %}
+    <!-- Page Wrapper -->
+    <div id="wrapper">
+        <input type="hidden" id="rol_user" name="rol_user" value="{{ user.role }}"/>
+        <input type="hidden" id="parola_schimbata" value="{{ user.parolaSchimbata ? 1 : 0 }}"/>
+        <!-- Sidebar -->
+        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+            <!-- Divider -->
+            <hr class="sidebar-divider my-0">
+            <!-- Divider -->
+            <hr class="sidebar-divider">
+            <!-- Nav Item - Pages Collapse Menu -->
+            <li class="nav-item">
+                <div class="twig-style-001">
+                    <a href="{{ path('admin') }}">
+                        <img id="sigla" class="sigla_mare" src="{{ asset('assets/sigla.png') }}" alt="MIND RESET">
+                    </a>
+                </div>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseReceptie" aria-expanded="true" aria-controls="collapseReceptie">
+                    <i class="fas fa-fw fa-concierge-bell"></i>
+                    <span>{{ 'Reception'|trans }}</span>
+                </a>
+                <div id="collapseReceptie" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="no_padding_link collapse-item" href="{{ path('pacienti_pacienti') }}">
+                            <i class="fas fa-fw fa-wheelchair twig-style-002"></i>
+                            <span>{{ 'Patients'|trans }}</span>
+                        </a>
+                        <a class="no_padding_link collapse-item" href="{{ path('servicii_preturi') }}">
+                            <i class="fas fa-fw fa-euro-sign twig-style-002"></i>
+                            <span>{{ 'Services and rates'|trans }}</span>
+                        </a>
+                    </div>
+                </div>
+            </li>
+            {% if user.role == 'ROLE_Administrator' or user.role == 'ROLE_Medic' or user.role == 'ROLE_Receptioner' %}
+                <li class="nav-item">
+                    <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseFacturare" aria-expanded="true" aria-controls="collapseFacturare">
+                        <i class="fas fa-fw fa-file-invoice"></i>
+                        <span>{{ 'Billing'|trans }}</span>
+                    </a>
+                    <div id="collapseFacturare" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
+                        <div class="bg-white py-2 collapse-inner rounded">
+                            <a class="no_padding_link collapse-item" href="{{ path('facturi_facturi') }}">
+                                <i class="fas fa-fw fa-file-invoice twig-style-002"></i>
+                                <span>{{ 'Invoices'|trans }}</span>
+                            </a>
+                            <a class="no_padding_link collapse-item" href="{{ path('clienti_pj_clienti_pj') }}">
+                                <i class="fas fa-fw fa-store twig-style-002"></i>
+                                <span>{{ 'Corporate clients'|trans }}</span>
+                            </a>
+                            <a class="no_padding_link collapse-item" href="{{ path('owners_owners') }}">
+                                <i class="fas fa-fw fa-address-card twig-style-002"></i>
+                                <span>{{ 'Companies (owners)'|trans }}</span>
+                            </a>
+                            <a class="no_padding_link collapse-item" href="{{ path('facturi_consultatii_nefacturate') }}">
+                                <i class="fas fa-fw fa-euro-sign twig-style-002"></i>
+                                <span>{{ 'unbilledCons'|trans }}</span>
+                            </a>
+                        </div>
+                    </div>
+                </li>
+            {% endif %}
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="{{ path('programari_programari') }}" data-target="#collapseUtilities" aria-expanded="true" aria-controls="collapseUtilities">
+                    <i class="fas fa-fw fa-calendar"></i>
+                    <span>{{ 'Appointments'|trans }}</span>
+                </a>
+            </li>
+            {% if user.role != 'ROLE_Receptioner' %}
+                <li class="nav-item">
+                    <a class="nav-link collapsed" href="{{ path('consultatii_consultatii_curente_cabinet') }}" data-target="#collapseUtilities" aria-expanded="true" aria-controls="collapseUtilities">
+                        <i class="fas fa-fw fa-h-square"></i>
+                        <span>{{ 'Medical office'|trans }}</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link collapsed" href="{{ path('consultatii_consultatii') }}" data-target="#collapseUtilities" aria-expanded="true" aria-controls="collapseUtilities">
+                        <i class="fas fa-fw fa-file-medical"></i>
+                        <span>{{ 'Consultations'|trans }}</span>
+                    </a>
+                </li>
+                <!-- Nav Item - Pages Collapse Menu -->
+                <li class="nav-item">
+                    <a class="nav-link collapsed" href="{{ path('raport_colaborator_rapoarte') }}" data-target="#collapsePages" aria-expanded="true" aria-controls="collapsePages">
+                        <i class="fas fa-fw fa-file-pdf"></i>
+                        <span>{{ 'Reports'|trans }}</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link collapsed" href="{{ path('users_user') }}" data-target="#collapsePages" aria-expanded="true" aria-controls="collapsePages">
+                        <i class="fas fa-fw fa-users"></i>
+                        <span>{{ 'Users'|trans }}</span>
+                    </a>
+                </li>
+            {% endif %}
+            <!-- Divider -->
+            <hr class="sidebar-divider d-none d-md-block">
+            <!-- Sidebar Toggler (Sidebar) -->
+            <div class="text-center d-none d-md-inline">
+                <button class="rounded-circle border-0" id="sidebarToggle"></button>
+            </div>
+        </ul>
+        <!-- End of Sidebar -->
+        <!-- Content Wrapper -->
+        <div id="content-wrapper" class="d-flex flex-column">
+            <!-- Main Content -->
+            <div id="content">
+                <!-- Topbar -->
+                <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+                    <!-- Sidebar Toggle (Topbar) -->
+                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                        <i class="fa fa-bars"></i>
+                    </button>
+                    <!-- Topbar Navbar -->
+                    <div class="marquee">
+                        <span>{{ app.session.get('informare') }}</span>
+                    </div>
+                    <ul class="navbar-nav ml-auto">
+                        <div class="topbar-divider d-none d-sm-block"></div>
+                        <li class="nav-item dropdown language-switcher">
+                            <a class="nav-link dropdown-toggle language-switcher-toggle d-flex align-items-center"
+                               href="#"
+                               id="languageDropdown"
+                               role="button"
+                               data-toggle="dropdown"
+                               aria-haspopup="true"
+                               aria-expanded="false"
+                               aria-label="Change language">
+        <span aria-hidden="true" class="mr-2">
+            <img src="{{ asset(current_flag) }}" alt="" width="20" height="14">
+        </span>
+                                <span class="language-switcher-name d-none d-lg-inline">
+            {{ supported_locales[app.request.locale]|default(app.request.locale|upper) }}
+        </span>
+                            </a>
+
+                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="languageDropdown">
+                                <h6 class="dropdown-header">{{ 'Language'|trans }}</h6>
+                                {% for locale, languageName in supported_locales %}
+                                    {% set item_flag = locale == 'ro' ? 'assets/flag-ro.svg' : 'assets/flag-gb.svg' %}
+                                    {% set target_url = current_route ? path(current_route, current_params|merge({'_locale': locale})) : path('admin', {'_locale': locale}) %}
+
+                                    <a class="dropdown-item d-flex align-items-center language-switcher-option {{ app.request.locale == locale ? 'active' : '' }}"
+                                       href="{{ target_url }}"
+                                       lang="{{ locale }}"
+                                       hreflang="{{ locale }}"
+                                       {% if app.request.locale == locale %}aria-current="true"{% endif %}>
+                <span aria-hidden="true" class="mr-2">
+                    <img src="{{ asset(item_flag) }}" alt="" width="20" height="14">
+                </span>
+                                        <span>{{ languageName }}</span>
+                                        {% if app.request.locale == locale %}
+                                            <i class="fas fa-check ml-auto pl-2" aria-hidden="true"></i>
+                                        {% endif %}
+                                    </a>
+                                {% endfor %}
+                            </div>
+                        </li>
+                        <!-- Nav Item - User Information -->
+                        <li class="nav-item dropdown no-arrow">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{ user.prenume }}</span>
+                                <img class="img-profile rounded-circle" src="{{ asset('assets/sigla.png') }}">
+                            </a>
+                            <!-- Dropdown - User Information -->
+                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="userDropdown">
+                                <a class="dropdown-item edit_profile_button" href="#">
+                                    <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    {{ 'Profile'|trans }}
+                                </a>
+                                {% if user.role == 'ROLE_Administrator' %}
+                                    <a class="dropdown-item mesaj_admin" href="#">
+                                        <i class="fas fa-exclamation-triangle fa-sm fa-fw mr-2 text-gray-400"></i>
+                                        {{ 'Announcement'|trans }}
+                                    </a>
+                                {% endif %}
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="#" data-toggle="modal" data-target="#logoutModal">
+                                    {{ 'Log out'|trans }}
+                                </a>
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+                <!-- End of Topbar -->
+                {% block cards %}{% endblock %}
+                <div class="container-fluid">
+                    <div class="card shadow mb-4 {% block classHeader %}{% endblock %}">
+                        <div class="card-header py-3">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6 class="m-0 font-weight-bold text-primary">{% block tableTitle %}{% endblock %}</h6>
+                                </div>
+                                <div class="col-md-6 btn-inside">
+                                    <a href="#" class="btn btn-success btn-icon-split btn-sm {% block classAddBtn %}{% endblock %}">
+                                        <span class="icon text-white-50">
+                                          <i class="fa fa-plus"></i>
+                                        </span><span class="text">{% block addBtnText %}{{ 'button.add'|trans }}{% endblock %}</span>
+                                    </a>
+                                    {% block serviciiBtn %}{% endblock %}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <div id="dataTable_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                                    <div class="row table-scroll-margin">
+                                        <div class="col-sm-12">
+                                            {% block table %}{% endblock %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% block heartbeat %}{% endblock %}
+                    {% block secondTable %}{% endblock %}
+                    <!-- End of Content Wrapper -->
+                    <footer class="sticky-footer bg-white">
+                        <div class="container my-auto">
+                            <div class="copyright text-center my-auto">
+                                <span>Copyright © &nbsp;&nbsp;&nbsp;<i class="fas fa-heartbeat fa-2x"></i> CET 2026</span>
+                            </div>
+                        </div>
+                    </footer>
+                </div>
+                <!-- End of Page Wrapper -->
+                <!-- Scroll to Top Button-->
+                <a class="scroll-to-top rounded" href="#page-top">
+                    <i class="fas fa-angle-up"></i>
+                </a>
+                <!-- Logout Modal-->
+                <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" >
+                    <div class="modal-dialog" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="exampleModalLabel">{{ 'Log out?'|trans }}</h5>
+                                <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                                    <span>×</span>
+                                </button>
+                            </div>
+                            <div class="modal-body">{{ 'Click to log out.'|trans }}</div>
+                            <div class="modal-footer">
+                                <a class="btn btn-primary" id="iesire" href="{{ path('app_logout') }}">{{ 'Log out'|trans }}
+                                    <span class="spinner-border spinner-border-sm spinner"></span>
+                                </a>
+                                <button class="btn btn-secondary" type="button" data-dismiss="modal">{{ 'Cancel'|trans }}</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+{% if app.user %}
+    {% include 'modals/delete_dialog_modal.html.twig' %}
+    {% include 'modals/edit_profile_modal.html.twig' %}
+    {% include 'modals/mesaj_admin_modal.html.twig' %}
+    {% include 'modals/short_modal.html.twig' %}
+{% endif %}
+{% block addModal %}
+{% endblock %}
+
+{% include 'partials/js_translations.html.twig' %}
+
+{% block javascripts %}
+    <script nonce="{{ nonceScript }}">const urlGetPacienti = {{ path('pacienti_get_pacienti_by_cnp')|json_encode|raw }};</script>
+    <script nonce="{{ nonceScript }}">const urlGetClientiPj = {{ path('clienti_pj_get_clienti_pj_by_cui')|json_encode|raw }};</script>
+    <script nonce="{{ nonceScript }}">const urlAddEditUser = {{ path('users_add_edit_user')|json_encode|raw }};</script>
+    <script nonce="{{ nonceScript }}">const urlGetInformare = {{ path('get_informare')|json_encode|raw }};</script>
+    <script nonce="{{ nonceScript }}">const urlSaveInformare = {{ path('salveaza_informare')|json_encode|raw }};</script>
+    <script nonce="{{ nonceScript }}">const localeLanguage = '{{ app.request.locale }}';</script>
+    <script src="{{ asset('assets/js/app_js/jquery.min.js') }}" nonce="{{ nonceScript }}"></script>
+    <script src="{{ asset('assets/js/app_js/bootstrap.bundle.min.js') }}" nonce="{{ nonceScript }}"></script>
+    <script src="{{ asset('assets/js/app_js/bootstrap_datepicker.js') }}" nonce="{{ nonceScript }}"></script>
+    <script src="{{ asset('assets/js/app_js/bootstrap_datepicker.ro.min.js') }}" nonce="{{ nonceScript }}"></script>
+    <script src="{{ asset('assets/js/app_js/bootstrap_timepicker.js') }}" nonce="{{ nonceScript }}"></script>
+    <script src="{{ asset('assets/js/app_js/jquery.easing.js') }}" nonce="{{ nonceScript }}"></script>
+    <script src="{{ asset('assets/js/app_js/sb-admin-2.min.js') }}" nonce="{{ nonceScript }}"></script>
+    <script src="{{ asset('assets/js/app_js/select2.min.js') }}" nonce="{{ nonceScript }}"></script>
+    <script src="{{ asset('assets/js/app_js/jquery.validate.js') }}" nonce="{{ nonceScript }}"></script>
+    <script src="{{ asset('assets/js/app_js/jquery_extend.js') }}" nonce="{{ nonceScript }}"></script>
+    <script src="{{ asset('assets/js/app_js/jquery.dataTables.min.js') }}" nonce="{{ nonceScript }}"></script>
+    <script src="{{ asset('assets/js/app_js/dataTables.bootstrap4.min.js') }}" nonce="{{ nonceScript }}"></script>
+    <script src="{{ asset('assets/js/app_js/moment.js') }}" nonce="{{ nonceScript }}"></script>
+    <script src="{{ asset('assets/js/app_js/dual_listbox.js') }}" nonce="{{ nonceScript }}"></script>
+    <script src="{{ asset('assets/js/app_js/bootstrap_toggle.js') }}" nonce="{{ nonceScript }}"></script>
+    <script src="{{ asset('assets/js/base.js') }}" nonce="{{ nonceScript }}"></script>
+    <script src="{{ asset('assets/js/mesaj.js') }}" nonce="{{ nonceScript }}"></script>
+{% endblock %}
+<div id="global-alert-container"></div>
+</body>
+</html>
