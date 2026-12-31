@@ -1,17 +1,17 @@
 jQuery.extend(jQuery.validator.messages, {
-    required: "Camp obligatoriu",
-    digits: "Introduceti doar cifre",
-    max: jQuery.validator.format("Introduceti o valoare mai mica sau egala cu {0}"),
-    min: jQuery.validator.format("Introduceti o valoare egala sau mai mare decat {0}"),
-    email: "Introduceti o adresa de email valida",
-    number: "Introduceti doar cifre",
-    equalTo: "Cele doua campuri trebuie sa contina acelas text",
-    minlength: "Introduceti cel putin {0} caractere."
+    required: translations.validatorRequired,
+    digits: translations.validatorDigits,
+    max: jQuery.validator.format(translations.validatorMax),
+    min: jQuery.validator.format(translations.validatorMin),
+    email: translations.validatorEmail,
+    number: translations.validatorNumber,
+    equalTo: translations.validatorEqualTo,
+    minlength: translations.validatorMinLength
 });
 
 $.validator.addMethod("time", function(value, element) {
     return this.optional(element) || /^([01]?[0-9]|2[0-3]):[0-5][0-9]$/.test(value);
-}, "Introduceți o oră validă (HH:mm).");
+}, translations.validatorValidHour);
 
 $.validator.addMethod("dateDMY", function(value, element) {
     if (!value) return true; // allow empty if not required
@@ -26,41 +26,41 @@ $.validator.addMethod("dateDMY", function(value, element) {
 
     // Validate date correctness
     return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day;
-}, "Introduceti o data valida (dd-mm-yyyy)");
+}, translations.validatorValidDate);
 
 jQuery.validator.addMethod('strength', function (value, element) {
     let pattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{6,}$/;
     return this.optional(element) || pattern.test(value);
-}, "Parola este prea slaba. Trebuie sa folosesti o litera mare, o litera mica, un numar si un caracter special. Trebuie sa fie cel putin 6 caractere.");
+}, translations.validatorWeakPassword);
 
 jQuery.validator.addMethod('letters', function (value, element) {
     let regex = new RegExp(/^[a-zA-Z- ]*$/);
     return this.optional(element) || regex.test(value);
-}, "Introduceti doar litere, spatiu si semnul '-'");
+}, translations.validatorLetters);
 
 jQuery.validator.addMethod('cnp', function (value, element) {
-    if ($("#tara").val() !== 'Romania') {
+    if ($("#tara").val() !== 'România') {
         return true;
     }
 
     return valideazaCnp(value);
-}, "Introduceti un CNP valid");
+}, translations.validatorCnp);
 
 jQuery.validator.addMethod('parafa', function (value, element) {
     return this.optional(element) || /^[a-zA-Z0-9]+$/i.test(value);
-}, "Introduceti litere si cifre");
+}, translations.validatorFiguresLetters);
 
 jQuery.validator.addMethod('cui', function (value, element) {
     return valideazaCui(value);
-}, "Introduceti un CUI valid");
+}, translations.validatorCui);
 
 jQuery.validator.addMethod('contBancar', function (value, element) {
     return validateIBAN(value);
-}, "Introduceti un IBAN valid");
+}, translations.validatorIban);
 
 jQuery.validator.addMethod('regCom', function (value, element) {
     return validateNrRegCom(value);
-}, "Introduceti un numar valid");
+}, translations.validatorNumber);
 
 jQuery.validator.setDefaults({
     errorElement: 'div', //default input error message container
@@ -137,17 +137,13 @@ function validateNrRegCom(nrRegCom) {
 function validateIBAN(iban) {
     if (!iban) return true;
 
-    // Elimină spații și transformă în uppercase
     iban = iban.replace(/\s+/g, '').toUpperCase();
 
-    // Verificare basic (lungime minimă)
     if (iban.length < 15 || iban.length > 34) return false;
 
-    // Mută primele 4 caractere la final
     const rearranged = iban.slice(4) + iban.slice(0, 4);
 
-    // Înlocuiește literele cu numere (A=10, B=11, ..., Z=35)
-    const numericIBAN = rearranged
+    let remainder = rearranged
         .split('')
         .map(char => {
             if (char >= 'A' && char <= 'Z') {
@@ -156,9 +152,6 @@ function validateIBAN(iban) {
             return char;
         })
         .join('');
-
-    // Calculează mod 97 (fără overflow)
-    let remainder = numericIBAN;
     while (remainder.length > 2) {
         const block = remainder.slice(0, 9);
         remainder = (parseInt(block, 10) % 97) + remainder.slice(block.length);
@@ -169,7 +162,7 @@ function validateIBAN(iban) {
 
 function valideazaCui(cui) {
     var cif = cui;
-    // Daca este string, elimina atributul fiscal si spatiile
+
     if(isNaN(parseFloat(cui)) || !isFinite(cui)){
         cif = cif.toUpperCase();
         if(cif.indexOf('RO') === 0){
@@ -181,18 +174,16 @@ function valideazaCui(cui) {
     } else {
         cif = parseInt(cif);
     }
-    // daca are mai mult de 10 cifre sau mai putin de 6, nu-i valid
+
     if(cif.toString().length > 10 || cif.toString().length < 6){
         return false;
     }
-    // numarul de control
+
     var v = 753217532;
 
-    // extrage cifra de control
     var c1 = parseInt(cif % 10);
     cif = parseInt(cif / 10);
 
-    // executa operatiile pe cifre
     var t = 0;
     while (cif > 0) {
         t += (cif % 10) * (v % 10);
@@ -200,9 +191,7 @@ function valideazaCui(cui) {
         v = parseInt(v / 10);
     }
 
-    // aplica inmultirea cu 10 si afla modulo 11
     var c2 = parseInt((t * 10) % 11);
-    // daca modulo 11 este 10, atunci cifra de control este 0
     if(c2 === 10){
         c2 = 0;
     }
