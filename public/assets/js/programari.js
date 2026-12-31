@@ -7,15 +7,15 @@ let programari = function () {
 
     const stareProgramari = {
         2: {
-            text: "Viitoare",
+            text: translations.coming,
             class: "badge badge-pill badge-success"
         },
         1: {
-            text: "Onorata",
+            text: translations.fulfilled,
             class: "badge badge-pill badge-info"
         },
         0: {
-            text: "Neonorata",
+            text: translations.unfulfilled,
             class: "badge badge-pill badge-warning"
         }
     };
@@ -29,7 +29,7 @@ let programari = function () {
     let initTableProgramari = function () {
         tableProgramari = $('#programari').DataTable({
             "language": {
-                "url": "/assets/datatable_translation.json"
+                "url": getLocaleLanguageTranslationUrl()
             },
             "processing": true,
             "serverSide": true,
@@ -48,7 +48,7 @@ let programari = function () {
             "order": [[ COL_DATA, "asc" ]],
             "columns": [
                 {
-                    title: "Actiuni",
+                    title: translations.actions,
                     width: 50,
                     render: function (data, type, row) {
                         let actiuni = '';
@@ -57,25 +57,25 @@ let programari = function () {
                             if (([ROL_MEDIC, ROL_PSHIHOLOG].includes(ROL_USER_LOGAT) &&
                                 row.medicId === parseInt($("#logged_user_id").val())) || ROL_ADMIN === ROL_USER_LOGAT) {
                                 actiuni += '<a href="#" class="btn btn-danger btn-circle btn-sm anuleaza_programare"' +
-                                    ' title="Anuleaza"><i class="fas fa-trash"></i></a>'
+                                    ' title="' + translations.Cancel + '"><i class="fas fa-trash"></i></a>'
 
                                 actiuni += '<a href="#" class="btn btn-info btn-circle btn-sm editeaza_programare" ' +
-                                    'title="Editeaza"><i class="fas fa-edit"></i></a>';
+                                    'title="' + translations.Edit + '"><i class="fas fa-edit"></i></a>';
                             }
 
                             if (row.stare !== NEONORATA) {
                                 actiuni += `<a href="#" class="btn btn-outline-dark btn-circle btn-sm trimite_email"
-                                    title="Trimite email" data-id="${row.id}"><i class="fas fa-envelope"></i></a>`;
+                                    title="` + translations.sendEmail + `" data-id="${row.id}"><i class="fas fa-envelope"></i></a>`;
                             }
 
                             actiuni += `<a href="#" class="btn btn-primary btn-circle btn-sm deschide_consultatie"
-                                title="Deschide consultatie" data-id="${row.id}" data-pacient-id="${row.pacientId}"
+                                title="` + translations.openCons + `" data-id="${row.id}" data-pacient-id="${row.pacientId}"
                                 data-nume="${encodeURIComponent(row.numePacient)}"><i class="fas fa-book-medical"></i>
                                 </a>`;
                         }
 
                         if (row.anulata || row.stare === ONORATA) {
-                            return '<button disabled class="btn btn-circle btn-sm" title="Nicio actiune disponibila">' +
+                            return '<button disabled class="btn btn-circle btn-sm" title="' + translations.noActionAvailable + '">' +
                                 '<i class="fas fa-smile fa-2x"></i></button>';
                         }
 
@@ -83,43 +83,43 @@ let programari = function () {
                     }
                 },
                 {
-                    title: "Pacient",
+                    title: translations.patient,
                     data: "numePacient",
                     name: "numePacient"
                 },
                 {
-                    title: "Medic",
+                    title: translations.doctor,
                     data: "numeMedic",
                     name: "numeMedic",
                 },
                 {
-                    title: "Serviciu",
+                    title: translations.service,
                     data: "denumireServiciu",
                     name: "denumireServiciu"
                 },
                 {
-                    title: "Tarif RON",
+                    title: translations.tariff + " RON",
                     data: "pret",
                     name: "pret"
                 },
                 {
-                    title: "Data",
+                    title: translations.date,
                     data: "data",
                     name: "data",
                     width: 55
                 },
                 {
-                    title: "Ora",
+                    title: translations.hour,
                     data: "ora",
                     name: "ora",
                 },
                 {
-                    title: "Stare",
+                    title: translations.status,
                     data: "stare",
                     name: "stare",
                     render: function (data, type, row) {
                         if (row.anulata) {
-                            return '<span class="badge badge-pill badge-danger">Anulata</span>';
+                            return '<span class="badge badge-pill badge-danger">' + translations.cancelled + '</span>';
                         }
 
                         const info = stareProgramari[data];
@@ -133,10 +133,12 @@ let programari = function () {
     let initAdaugaProgramare = function () {
         $(".add_programare").click(function () {
             $("#programare_id").val("");
+            $("#programare_pret_serviciu").val("").empty().append('<option value="">- '
+                + translations.choose + ' -</option>');
 
             validateForm();
 
-            $(".titlu_add_edit_programare").text("Adauga programare");
+            $(".titlu_add_edit_programare").text(translations.addAppointment);
             $(".add_edit_programare_modal").modal("show");
         });
     };
@@ -170,10 +172,12 @@ let programari = function () {
 
     let initSearchPreturiMedic = function () {
         $("#programare_medic").on("change", function () {
-            $("#programare_pret_serviciu").empty();
+            $("#programare_pret_serviciu option").filter(function () {
+                return this.value !== "";
+            }).remove();
 
             if ($("#programare_medic").val()) {
-                let options = '<option value="">- Alegeti -</option>';
+                let options = '';
 
                 getPreturiMedic($("#programare_medic").val()).then(function(preturi) {
                     $.each(preturi, function (idx, serviciu) {
@@ -189,7 +193,7 @@ let programari = function () {
     let getPreturiMedic = function (medicId) {
         return new Promise(function(resolve, reject) {
             $.ajax({
-                url: "/servicii/get_preturi_medic",
+                url: urlGetServiciiMedic,
                 type: "GET",
                 data: { medic: medicId },
                 success: function (response) {
@@ -211,8 +215,11 @@ let programari = function () {
             $("#programare_id").val(id);
 
             $.ajax({
-                url: "programari/get_programare/" + id,
+                url: "programari/get_programare",
                 type: "GET",
+                data: {
+                    id: id
+                },
                 success: function (response) {
                     let programare = response.programareData;
 
@@ -235,8 +242,11 @@ let programari = function () {
                     });
 
                     getPreturiMedic(programare.medicId).then(function(preturi) {
-                        $("#programare_pret_serviciu").empty();
-                        let options = '<option value="">- Alegeti -</option>';
+                        $("#programare_pret_serviciu option").filter(function () {
+                            return this.value !== "";
+                        }).remove();
+
+                        let options = '';
 
                         $.each(preturi, function (idx, serviciu) {
                             let selected = '';
@@ -257,7 +267,7 @@ let programari = function () {
                     $("#programare_data").val(programare.data);
                     $("#programare_ora").val(programare.ora);
 
-                    $(".titlu_add_edit_programare").text("Editeaza programare");
+                    $(".titlu_add_edit_programare").text(translations.editAppointment);
                     $(".add_edit_programare_modal").modal("show");
                 },
                 error: function (response) {
@@ -272,12 +282,12 @@ let programari = function () {
             resetRezultatOperatiune(true);
 
             if (!$("#add_edit_programare_form").valid()) {
-                addRezultatOperatiuneFail({'responseJSON': {'message': 'Eroare validare formular!'}});
+                addRezultatOperatiuneFail({'responseJSON': {'message': forms[localeLanguage].formValidationError}});
                 return false;
             }
 
             $.ajax({
-                url: "/programari/add_edit_programare",
+                url: "programari/add_edit_programare",
                 type: "POST",
                 data: $("#add_edit_programare_form").serialize(),
                 success: function (response) {
@@ -302,7 +312,7 @@ let programari = function () {
             startDate: today,
             autoclose: true,
             todayHighlight: true,
-            language: 'ro',
+            language: localeLanguage,
 
         })
         $('#programare_data').on('hide', function(e) {
@@ -370,7 +380,7 @@ let programari = function () {
 
             if ($("#add_edit_programare_form").valid()) {
                 $.ajax({
-                    url: "/programari/check_availability",
+                    url: "programari/check_availability",
                     type: "GET",
                     data: {
                         form: $("#add_edit_programare_form").serialize()
@@ -381,10 +391,6 @@ let programari = function () {
                 });
             }
         });
-
-        $(".add_consultatie_investigatie_modal").on('hidden.bs.modal', function (e) {
-            tableProgramari.ajax.reload();
-        });
     };
 
     let initAnuleazaProgramare = function () {
@@ -393,7 +399,7 @@ let programari = function () {
             $("#modal_stergere_id").val(programareId);
             $('.confirma_stergere').addClass('cancel_programare');
 
-            $("#stergere_text").html("Anulezi programarea selectata?");
+            $("#stergere_text").html(translations.cancelAppointment);
 
             $(".modal_stergere").modal("show");
         });
@@ -402,7 +408,7 @@ let programari = function () {
             resetRezultatOperatiune(true);
 
             $.ajax({
-                url: "/programari/anuleaza_programare/" + $("#modal_stergere_id").val(),
+                url: "programari/anuleaza_programare/" + $("#modal_stergere_id").val(),
                 type: "POST",
                 success: function (response) {
                     addRezultatOperatiuneSuccess(response, '.modal_stergere');
@@ -431,11 +437,8 @@ let programari = function () {
 
 function trimiteEmailProgramare(programareId) {
     $.ajax({
-        url: "/programari/trimite_email_programare",
+        url: "programari/trimite_email_programare/" + programareId,
         type: "POST",
-        data: {
-            id: programareId
-        },
         success: function (response) {
             addShortModal(response);
         },
@@ -447,7 +450,7 @@ function trimiteEmailProgramare(programareId) {
 
 function deschideConsultatie(programareId, pacientId, numePacient) {
     $(".titlu_cons_inv_modal").addClass('js-font-bold')
-        .text('Pacient ' + numePacient + ' - Adauga consultatie / investigatie');
+        .text(translations.patient + ' ' + numePacient + ' - ' + translations.addConsInv);
 
     $("#deschide_cons_inv_pacient_id").val(pacientId);
     $("#deschide_cons_inv_programare_id").val(programareId);
