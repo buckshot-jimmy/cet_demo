@@ -8,7 +8,7 @@ let facturi = function() {
         tableFacturi = $('#facturi').DataTable({
             "order": [],
             "language": {
-                "url": "/assets/datatable_translation.json"
+                "url": getLocaleLanguageTranslationUrl()
             },
             "processing": true,
             "serverSide": true,
@@ -29,69 +29,69 @@ let facturi = function() {
             },
             "columns": [
                 {
-                    title: "Actiuni",
+                    title: translations.actions,
                     render: function (data, type, row) {
                         let actiuni = '';
 
                         actiuni += "<a href='#' data-id='" + row.id + "' "
                             + "class='btn btn-outline-danger btn-circle btn-sm pdf_factura' "
-                            + 'title="Factura PDF"><i class="fas fa-file-pdf"></i></a>';
+                            + 'title="' + translations.invoicePdf + '"><i class="fas fa-file-pdf"></i></a>';
 
                         actiuni += '<a href="#" class="btn btn-outline-dark btn-circle btn-sm ' +
-                            'email_trimite_factura" ' + 'title="Trimite email"><i class="fas fa-envelope"></i></a>';
+                            'email_trimite_factura" ' + 'title="' + translations.sendEmail + '"><i class="fas fa-envelope"></i></a>';
 
                         if (row.tip === FACTURA && !row.storno && $("#rol_user").val() === ROL_ADMIN) {
                             actiuni += '<a href="#" class="btn btn-outline-warning btn-circle btn-sm' +
-                                ' storneaza_factura" ' + 'title="Storneaza"><i class="fas fa-undo"></i></a>';
+                                ' storneaza_factura" ' + 'title="' + translations.inverse + '"><i class="fas fa-undo"></i></a>';
                         }
 
                         return actiuni;
                     }
                 },
                 {
-                    title: "Serie",
+                    title: translations.series,
                     data: "serie",
                     name: "serie"
                 },
                 {
-                    title: "Numar",
+                    title: translations.number,
                     data: "numar",
                     name: "numar"
                 },
                 {
-                    title: "Data",
+                    title: translations.date,
                     data: "data",
                     name: "data",
                 },
                 {
-                    title: "Scadenta",
+                    title: translations.dueDate,
                     data: "scadenta",
                     name: "scadenta",
                 },
                 {
-                    title: "Furnizor",
+                    title: translations.supplier,
                     data: "furnizor",
                     name: "furnizor",
                 },
                 {
-                    title: "Client",
+                    title: translations.client,
                     render: function (data, type, row) {
                         return row.numePacient ? row.numePacient : row.clientPj
                     }
                 },
                 {
-                    title: "Valoare RON",
+                    title: translations.value + " RON",
                     data: "valoare",
                     name: "valoare",
                 },
                 {
-                    title: "Tip",
+                    title: translations.type,
                     render: function (data, type, row) {
                         return row.tip === FACTURA ? "factura" : "storno";
                     }
                 },
                 {
-                    title: "Stornata cu / Storneaza",
+                    title: translations.inversedBy + " / " + translations.inverses,
                     render: function (data, type, row) {
                         return row.storno ?? row.originala;
                     }
@@ -120,7 +120,7 @@ let facturi = function() {
             $(".spinner").show();
 
             $.ajax({
-                url: "/facturi/storneaza_factura/" + $("#factura_stornata_id").val(),
+                url: "facturi/storneaza_factura/" + $("#factura_stornata_id").val(),
                 type: "POST",
                 success: function (response) {
                     addRezultatOperatiuneSuccess(response, '.storneaza_factura_modal');
@@ -143,7 +143,7 @@ let facturi = function() {
 
 function trimiteEmailFactura(facturaId, email) {
     $.ajax({
-        url: "/facturi/trimite_email_factura",
+        url: "facturi/trimite_email_factura",
         type: "POST",
         data: {
             id: facturaId,
@@ -171,13 +171,13 @@ $(document).on('click', '.pdf_factura', function (e) {
 
 function pdfFactura(facturaId) {
     let input = "<input type='hidden' id='factura_id' name='factura_id' value='" + facturaId + "'>";
-    $("<form action='/facturi/pdf_factura' method='post'>" + input + "</form>").appendTo('body')
+    $("<form action='facturi/pdf_factura' method='post'>" + input + "</form>").appendTo('body')
         .submit().remove();
 }
 
 function salveazaFactura() {
     $.ajax({
-        url: "/facturi/salveaza_factura",
+        url: "facturi/salveaza_factura",
         type: "POST",
         data: {
             form: $("#add_factura_form").serialize()
