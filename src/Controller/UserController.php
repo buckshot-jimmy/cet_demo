@@ -5,7 +5,6 @@ namespace App\Controller;
 use App\Entity\User;
 use App\Repository\UserRepository;
 use App\Security\LoginFormAuthenticator;
-use App\Services\AdminService;
 use App\Services\ResponseHelper;
 use App\Validator\UserConstraints;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
@@ -29,7 +28,6 @@ class UserController extends AbstractController
 
     public function __construct(
         private UserRepository $repo,
-        private AdminService $adminService,
         private ValidatorInterface $validator,
         private UserConstraints $userConstraint,
         private AuthorizationCheckerInterface $authorizationChecker,
@@ -70,7 +68,7 @@ class UserController extends AbstractController
         ]);
     }
 
-    #[Route("/sterge", name: "sterge", methods: ["POST"])]
+    #[Route("/sterge_user/{id}", name: "sterge", methods: ["POST"])]
     public function sterge(#[MapEntity] User $user) : JsonResponse
     {
         if (!$this->authorizationChecker->isGranted(self::DELETE, new User())) {
