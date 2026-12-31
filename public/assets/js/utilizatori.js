@@ -29,7 +29,7 @@ let utilizatori = function () {
             validateUserForm();
 
             $("#password").val("");
-            $(".titlu_user").text("Adauga utilizator");
+            $(".titlu_user").text(translations.addUser);
             $(".add_edit_user_modal").modal("show");
         });
 
@@ -37,12 +37,12 @@ let utilizatori = function () {
             resetRezultatOperatiune(true);
 
             if (!$("#add_edit_user_form").valid()) {
-                addRezultatOperatiuneFail({'responseJSON': {'message': 'Eroare validare formular!'}});
+                addRezultatOperatiuneFail({'responseJSON': {'message': forms[localeLanguage].formValidationError}});
                 return false;
             }
 
             $.ajax({
-                url: "user/add_edit_user",
+                url: urlAddEditUser,
                 type: "POST",
                 data: {
                     form: $("#add_edit_user_form").serialize() + "&editUserId=" + $("#user_id").val() +
@@ -114,7 +114,7 @@ let utilizatori = function () {
                         $("#titulatura").prop("disabled", true);
                     }
 
-                    $(".titlu_user").text("Editeaza utilizator");
+                    $(".titlu_user").text(translations.editUser);
                     $(".add_edit_user_modal").modal("show");
                 },
                 error: function (response) {
@@ -127,7 +127,7 @@ let utilizatori = function () {
             resetRezultatOperatiune(true);
 
             if (!$("#add_edit_user_form").valid()) {
-                addRezultatOperatiuneFail({'responseJSON': {'message': 'Eroare validare formular!'}});
+                addRezultatOperatiuneFail({'responseJSON': {'message': forms[localeLanguage].formValidationError}});
                 return false;
             }
 
@@ -197,13 +197,13 @@ let utilizatori = function () {
             },
             messages: {
                 "cod_parafa":{
-                    required: "Camp obligatoriu pentru medici"
+                    required: translations.compulsoryForDoctors
                 },
                 "titulatura":{
-                    required: "Camp obligatoriu pentru medici"
+                    required: translations.compulsoryForDoctors
                 },
                 "specialitate":{
-                    required: "Camp obligatoriu pentru medici"
+                    required: translations.compulsoryForDoctors
                 }
             }
         });
@@ -214,7 +214,7 @@ let utilizatori = function () {
             let userId = this.closest('tr').id;
             $("#modal_stergere_id").val(userId);
 
-            $("#stergere_text").html("Stergeti utilizatorul selectat?");
+            $("#stergere_text").html(translations.deleteSelectedUser);
 
             $(".modal_stergere").modal("show");
         });
@@ -223,7 +223,7 @@ let utilizatori = function () {
             resetRezultatOperatiune(true);
 
             $.ajax({
-                url: "user/sterge/" + $("#modal_stergere_id").val(),
+                url: "user/sterge_user/" + $("#modal_stergere_id").val(),
                 type: "POST",
                 success: function (response) {
                     addRezultatOperatiuneSuccess(response, '.modal_stergere');
@@ -240,7 +240,7 @@ let utilizatori = function () {
     let initTable = function () {
         table = $('#utilizatori').DataTable({
             "language": {
-                "url": "/assets/datatable_translation.json"
+                "url": getLocaleLanguageTranslationUrl()
             },
             "processing": true,
             "serverSide": true,
@@ -259,21 +259,21 @@ let utilizatori = function () {
             "order": [[ 1, "desc" ]],
             "columns": [
                 {
-                    title: "Actiuni",
+                    title: translations.actions,
                     render: function () {
                         if ($("#rol_user").val() !== ROLE_ADMIN) {
-                            return '<button disabled class="btn btn-circle btn-sm" title="Nicio actiune disponibila">' +
+                            return '<button disabled class="btn btn-circle btn-sm" title="' + translations.noActionAvailable + '">' +
                                 '<i class="fas fa-smile fa-2x"></i></button>';
                         }
 
-                        return '<a href="#" class="btn btn-danger btn-circle btn-sm sterge_utilizator" title="Sterge">' +
+                        return '<a href="#" class="btn btn-danger btn-circle btn-sm sterge_utilizator" title="' + translations.Delete + '">' +
                             '<i class="fas fa-trash"></i></a>' +
-                            '<a href="#" class="btn btn-info btn-circle btn-sm editeaza_utilizator" title="Editeaza">' +
+                            '<a href="#" class="btn btn-info btn-circle btn-sm editeaza_utilizator" title="' + translations.Edit + '">' +
                             '<i class="fas fa-edit"></i></a>';
                     }
                 },
                 {
-                    title: "Nume",
+                    title: translations.fullName,
                     data: "nume_prenume",
                     name: "nume_prenume",
                     render: function (data, type, row) {
@@ -281,12 +281,12 @@ let utilizatori = function () {
                     }
                 },
                 {
-                    title: "Rol",
+                    title: translations.role,
                     data: "rol",
                     name: "rol"
                 },
                 {
-                    title: "Telefon",
+                    title: translations.phone,
                     data: "telefon",
                     name: "telefon"
                 },
@@ -296,22 +296,22 @@ let utilizatori = function () {
                     name: "email"
                 },
                 {
-                    title: "Username",
+                    title: translations.username,
                     data: "username",
                     name: "username"
                 },
                 {
-                    title: "Cod parafa",
+                    title: translations.stampCode,
                     data: "codParafa",
                     name: "cod_parafa"
                 },
                 {
-                    title: "Titulatura",
+                    title: translations.title,
                     data: "tit",
                     name: "titulatura"
                 },
                 {
-                    title: "Specialitate",
+                    title: translations.specialty,
                     data: "spe",
                     name: "specialitate"
                 }
