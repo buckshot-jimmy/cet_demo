@@ -26,8 +26,6 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 class SecurityController extends AbstractController
 {
-    private const RESET_PASSWORD_TOKEN_SESSION_KEY = 'reset-password-token';
-
     public function __construct(
         private RequestStack $requestStack,
         private AdminService $adminService,
@@ -206,41 +204,28 @@ class SecurityController extends AbstractController
         ]);
     }
 
-    #[Route('/forgot_password_reset', name: 'forgot_password_reset', methods: ['GET', 'POST'])]
+    #[Route('/forgot_password_reset/{token}', name: 'forgot_password_reset', methods: ['GET', 'POST'])]
     public function forgotPasswordReset(
         Request $request,
+        string $token,
         AuthService $authService,
     ): Response
     {
-        $session = $request->getSession();
-
-        $token = $request->query->get('token');
-        if ($token) {
-            $session->set(self::RESET_PASSWORD_TOKEN_SESSION_KEY, $token);
-
-            return $this->redirectToRoute('forgot_password_reset');
-        }
-
-        $token = $session->get(self::RESET_PASSWORD_TOKEN_SESSION_KEY);
-        if (!$token) {
-            $this->addFlash('danger', $this->translator->trans('Invalid reset link'));
-
-            return $this->redirectToRoute('forgot_password_email');
-        }
-
         $user = $authService->validateResetTokenAndGetUser($token);
 
         if (!$user) {
-            $this->addFlash('danger', $this->translator->trans('Invalid reset link'));
-            $session->remove(self::RESET_PASSWORD_TOKEN_SESSION_KEY);
+            $this->addFlash(
+                'danger',
+                $this->translator->trans('Invalid reset link')
+            );
 
-            return $this->redirectToRoute('app_login');
+            return $this->redirectToRoute('forgot_password_email');
         }
 
         $form = $this->createForm(ChangePasswordFormType::class);
         $form->handleRequest($request);
 
-        if ($form->isSubmitted()) {
+        if ($form->isSubmitted() && $form->isValid()) {
             $password = $form->get('new_password')->getData();
             $confirmNewPassword = $form->get('confirm_new_password')->getData();
 
@@ -269,10 +254,11 @@ class SecurityController extends AbstractController
 
                 return $this->render('reset_password/forgot_password_reset.html.twig', [
                     'resetForm' => $form->createView(),
+                    'token' => $token,
                 ]);
             }
 
-            $authService->processRequestReset($session, $user, $password, $token);
+            $authService->processRequestReset($user, $password, $token);
 
             $this->addFlash('success', $this->translator->trans('Password changed'));
             return $this->redirectToRoute('app_login');
@@ -280,6 +266,7 @@ class SecurityController extends AbstractController
 
         return $this->render('reset_password/forgot_password_reset.html.twig', [
             'resetForm' => $form->createView(),
+            'token' => $token,
         ]);
     }
 
